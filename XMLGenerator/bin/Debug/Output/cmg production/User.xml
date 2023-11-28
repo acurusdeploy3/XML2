@@ -1,0 +1,636 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UserList>
+<User User_Name="AADAMS" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Amanda Adams" />
+<User User_Name="AANTENORCRUZ" Default_Facility="9190 HAVEN AVENUE (Haven Urgent Care)" Role="Physician Assistant" Physician_Library_ID="3103" person_name="Anthony Antenorcruz, PA-C" />
+<User User_Name="AAREVALO" Default_Facility="1904 N OG AVE" Role="Front Office" Physician_Library_ID="0" person_name="Angelina Arevalo" />
+<User User_Name="ABARTOSIK" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Allison Bartosik" />
+<User User_Name="ABERGER" Default_Facility="138 HARVARD AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Alexis Berger" />
+<User User_Name="ACARRILLO" Default_Facility="1866 N OG AVE # 102" Role="Medical Assistant" Physician_Library_ID="0" person_name="Amber Carrillo" />
+<User User_Name="ACHAMALE" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Ana Chamale" />
+<User User_Name="ACHONG" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Physician" Physician_Library_ID="188" person_name="Albert Chong, M.D." />
+<User User_Name="ACONTRERAS" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Alma Contreras" />
+<User User_Name="ACYNTHIA" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Cynthia Abundiz" />
+<User User_Name="ADAOLE" Default_Facility="3110 CHINO AVE.. SUITE 270" Role="Physician" Physician_Library_ID="221" person_name="Anh -Dao Le, M.D" />
+<User User_Name="ADELTORO" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Ambar DelToro" />
+<User User_Name="AEVELYN" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Alvarado Evelyn" />
+<User User_Name="AFLORES" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Anna Flores" />
+<User User_Name="AFREENS" Default_Facility="8330 RED OAK" Role="Medical Assistant" Physician_Library_ID="0" person_name="afreens" />
+<User User_Name="AGALDAMEZ" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Arlene Galdamez" />
+<User User_Name="AGRACIAN" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Ana Gracian" />
+<User User_Name="AGUERRERO" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Ashley Guerrero" />
+<User User_Name="AGURROLA" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Adela Gurrola" />
+<User User_Name="AGUTHRIE" Default_Facility="138 HARVARD AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Adina Guthrie" />
+<User User_Name="AGUTIERREZ" Default_Facility="1866 N OG AVE # 102" Role="Front Office" Physician_Library_ID="0" person_name="Aida Gutierrez" />
+<User User_Name="AHATFIELD" Default_Facility="1940 N ORANGE GROVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Alexandreah Hatfield" />
+<User User_Name="AHERNANDEZ" Default_Facility="430 W BASELINE AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Azucena Avilla-Hernandez" />
+<User User_Name="AHOLLENBECK" Default_Facility="1866 N OG AVE # 102" Role="Physician Assistant" Physician_Library_ID="680" person_name="Annette Hollenbeck PA" />
+<User User_Name="AJIMENEZ" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Ashley Jimenez" />
+<User User_Name="ALMACIAS" Default_Facility="1866 N OG AVE # 102" Role="Medical Assistant" Physician_Library_ID="0" person_name="Alexandra Macias" />
+<User User_Name="ALOPEZ" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Alejandra Lopez" />
+<User User_Name="ALSANCHEZ" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Angelica Sanchez" />
+<User User_Name="ALUPIAN" Default_Facility="9170 HAVEN AVENUE, SUITE 120" Role="Front Office" Physician_Library_ID="0" person_name="Aliyah Lupian" />
+<User User_Name="AMACIAS" Default_Facility="1866 N OG AVE # 102" Role="Medical Assistant" Physician_Library_ID="0" person_name="Ariana Macias" />
+<User User_Name="AMANCILLAS" Default_Facility="1904 N OG AVE" Role="Front Office" Physician_Library_ID="0" person_name="Araliz Mancillas" />
+<User User_Name="AMARY" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="A.Anthony Mary Isabella" />
+<User User_Name="AMERRICK" Default_Facility="1904 N OG AVE" Role="Coder" Physician_Library_ID="0" person_name="Alma Merrick" />
+<User User_Name="AMESIWALA" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Physician" Physician_Library_ID="230" person_name="Ali H. Mesiwala, M.D." />
+<User User_Name="AMILIAN" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Anahi Milian" />
+<User User_Name="AMUNOZ" Default_Facility="1866 N OG AVE # 102-B" Role="Medical Assistant" Physician_Library_ID="0" person_name="Ana Maria Munoz" />
+<User User_Name="ANHERNANDEZ" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Angelica Hernandez" />
+<User User_Name="ANIETO" Default_Facility="790 E BONITA AVE" Role="Physician Assistant" Physician_Library_ID="2781" person_name="Alejandra Nieto PAC" />
+<User User_Name="ANITHAK" Default_Facility="8330 RED OAK" Role="Medical Assistant" Physician_Library_ID="0" person_name="anithak" />
+<User User_Name="APACHECO" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Anna Pacheco" />
+<User User_Name="APEREZ" Default_Facility="9170 HAVEN AVENUE, SUITE 108" Role="Front Office" Physician_Library_ID="0" person_name="Angela Perez" />
+<User User_Name="APLASCENCIA" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Anabel Plascencia" />
+<User User_Name="APONCE" Default_Facility="9190 HAVEN AVENUE (HAVEN URGENT CARE)" Role="Medical Assistant" Physician_Library_ID="0" person_name="Armando Ponce" />
+<User User_Name="ARAMIREZ" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Alma Ramirez" />
+<User User_Name="AREDDI" Default_Facility="1904 N OG AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Anitha Reddi, M.B.B.S" />
+<User User_Name="ARICO" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Alicia Rico" />
+<User User_Name="ARODELA" Default_Facility="1940 N ORANGE GROVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Alma Rodela" />
+<User User_Name="ASANCHEZ" Default_Facility="591 N 13TH AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Aurora Sanchez" />
+<User User_Name="ASHARMA" Default_Facility="138 HARVARD AVE" Role="Physician" Physician_Library_ID="261" person_name="Dr.Ashok Sharma M.D" />
+<User User_Name="ASLATER" Default_Facility="1866 N OG AVE # 102" Role="Medical Assistant" Physician_Library_ID="0" person_name="Amaris Slater" />
+<User User_Name="ATERMEDZHYAN" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Agavani Termedzhyan" />
+<User User_Name="ATORNA" Default_Facility="9170 HAVEN AVENUE, SUITE 108" Role="Physician" Physician_Library_ID="2858" person_name="Dr. Alya Torna" />
+<User User_Name="ATORRES" Default_Facility="520 E FOOTHILL BLVD #A" Role="Medical Assistant" Physician_Library_ID="0" person_name="Aracely Torres " />
+<User User_Name="AUTO_PHY" Default_Facility="1904 N OG AVE" Role="Physician" Physician_Library_ID="4324" person_name="AUTO_PHY" />
+<User User_Name="AVALENCIA" Default_Facility="8330 RED OAK" Role="Medical Assistant" Physician_Library_ID="0" person_name="Angelina Valencia" />
+<User User_Name="AYAMILET" Default_Facility="1866 N OG AVE # 202" Role="Front Office" Physician_Library_ID="0" person_name="Anaya Solis, Yamilet" />
+<User User_Name="BABEYTIA" Default_Facility="1940 N ORANGE GROVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Brianna Abeytia" />
+<User User_Name="BARUL" Default_Facility="790 E BONITA AVE" Role="Coder" Physician_Library_ID="0" person_name="B. Arul" />
+<User User_Name="BBRODRIGUEZ" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Brenda Belen Rodriguez" />
+<User User_Name="BEMERY" Default_Facility="430 W BASELINE AVE" Role="Front Office" Physician_Library_ID="0" person_name="Brenda Emery" />
+<User User_Name="BFOYE" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Bridget Foye" />
+<User User_Name="BGALINDO" Default_Facility="585 N MTN AVE STE A" Role="Medical Assistant" Physician_Library_ID="0" person_name="Briana Galindo" />
+<User User_Name="BGONZALEZ" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Brandy Gonzalez" />
+<User User_Name="BGUERRA" Default_Facility="1904 N OG AVE" Role="Coder" Physician_Library_ID="0" person_name="Barbara Guerra" />
+<User User_Name="BHESLOP" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Physician Assistant" Physician_Library_ID="4203" person_name="Brett Heslop PA" />
+<User User_Name="BIMIN" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Brett Iminormino" />
+<User User_Name="BINUD" Default_Facility="790 E BONITA AVE" Role="Coder" Physician_Library_ID="0" person_name="Binu.D.Kumar" />
+<User User_Name="BJIMENEZ" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Blanca Jimenez" />
+<User User_Name="BJUANITA" Default_Facility="CMG LAB AND ANCILLARY" Role="Technician" Physician_Library_ID="2872" person_name="Bequeath  Juanita" />
+<User User_Name="BKAUFMAN" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Physician Assistant" Physician_Library_ID="2862" person_name="Britney Kaufman PA" />
+<User User_Name="BKHAKHERIA" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Breanna Khakheria" />
+<User User_Name="BLICCIARDO" Default_Facility="1904 N OG AVE" Role="Physician" Physician_Library_ID="103" person_name="Dr.Betty licciardo" />
+<User User_Name="BLOPEZ" Default_Facility="138 HARVARD AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Bernice Lopez" />
+<User User_Name="BMARTINEZ" Default_Facility="9170 HAVEN AVENUE, SUITE 108" Role="Medical Assistant" Physician_Library_ID="0" person_name="Brenda Martinez" />
+<User User_Name="BMELENDREZ" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Breanna Melendrez" />
+<User User_Name="BRBALAJI" Default_Facility="790 E BONITA AVE" Role="Coder" Physician_Library_ID="0" person_name="B.R. Balaji" />
+<User User_Name="BRODRIGUEZ" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Brenda Rodriguez" />
+<User User_Name="BRSMITH" Default_Facility="585 N MTN AVE STE A" Role="Office Manager" Physician_Library_ID="0" person_name="Bridget Smith" />
+<User User_Name="BSOLORZANO" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Brena Solorzano" />
+<User User_Name="BSOLOZANO" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Brenda Solozano" />
+<User User_Name="CALMA" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Celina De Alma" />
+<User User_Name="CBARRON" Default_Facility="1866 N OG AVE # 102" Role="Office Manager" Physician_Library_ID="0" person_name="Claribel Barron" />
+<User User_Name="CBOSCH" Default_Facility="138 HARVARD AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Cathy Bosch" />
+<User User_Name="CCANDELARIA" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Crystal Candelaria" />
+<User User_Name="CCARRILLO" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Crystal Carrillo" />
+<User User_Name="CCASCO" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Carol Casco" />
+<User User_Name="CCASILLAS" Default_Facility="1866 N OG AVE # 202" Role="Front Office" Physician_Library_ID="0" person_name="Cynthia Casillas" />
+<User User_Name="CCASTILLO" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Carlos Castillo" />
+<User User_Name="CCASTRO" Default_Facility="8330 RED OAK" Role="Front Office" Physician_Library_ID="0" person_name="Crystal Castro" />
+<User User_Name="CCERVANTES" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Carmen Cervantes" />
+<User User_Name="CDEALBA" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Celina DeAlba" />
+<User User_Name="CDELGADO" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Cindy Delgado" />
+<User User_Name="CDUNLOP" Default_Facility="1904 N OG AVE" Role="Coder" Physician_Library_ID="0" person_name="Charlene Dunlop" />
+<User User_Name="CELIAS" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Cindy Elias" />
+<User User_Name="CESQUIVEL" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Cynthia Esquivel" />
+<User User_Name="CGARCIA" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Carla Garcia" />
+<User User_Name="CGAXIOLA" Default_Facility="1866 N OG AVE # 102" Role="Medical Assistant" Physician_Library_ID="0" person_name="Cynthia Gaxiola" />
+<User User_Name="CGEE" Default_Facility="591 N 13TH AVE" Role="Physician" Physician_Library_ID="2879" person_name="Carol Gee" />
+<User User_Name="CHANRAHAN" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Cecilia Hanrahan" />
+<User User_Name="CHERNANDEZ" Default_Facility="1940 N ORANGE GROVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Cyndy Hernandez" />
+<User User_Name="CJAIME" Default_Facility="520 E FOOTHILL BLVD #A" Role="Medical Assistant" Physician_Library_ID="0" person_name="Cynthia Jaime" />
+<User User_Name="CMATHENY" Default_Facility="1330 SAN BERNARDINO RD #G" Role="Front Office" Physician_Library_ID="0" person_name="Cynthia Matheny" />
+<User User_Name="CMAUNG" Default_Facility="790 E BONITA AVE" Role="Physician" Physician_Library_ID="4308" person_name="Chan Myat Aung, M.D" />
+<User User_Name="CMENDOZA" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Cynthia Mendoza" />
+<User User_Name="CMEYER" Default_Facility="138 HARVARD AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Carol Meyer" />
+<User User_Name="CMONTES" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Cynthia Montes" />
+<User User_Name="CNGINN" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Chanly Nginn" />
+<User User_Name="CO_5" Default_Facility="790 E BONITA AVE" Role="Coder" Physician_Library_ID="0" person_name="CO_5" />
+<User User_Name="CO_7" Default_Facility="790 E BONITA AVE" Role="Coder" Physician_Library_ID="0" person_name="CO_7" />
+<User User_Name="CPORTILLO" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Crystal Portillo" />
+<User User_Name="CPRIEST" Default_Facility="591 N 13TH AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Christi Priest" />
+<User User_Name="CRANGEL" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Cynthia Rangel" />
+<User User_Name="CRCARRILLO" Default_Facility="1866 N OG AVE # 102" Role="Front Office" Physician_Library_ID="0" person_name="Cristal Carillo" />
+<User User_Name="CRODRIGUEZ" Default_Facility="1940 N ORANGE GROVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Cindy Rodriguez" />
+<User User_Name="CSENGO" Default_Facility="790 E BONITA AVE" Role="Coder" Physician_Library_ID="0" person_name="C. Sengottaiyan" />
+<User User_Name="CSOLIS" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Candie Solis" />
+<User User_Name="CTRUJILLO" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Cecilia Trujillo" />
+<User User_Name="DACOSTA" Default_Facility="1866 N OG AVE # 202" Role="Front Office" Physician_Library_ID="0" person_name="Daniel Acosta" />
+<User User_Name="DAGUILERA" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Deirdre Aguilera" />
+<User User_Name="DAGUIRRE" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Diana Aguirre" />
+<User User_Name="DALVARADO" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Diane Alvarado" />
+<User User_Name="DARAIZA" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Daisy Araiza" />
+<User User_Name="DBAUMANN" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Denise Baumann" />
+<User User_Name="DCARVAJAL" Default_Facility="9170 HAVEN AVENUE, SUITE 120" Role="Medical Assistant" Physician_Library_ID="0" person_name="Denise Carvajal" />
+<User User_Name="DCOLLAZO" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Office Manager" Physician_Library_ID="0" person_name="Debra Collazo" />
+<User User_Name="DDABU" Default_Facility="790 E BONITA AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Daniel Dabu" />
+<User User_Name="DEGARCIA" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Desire Garcia" />
+<User User_Name="DESTRADA" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Delilah Estrada" />
+<User User_Name="DGARCIA" Default_Facility="790 E BONITA AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Diane Garcia" />
+<User User_Name="DHERNANDEZ" Default_Facility="1940 N ORANGE GROVE" Role="Front Office" Physician_Library_ID="0" person_name="Darlene Hernandez" />
+<User User_Name="DJILES" Default_Facility="520 E FOOTHILL BLVD #A" Role="Medical Assistant" Physician_Library_ID="0" person_name="Deana Jiles" />
+<User User_Name="DJOHNSON" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Donyel Johnson" />
+<User User_Name="DLEAL" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Diana Rodriguez-Leal" />
+<User User_Name="DLEE" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Physician" Physician_Library_ID="1897" person_name="Daniel Lee, M.D." />
+<User User_Name="DMACIAS" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Delmy Macias" />
+<User User_Name="DMEEHAN" Default_Facility="1904 N OG AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Denise Meehan" />
+<User User_Name="DMORALES" Default_Facility="430 W BASELINE AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Delfina Morales" />
+<User User_Name="DMORRIS" Default_Facility="1866 N OG AVE # 102" Role="Medical Assistant" Physician_Library_ID="0" person_name="Danielle Morris" />
+<User User_Name="DRAPTIS" Default_Facility="8330 RED OAK" Role="Physician" Physician_Library_ID="2855" person_name="Dr. Derrick Raptis" />
+<User User_Name="DROBLES" Default_Facility="585 N MTN AVE STE A" Role="Physician" Physician_Library_ID="252" person_name="Dr. David Robles M.D" />
+<User User_Name="DRODRIGUEZ" Default_Facility="430 W BASELINE AVE" Role="Front Office" Physician_Library_ID="0" person_name="Denise Rodriguez" />
+<User User_Name="DROJAS" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Front Office" Physician_Library_ID="0" person_name="David Rojas" />
+<User User_Name="DSANCHEZ" Default_Facility="1866 N OG AVE # 102-B" Role="Medical Assistant" Physician_Library_ID="0" person_name="Destiny Sanchez" />
+<User User_Name="DSANDOVAL" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Front Office" Physician_Library_ID="0" person_name="Dinora Sandoval" />
+<User User_Name="DSERRATOS" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Diana Serratos" />
+<User User_Name="DSMITH" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="Durrell Smith" />
+<User User_Name="DUNDERWOOD" Default_Facility="9190 HAVEN AVENUE (Haven Urgent Care)" Role="Physician" Physician_Library_ID="1682" person_name="Donald A. Underwood, DO" />
+<User User_Name="DVALAMANESH" Default_Facility="1904 N OG AVE" Role="Physician" Physician_Library_ID="107" person_name="Dr.Daryoosh Valamanesh" />
+<User User_Name="DVILLEGAS" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Daisy Villegas" />
+<User User_Name="EAGUILAR" Default_Facility="520 E FOOTHILL BLVD #A" Role="Front Office" Physician_Library_ID="0" person_name="Elizabeth Aguilar" />
+<User User_Name="EALONZO" Default_Facility="1330 SAN BERNARDINO RD #G" Role="Office Manager" Physician_Library_ID="0" person_name="Eva Alonzo" />
+<User User_Name="EAREVALO" Default_Facility="138 HARVARD AVE" Role="Front Office" Physician_Library_ID="0" person_name="Elidia Arevalo" />
+<User User_Name="EARVISO" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Ericka Arviso" />
+<User User_Name="ECARRILLO" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Evelyn Carrillo" />
+<User User_Name="ECERVANTES" Default_Facility="1866 N OG AVE # 202" Role="Front Office" Physician_Library_ID="0" person_name="Ericka Cervantes" />
+<User User_Name="ECORRALES" Default_Facility="1866 N OG AVE # 202" Role="Front Office" Physician_Library_ID="0" person_name="Eduwiges Corrales" />
+<User User_Name="ECRUZ" Default_Facility="1866 N OG AVE # 202" Role="Office Manager" Physician_Library_ID="0" person_name="Esther Cruz" />
+<User User_Name="EDIAZ" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Enedina Diaz" />
+<User User_Name="EESCOBEDO" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Emelia Escobedo" />
+<User User_Name="EFLORES" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Esmeralda  Flores" />
+<User User_Name="EGONZALEZ" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Ericka Gonzalez" />
+<User User_Name="EGUERRA" Default_Facility="591 N 13TH AVE" Role="Physician" Physician_Library_ID="2878" person_name="Erik Guerra" />
+<User User_Name="EGUERRERO" Default_Facility="1866 N OG AVE # 202" Role="Front Office" Physician_Library_ID="0" person_name="Elsa Guerrero" />
+<User User_Name="EGUZMAN" Default_Facility="585 N MTN AVE STE A" Role="Medical Assistant" Physician_Library_ID="0" person_name="Elvia Guzman" />
+<User User_Name="EHIDALGO" Default_Facility="9170 HAVEN AVENUE, SUITE 108" Role="Medical Assistant" Physician_Library_ID="0" person_name="Elizabeth Hidalgo" />
+<User User_Name="EHUERTA" Default_Facility="520 E FOOTHILL BLVD #A" Role="Medical Assistant" Physician_Library_ID="0" person_name="Elisa Huerta" />
+<User User_Name="EKONCA" Default_Facility="520 E FOOTHILL BLVD #A" Role="Physician" Physician_Library_ID="102" person_name="Dr.Ewa H Konca M.D" />
+<User User_Name="ELCHAVEZ" Default_Facility="138 HARVARD AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Elena Chavez" />
+<User User_Name="ELLAMAS" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Estephania LLamas" />
+<User User_Name="EMENDEZ" Default_Facility="138 HARVARD AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Eileen Mendez" />
+<User User_Name="EMERGENCY" Default_Facility="790 E BONITA AVE" Role="Physician" Physician_Library_ID="2833" person_name="Emergency" />
+<User User_Name="EMONTEZ" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Erika Montez" />
+<User User_Name="EMORALES" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Erandy Morales" />
+<User User_Name="EMORENO" Default_Facility="585 N MTN AVE STE A" Role="Medical Assistant" Physician_Library_ID="0" person_name="Eduardo Moreno" />
+<User User_Name="EMURRAY" Default_Facility="1866 N OG AVE # 102" Role="Front Office" Physician_Library_ID="0" person_name="Errin Murray" />
+<User User_Name="ENAVARRO" Default_Facility="520 E FOOTHILL BLVD #A" Role="Medical Assistant" Physician_Library_ID="0" person_name="Emily Navarro" />
+<User User_Name="EORONA" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Elsie Orona" />
+<User User_Name="EORTIZ" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Elizabeth Ortiz" />
+<User User_Name="EPEREZ" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Elvira Perez" />
+<User User_Name="ERAMIREZ" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Enedina Ramirez" />
+<User User_Name="EROMERO" Default_Facility="1866 N OG AVE # 201" Role="Front Office" Physician_Library_ID="0" person_name="Elena Romero" />
+<User User_Name="ERUIZ" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Elizabeth Ruiz" />
+<User User_Name="ESACKETT" Default_Facility="1904 N OG AVE" Role="Physician" Physician_Library_ID="110" person_name="Erin Sackett" />
+<User User_Name="ESCRUZ" Default_Facility="1866 N OG AVE # 202" Role="Office Manager" Physician_Library_ID="0" person_name="Esther Cruz" />
+<User User_Name="ESILVA" Default_Facility="138 HARVARD AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Elizabeth Silva" />
+<User User_Name="ESOLTERO" Default_Facility="1866 N OG AVE # 104" Role="Medical Assistant" Physician_Library_ID="0" person_name="Elizabeth Soltero" />
+<User User_Name="EVARGAS" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Elieth Vargas" />
+<User User_Name="EVGONZALEZ" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Eva Gonzalez" />
+<User User_Name="EVILLA" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Elizabeth Villa-Fana" />
+<User User_Name="EVIMALA" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="M.Esthar Vimala" />
+<User User_Name="EWALKER" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Elizabeth Walker" />
+<User User_Name="EWEATHER" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Evan Weathersby" />
+<User User_Name="EWILPHRED" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="Wilphred.E" />
+<User User_Name="FANDRADE" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Florivel Andrade" />
+<User User_Name="FDESANT" Default_Facility="138 HARVARD AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Fabianna deSantiago" />
+<User User_Name="FMACIEL" Default_Facility="520 E FOOTHILL BLVD #A" Role="Front Office" Physician_Library_ID="0" person_name="Flor Maciel" />
+<User User_Name="FMARQUEZ" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Felicia Marquez" />
+<User User_Name="FOTEST" Default_Facility="1904 N OG AVE" Role="Front Office" Physician_Library_ID="0" person_name="FOTest" />
+<User User_Name="FO_1" Default_Facility="1904 N OG AVE" Role="Front Office" Physician_Library_ID="0" person_name="FO_1" />
+<User User_Name="FO_5" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="FO_5" />
+<User User_Name="FO_7" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="FO_7" />
+<User User_Name="FSANTIAGO" Default_Facility="138 HARVARD AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Fabianna De Santiago" />
+<User User_Name="FVALEN" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Florinely Valenzuela" />
+<User User_Name="GACUNA" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="Gloria Acuna" />
+<User User_Name="GANGIE" Default_Facility="1866 N OG AVE # 102" Role="Front Office" Physician_Library_ID="0" person_name="Angie Gamino" />
+<User User_Name="GARRENDANDO" Default_Facility="1866 N OG AVE # 102" Role="Medical Assistant" Physician_Library_ID="0" person_name="Gloria Arrendando" />
+<User User_Name="GCHACON" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Gabriela Chacon" />
+<User User_Name="GCHRISTIE" Default_Facility="CMG LAB AND ANCILLARY" Role="Front Office" Physician_Library_ID="0" person_name="Gonzalez  Christie" />
+<User User_Name="GCURATOLO" Default_Facility="1904 N OG AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Giselle Curatolo" />
+<User User_Name="GELIZABETH" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Gonzalez Elizabeth" />
+<User User_Name="GENERICA" Default_Facility="1904 N OG AVE" Role="Physician" Physician_Library_ID="2859" person_name="Generica" />
+<User User_Name="GENRIQUEZ" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Front Office" Physician_Library_ID="0" person_name="Gladys Enriquez" />
+<User User_Name="GGALLARDO" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Gisel Gallardo" />
+<User User_Name="GGAO" Default_Facility="1940 N ORANGE GROVE" Role="Physician" Physician_Library_ID="4152" person_name="Dr.Guangqiang Gao" />
+<User User_Name="GGARDNER" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Gail Gardner" />
+<User User_Name="GGUADAR" Default_Facility="520 E FOOTHILL BLVD #A" Role="Medical Assistant" Physician_Library_ID="0" person_name="Guillermina Guadarrama" />
+<User User_Name="GLERCEL" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Physician" Physician_Library_ID="222" person_name="Gregory Lercel, M.D." />
+<User User_Name="GLRODRIGUEZ" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Gloria Rodriguez" />
+<User User_Name="GMARCIAL" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Genesis Marcial" />
+<User User_Name="GMARIA" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="Maria Guzman" />
+<User User_Name="GMIYA" Default_Facility="9190 HAVEN AVENUE (Haven Urgent Care)" Role="Physician" Physician_Library_ID="231" person_name="Dr. Glenn Miya" />
+<User User_Name="GMONTES" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Gloria Montes" />
+<User User_Name="GOKUL" Default_Facility="1904 N OG AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Dr. Gokula Kannan" />
+<User User_Name="GPARIKH" Default_Facility="1866 N OG AVE # 202" Role="Physician" Physician_Library_ID="4296" person_name="Dr. Gaurav Parikh MD" />
+<User User_Name="GPATWA" Default_Facility="790 E BONITA AVE" Role="Physician" Physician_Library_ID="244" person_name="Dr.Geeta Patwa MD" />
+<User User_Name="GRODRIGUEZ" Default_Facility="1866 N OG AVE # 202" Role="Front Office" Physician_Library_ID="0" person_name="Gloria Rodriguez" />
+<User User_Name="GSADANA" Default_Facility="1940 N ORANGE GROVE" Role="Physician" Physician_Library_ID="256" person_name="Dr.Gurbinder S Sadana M.D" />
+<User User_Name="GVELOZ" Default_Facility="1866 N OG AVE # 202" Role="Front Office" Physician_Library_ID="0" person_name="Gabriela Veloz" />
+<User User_Name="GVILLALOBOS" Default_Facility="138 HARVARD AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Gloria Villalobos" />
+<User User_Name="GWAGNER" Default_Facility="1904 N OG AVE" Role="Coder" Physician_Library_ID="0" person_name="Gail Wagner" />
+<User User_Name="GYEPEZ" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Gricelda Yepez" />
+<User User_Name="HALLA" Default_Facility="8330 RED OAK" Role="Physician" Physician_Library_ID="179" person_name="Dr.Haritha Alla M.D" />
+<User User_Name="HAT_1" Default_Facility="8330 RED OAK" Role="Physician" Physician_Library_ID="4230" person_name="Dr.Haritha Alla M.D" />
+<User User_Name="HAT_2" Default_Facility="8330 RED OAK" Role="Physician" Physician_Library_ID="4233" person_name="Dr.Haritha Alla M.D" />
+<User User_Name="HAT_3" Default_Facility="8330 RED OAK" Role="Physician" Physician_Library_ID="4234" person_name="Dr.Haritha Alla M.D" />
+<User User_Name="HDAVIS" Default_Facility="1940 N ORANGE GROVE" Role="Physician" Physician_Library_ID="191" person_name="Dr.Heather L Davis M.D" />
+<User User_Name="HHECK" Default_Facility="520 E FOOTHILL BLVD #A" Role="Physician Assistant" Physician_Library_ID="4191" person_name="Heather Heck" />
+<User User_Name="HHMAUNG" Default_Facility="138 HARVARD AVE" Role="Physician" Physician_Library_ID="3257" person_name="Hwang, Hla Myint Maung S" />
+<User User_Name="HMAKWANA" Default_Facility="8330 RED OAK" Role="Physician" Physician_Library_ID="4251" person_name="Hetalben Makwana MD" />
+<User User_Name="HMARTINEZ" Default_Facility="430 W BASELINE AVE" Role="Front Office" Physician_Library_ID="0" person_name="Heather Martinez" />
+<User User_Name="HNASAR" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="H. Nasar Basha" />
+<User User_Name="HOALOMARES" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Hilda Palomares" />
+<User User_Name="HREYES" Default_Facility="1904 N OG AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Heather Reyes" />
+<User User_Name="HRUANO" Default_Facility="138 HARVARD AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Haydee Ruano" />
+<User User_Name="HSANGHA" Default_Facility="1330 SAN BERNARDINO RD #G" Role="Medical Assistant" Physician_Library_ID="0" person_name="Hermandeep Sangha" />
+<User User_Name="HWILSON" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Heather Wilson" />
+<User User_Name="HYALAMANCHILI" Default_Facility="1940 N ORANGE GROVE" Role="Physician" Physician_Library_ID="4198" person_name="Dr.Harish Yalamanchili" />
+<User User_Name="IBAHENA" Default_Facility="1866 N OG AVE # 102" Role="Medical Assistant" Physician_Library_ID="0" person_name="Idalia Bahena" />
+<User User_Name="ICABRERA" Default_Facility="9170 HAVEN AVENUE, SUITE 120" Role="Medical Assistant" Physician_Library_ID="0" person_name="Irene Cabrera" />
+<User User_Name="ICONTRERAS" Default_Facility="9170 HAVEN AVENUE, SUITE 108" Role="Office Manager" Physician_Library_ID="0" person_name="Imelda Contreras" />
+<User User_Name="IMOLINA" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Imelda Molina" />
+<User User_Name="IOROZCO" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Isabel Orozco" />
+<User User_Name="IVELASQUEZ" Default_Facility="1940 N ORANGE GROVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Irene Velasquez" />
+<User User_Name="JACEVEDO" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Jessica Acevedo" />
+<User User_Name="JAGARCIA" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jasmine Garcia" />
+<User User_Name="JALTAMIRANO" Default_Facility="1866 N OG AVE # 202" Role="Front Office" Physician_Library_ID="0" person_name="Jodie Altamirano" />
+<User User_Name="JALVAREZ" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Jennifer Alvarez" />
+<User User_Name="JAMARTINEZ" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Jessica Martinez" />
+<User User_Name="JAMORIM" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jennifer Amorim" />
+<User User_Name="JARAIZA" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jazlinn Araiza" />
+<User User_Name="JAROMERO" Default_Facility="9170 HAVEN AVENUE, SUITE 120" Role="Front Office" Physician_Library_ID="0" person_name="Jacqueline Romero" />
+<User User_Name="JBASA" Default_Facility="1940 N ORANGE GROVE" Role="Physician" Physician_Library_ID="4197" person_name="Dr. Johanna V Basa MD" />
+<User User_Name="JCARDIEL" Default_Facility="520 E FOOTHILL BLVD #A" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jessica Cardiel" />
+<User User_Name="JCHAVEZ" Default_Facility="1940 N ORANGE GROVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jessica Chavez" />
+<User User_Name="JCORONA" Default_Facility="9170 HAVEN AVENUE, SUITE 108" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jessica Corona" />
+<User User_Name="JCORREA" Default_Facility="1904 N OG AVE" Role="Front Office" Physician_Library_ID="0" person_name="Jennifer Correa" />
+<User User_Name="JDEVERE" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Physician Assistant" Physician_Library_ID="120" person_name="John DeVere Jr., P.A-C" />
+<User User_Name="JDRIO" Default_Facility="1866 N OG AVE # 102" Role="Office Manager" Physician_Library_ID="0" person_name="Jessica Del Rio" />
+<User User_Name="JESTRELLA" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jesusa Estrella" />
+<User User_Name="JFLORES" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jessica Flores" />
+<User User_Name="JFUENTEZ" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jolene Fuentez" />
+<User User_Name="JGARCIA" Default_Facility="1866 N OG AVE # 104" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jennifer Garcia" />
+<User User_Name="JGOMEZ" Default_Facility="138 HARVARD AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jocelyn Gomez" />
+<User User_Name="JGOUBRAN" Default_Facility="790 E BONITA AVE" Role="Physician Assistant" Physician_Library_ID="1903" person_name="Jehan Goubran, PA-C" />
+<User User_Name="JGREENE" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name=" Jamie Greene" />
+<User User_Name="JHERNANDEZ" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jennifer Hernandez" />
+<User User_Name="JJONES" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Julia Jones" />
+<User User_Name="JKANG" Default_Facility="1904 N OG AVE" Role="Physician Assistant" Physician_Library_ID="4330" person_name="JASWINDER KANG" />
+<User User_Name="JLANZA" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jacqueline lanza" />
+<User User_Name="JLLAMAS" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jessica Liamas" />
+<User User_Name="JLOMELI" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Jennifer Lomeli" />
+<User User_Name="JLOPEZ" Default_Facility="1866 N OG AVE # 102" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jenny Lopez" />
+<User User_Name="JMARTINEZ" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Joanna Martinez" />
+<User User_Name="JMEDINA" Default_Facility="9190 HAVEN AVENUE (Haven Urgent Care)" Role="Physician Assistant" Physician_Library_ID="1921" person_name="John Medina, PA" />
+<User User_Name="JMICHEL" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jessica Michel" />
+<User User_Name="JMORALES" Default_Facility="1866 N OG AVE # 102" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jacqueline Morales" />
+<User User_Name="JMUNOZ" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Physician" Physician_Library_ID="4195" person_name="Dr. Jhonatan Teodoro Munoz Espinoza" />
+<User User_Name="JORTEGA" Default_Facility="1866 N OG AVE # 102-B" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jamileth Ortega" />
+<User User_Name="JPARTON" Default_Facility="CMG LAB AND ANCILLARY" Role="Technician" Physician_Library_ID="2877" person_name="John Parton" />
+<User User_Name="JPRASAD" Default_Facility="1904 N OG AVE" Role="Physician" Physician_Library_ID="100" person_name="Dr.Jeereddi A Prasad M.D" />
+<User User_Name="JPRASAD_E" Default_Facility="790 E BONITA AVE" Role="Physician" Physician_Library_ID="2834" person_name="Jprasad Emergency" />
+<User User_Name="JQUINTERO" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jackelyn Quintero" />
+<User User_Name="JRAMOS" Default_Facility="430 W BASELINE AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Joann Ramos" />
+<User User_Name="JREDDY" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Physician" Physician_Library_ID="248" person_name="Dr.Jayapal A. Reddy M.D" />
+<User User_Name="JREISS" Default_Facility="790 E BONITA AVE" Role="Physician" Physician_Library_ID="251" person_name="Dr.Jill E Reiss M.D." />
+<User User_Name="JRIVERA" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jessica Rivera" />
+<User User_Name="JRODGERS" Default_Facility="585 N MTN AVE STE A" Role="Physician Assistant" Physician_Library_ID="254" person_name="Jane Rodgers PA" />
+<User User_Name="JROMERO" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jennie Romero" />
+<User User_Name="JSALAZAR" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jean Salazar" />
+<User User_Name="JSERRANO" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jennifer Serrano" />
+<User User_Name="JSETO" Default_Facility="9190 HAVEN AVENUE (Haven Urgent Care)" Role="Physician Assistant" Physician_Library_ID="3053" person_name="James Seto, PA" />
+<User User_Name="JSHOCKEY" Default_Facility="430 W BASELINE AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Judy Shockey" />
+<User User_Name="JTREMAZI" Default_Facility="1904 N OG AVE" Role="Physician" Physician_Library_ID="106" person_name="Dr.Jaffar A Tremazi" />
+<User User_Name="JVARA" Default_Facility="9190 HAVEN AVENUE (Haven Urgent Care)" Role="Front Office" Physician_Library_ID="0" person_name="Jennifer Vara" />
+<User User_Name="JVASQUEZ" Default_Facility="430 W BASELINE AVE" Role="Front Office" Physician_Library_ID="0" person_name="Judy Vasquez" />
+<User User_Name="JVILLEGAS" Default_Facility="1866 N OG AVE # 102" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jennifer Villegas" />
+<User User_Name="KABOUNASR" Default_Facility="8330 RED OAK" Role="Physician" Physician_Library_ID="2841" person_name="Dr. Khader Abounasr" />
+<User User_Name="KAGUIRRE" Default_Facility="8330 RED OAK" Role="Front Office" Physician_Library_ID="0" person_name="Kathy Aguirre Cuen" />
+<User User_Name="KATHIR" Default_Facility="1904 N OG AVE" Role="Front Office" Physician_Library_ID="0" person_name="kathir velan" />
+<User User_Name="KBHATT" Default_Facility="160 E ARTESIA STE 220" Role="Physician" Physician_Library_ID="4304" person_name="Dr.Kausha Bhatt" />
+<User User_Name="KCERVANTES" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Karen Cervantes" />
+<User User_Name="KCHANDURI" Default_Facility="138 HARVARD AVE" Role="Physician" Physician_Library_ID="4294" person_name="Dr.Krishi Chanduri MD" />
+<User User_Name="KECHOLS" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="Krystal Echols" />
+<User User_Name="KEEKLO" Default_Facility="CMG LAB AND ANCILLARY" Role="Technician" Physician_Library_ID="2871" person_name="Keren Eeklo" />
+<User User_Name="KFRENCH" Default_Facility="520 E FOOTHILL BLVD #A" Role="Physician" Physician_Library_ID="2861" person_name="Karen French" />
+<User User_Name="KFRIAS" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Kelly Frias" />
+<User User_Name="KGOMEZ" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Karina Gomez" />
+<User User_Name="KHALL" Default_Facility="160 E ARTESIA STE 220" Role="Office Manager" Physician_Library_ID="0" person_name="Karen Hall" />
+<User User_Name="KIRANK" Default_Facility="8330 RED OAK" Role="Medical Assistant" Physician_Library_ID="0" person_name="kirank" />
+<User User_Name="KKARTHI" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="K.Karthick" />
+<User User_Name="KKUGLER" Default_Facility="138 HARVARD AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Kristen Kugler" />
+<User User_Name="KLE" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Kim Le" />
+<User User_Name="KLINEBERGER" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Kameron Lineberger" />
+<User User_Name="KMARY" Default_Facility="790 E BONITA AVE" Role="Physician" Physician_Library_ID="2815" person_name="Dr.Kasem Mary" />
+<User User_Name="KONEILL" Default_Facility="591 N 13TH AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Kasey O'Neill" />
+<User User_Name="KQUIROZ" Default_Facility="1940 N ORANGE GROVE" Role="Front Office" Physician_Library_ID="0" person_name="Kendall Quiroz" />
+<User User_Name="KRISHNA" Default_Facility="138 HARVARD AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Krishna Kumar" />
+<User User_Name="KRODRIGUEZ" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Katie Rodriguez" />
+<User User_Name="KSERNA" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Karen Guerrero Serna" />
+<User User_Name="KSSHALINI" Default_Facility="790 E BONITA AVE" Role="Coder" Physician_Library_ID="0" person_name="K.S. Shalini" />
+<User User_Name="KTAYLOR" Default_Facility="1866 N OG AVE # 102" Role="Medical Assistant" Physician_Library_ID="0" person_name="Kimberly Taylor" />
+<User User_Name="KURIBE" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Kelly Uribe" />
+<User User_Name="KWALLACE" Default_Facility="1904 N OG AVE" Role="Front Office" Physician_Library_ID="0" person_name="Kathy Wallace" />
+<User User_Name="LANN" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Leigh Ann Walls" />
+<User User_Name="LAREVALO" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Lily Arevalo" />
+<User User_Name="LAYALA" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Lorena  Ayala" />
+<User User_Name="LBARRIENTOS" Default_Facility="138 HARVARD AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Leslie Barrientos" />
+<User User_Name="LBUTLER" Default_Facility="790 E BONITA AVE" Role="Physician" Physician_Library_ID="2782" person_name="Dr.Lisa Butler MD" />
+<User User_Name="LCASTRO" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Linda Castro" />
+<User User_Name="LDELTORO" Default_Facility="790 E BONITA AVE" Role="Physician Assistant" Physician_Library_ID="2826" person_name="Lyda Del Toro" />
+<User User_Name="LDIAZ" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Laura Diaz" />
+<User User_Name="LGOMEZ" Default_Facility="138 HARVARD AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Lucia Gomez" />
+<User User_Name="LHAYWOOD" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Lyanna Haywood" />
+<User User_Name="LHERNANDEZ" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Lizette Hernandez" />
+<User User_Name="LHOBBS" Default_Facility="430 W BASELINE AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Linda Hobbs" />
+<User User_Name="LIHERNANDEZ" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Liliana Hernandez" />
+<User User_Name="LLINARES" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Laura Linares" />
+<User User_Name="LMENDEZ" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Lorraine Mendez" />
+<User User_Name="LMENDOZA" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Liliana Mendoza" />
+<User User_Name="LNATHAN" Default_Facility="790 E BONITA AVE" Role="Coder" Physician_Library_ID="0" person_name="Loganathan" />
+<User User_Name="LNUNEZ" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Liliana Nunez" />
+<User User_Name="LPITTS" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Lisa Pitts" />
+<User User_Name="LRAPTIS" Default_Facility="1866 N OG AVE # 202" Role="Physician" Physician_Library_ID="3101" person_name="Lisa Raptis, M.D." />
+<User User_Name="LREYES" Default_Facility="9190 HAVEN AVENUE (HAVEN URGENT CARE)" Role="Physician Assistant" Physician_Library_ID="3559" person_name="Lydia Reyes-FNP-BC" />
+<User User_Name="LROMO" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Liliana Romo" />
+<User User_Name="LRUELAS" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Lilly Ruelas" />
+<User User_Name="LSANCHEZ" Default_Facility="1904 N OG AVE" Role="Front Office" Physician_Library_ID="0" person_name="Leda Tec-Sanchez" />
+<User User_Name="LSANDOVAL" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Lourdes Sandoval" />
+<User User_Name="LTANYA" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Laborin, Tanya" />
+<User User_Name="LTHEROITH" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Physician Assistant" Physician_Library_ID="4064" person_name="Leslie Vanessa Theroith FNP" />
+<User User_Name="LTORREZ" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Office Manager" Physician_Library_ID="0" person_name="Lynn Torrez" />
+<User User_Name="LVALENCIA" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Lucia Valencia" />
+<User User_Name="LVANYO" Default_Facility="138 HARVARD AVE" Role="Physician" Physician_Library_ID="270" person_name="Lori L. Vanyo, M.D." />
+<User User_Name="LVEGA" Default_Facility="9170 HAVEN AVENUE, SUITE 120" Role="Medical Assistant" Physician_Library_ID="0" person_name="Linda Vega" />
+<User User_Name="LVILLALOBOS" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Lesli Villalobos" />
+<User User_Name="LVILLAR" Default_Facility="520 E FOOTHILL BLVD #A" Role="Medical Assistant" Physician_Library_ID="0" person_name="Leslie Del Villar" />
+<User User_Name="LZACARIASS" Default_Facility="1940 N ORANGE GROVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Lizeth Zacariass" />
+<User User_Name="MAFLORES" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Martha Flores" />
+<User User_Name="MAGUILAR" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Melissa Aguilar" />
+<User User_Name="MAGUILERA" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Marlene Aguilera" />
+<User User_Name="MAGUIRRE" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Michelle Aguirre" />
+<User User_Name="MATEST" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="matestfname matestlname" />
+<User User_Name="MAYALA" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Marlene Ayala" />
+<User User_Name="MA_1" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="MA_1" />
+<User User_Name="MA_5" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="MA_5" />
+<User User_Name="MA_7" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="MA_7" />
+<User User_Name="MBUKHARI" Default_Facility="790 E BONITA AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Marium Bukhari" />
+<User User_Name="MCAPEZZUTO" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Melanie Capezzuto" />
+<User User_Name="MCASTREJON" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Mayra Castrejon" />
+<User User_Name="MCORI" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Cori Manjarrez" />
+<User User_Name="MCORTEZ" Default_Facility="430 W BASELINE AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Martina Cortez" />
+<User User_Name="MDANA" Default_Facility="1866 N OG AVE # 202" Role="Front Office" Physician_Library_ID="0" person_name="Dana Martinez" />
+<User User_Name="MDELTORO" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Margarita Deltoro" />
+<User User_Name="MDETTMAR" Default_Facility="520 E FOOTHILL BLVD #A" Role="Physician Assistant" Physician_Library_ID="4204" person_name="Meredith Dettmar PA" />
+<User User_Name="MDILSHAD" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="M. Dilshad" />
+<User User_Name="MFLORES" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Maria Flores" />
+<User User_Name="MGUERRERO" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Melissa Guerrero" />
+<User User_Name="MHANSON" Default_Facility="790 E BONITA AVE" Role="Physician" Physician_Library_ID="206" person_name="Dr.Molly Hanson MD" />
+<User User_Name="MITURRALDE" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Marilu Iturralde" />
+<User User_Name="MJOHNSON" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="Monet Johnson" />
+<User User_Name="MKIDDLE" Default_Facility="9190 HAVEN AVENUE (Haven Urgent Care)" Role="Physician Assistant" Physician_Library_ID="3142" person_name="Matthew Kiddle PA" />
+<User User_Name="MLEDESMA" Default_Facility="1866 N OG AVE # 104" Role="Physician Assistant" Physician_Library_ID="3076" person_name="Michelle Ledesma" />
+<User User_Name="MLEDESMA_MA" Default_Facility="1866 N OG AVE # 104" Role="Medical Assistant" Physician_Library_ID="0" person_name="Michelle Ledesma" />
+<User User_Name="MLEDESMA_OM" Default_Facility="1866 N OG AVE # 104" Role="Office Manager" Physician_Library_ID="0" person_name="Michelle Ledesma" />
+<User User_Name="MLEO" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="Mario Leonrd" />
+<User User_Name="MLORRAINE" Default_Facility="CMG LAB AND ANCILLARY" Role="Front Office" Physician_Library_ID="0" person_name="Mendez  Lorraine" />
+<User User_Name="MLOZANO" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="Michelle Lozano" />
+<User User_Name="MLUCERO" Default_Facility="1866 N OG AVE # 102-B" Role="Medical Assistant" Physician_Library_ID="0" person_name="Melody Kelly" />
+<User User_Name="MMARQUEZ" Default_Facility="9170 HAVEN AVENUE, SUITE 108" Role="Medical Assistant" Physician_Library_ID="0" person_name="Maria Marquez" />
+<User User_Name="MMCCLELLAN" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Mmcclellan" />
+<User User_Name="MMEDARIS" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Marianna Medaris" />
+<User User_Name="MMERCADO" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Maria Mercado" />
+<User User_Name="MMUTHIAH" Default_Facility="1866 N OG AVE # 202" Role="Physician" Physician_Library_ID="234" person_name="Dr.Muthusamy Muthiah M.D" />
+<User User_Name="MNANCY" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Mendez Nancy" />
+<User User_Name="MOCHOA" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Monica Ochoa" />
+<User User_Name="MOLVERA" Default_Facility="430 W BASELINE AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Monica Olvera" />
+<User User_Name="MORTIZ" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Mona Ortiz" />
+<User User_Name="MOVIEDO" Default_Facility="138 HARVARD AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Miriam Oviedo" />
+<User User_Name="MOZUNA" Default_Facility="1866 N OG AVE # 202" Role="Front Office" Physician_Library_ID="0" person_name="Marisol Ozuna" />
+<User User_Name="MPEREZ" Default_Facility="520 E FOOTHILL BLVD #A" Role="Office Manager" Physician_Library_ID="0" person_name="Mayra Perez" />
+<User User_Name="MSALAZAR" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Marivel Salazar" />
+<User User_Name="MSANCHEZ" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Maria Sanchez" />
+<User User_Name="MSARA" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="M.Saranya" />
+<User User_Name="MSCHMIDT" Default_Facility="790 E BONITA AVE" Role="Physician" Physician_Library_ID="260" person_name="Dr.Miriam Schmidt MD" />
+<User User_Name="MSERNA" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Miriam Serna" />
+<User User_Name="MSILVA" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Michelle Silva" />
+<User User_Name="MSORIA" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Maria Soria" />
+<User User_Name="MSORIA_E" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Msoria_E" />
+<User User_Name="MUT_1" Default_Facility="1866 N OG AVE # 202" Role="Physician" Physician_Library_ID="4240" person_name="Dr.Muthusamy Muthiah M.D" />
+<User User_Name="MUT_2" Default_Facility="1866 N OG AVE # 202" Role="Physician" Physician_Library_ID="4241" person_name="Dr.Muthusamy Muthiah M.D" />
+<User User_Name="MUT_3" Default_Facility="1866 N OG AVE # 202" Role="Physician" Physician_Library_ID="4281" person_name="Dr.Muthusamy Muthiah M.D" />
+<User User_Name="MUT_4" Default_Facility="1866 N OG AVE # 202" Role="Physician" Physician_Library_ID="4282" person_name="Dr.Muthusamy Muthiah M.D" />
+<User User_Name="MVALENCIA" Default_Facility="520 E FOOTHILL BLVD #C" Role="Physician" Physician_Library_ID="4332" person_name="Mark Valencia" />
+<User User_Name="MVALENZUELA" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Marytza Valenzuela" />
+<User User_Name="MWILLIAMS" Default_Facility="9190 HAVEN AVENUE (Haven Urgent Care)" Role="Physician" Physician_Library_ID="3108" person_name="Melissa Williams FNP" />
+<User User_Name="MZAVALA" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Medical Assistant" Physician_Library_ID="0" person_name="Michael Zavala" />
+<User User_Name="MZEPEDA" Default_Facility="1880 N. ORANGE GROVE AVENUE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Maria Zepeda" />
+<User User_Name="NALSTON" Default_Facility="1940 N ORANGE GROVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Nicole Alston" />
+<User User_Name="NATINT" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Physician" Physician_Library_ID="4323" person_name="Dr.NYEIN AYE TINT MD" />
+<User User_Name="NBANUELOS" Default_Facility="1904 N OG AVE" Role="Front Office" Physician_Library_ID="0" person_name="Nayeli Banuelos" />
+<User User_Name="NBARRAGAN" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Nancy Barragan" />
+<User User_Name="NCOLLAZA" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Norma Collaza" />
+<User User_Name="NCOLLAZO" Default_Facility="1866 N OG AVE # 202" Role="Front Office" Physician_Library_ID="0" person_name="Norma Collazo" />
+<User User_Name="NELTAHIR" Default_Facility="1940 N ORANGE GROVE" Role="Physician" Physician_Library_ID="2693" person_name="Dr.Nadir A Eltahir" />
+<User User_Name="NFLAZCANO" Default_Facility="790 E BONITA AVE" Role="Physician" Physician_Library_ID="4279" person_name="Nallely Flores Lazcano MD" />
+<User User_Name="NGUPTA" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Physician" Physician_Library_ID="204" person_name="Neeraj Gupta, M.D." />
+<User User_Name="NHANRAHAN" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Nicole Hanrahan" />
+<User User_Name="NIRMALA" Default_Facility="1904 N OG AVE" Role="Office Manager" Physician_Library_ID="0" person_name="S.Nirmala" />
+<User User_Name="NJIMENEZ" Default_Facility="1940 N ORANGE GROVE" Role="Front Office" Physician_Library_ID="0" person_name="Nancy Jimenez" />
+<User User_Name="NMANUKYAN" Default_Facility="1866 N OG AVE # 102" Role="Medical Assistant" Physician_Library_ID="0" person_name="Natalie Manukyan" />
+<User User_Name="NMERLA" Default_Facility="1904 N OG AVE" Role="Physician" Physician_Library_ID="3074" person_name="Dr. Nischita Merla" />
+<User User_Name="NPATEL" Default_Facility="1866 N OG AVE # 104" Role="Physician" Physician_Library_ID="104" person_name="Dr.Nilem Patel M.D" />
+<User User_Name="NPRECIADO" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Natalie Preciado" />
+<User User_Name="NRUESGA" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Natalie Ruesga" />
+<User User_Name="NSALAZAR" Default_Facility="520 E FOOTHILL BLVD #A" Role="Medical Assistant" Physician_Library_ID="0" person_name="Nayali Salazar" />
+<User User_Name="NTANEJA" Default_Facility="790 E BONITA AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Nisha Taneja" />
+<User User_Name="NVANGALA" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Physician" Physician_Library_ID="3111" person_name="Dr. Nitanth R. Vangala" />
+<User User_Name="NWALKER" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Nitza Walker" />
+<User User_Name="OCASTRO" Default_Facility="790 E BONITA AVE" Role="Physician" Physician_Library_ID="3110" person_name="Dr.Ower Castro" />
+<User User_Name="OGARCIA" Default_Facility="1866 N OG AVE # 202" Role="Front Office" Physician_Library_ID="0" person_name="Oscar Garcia" />
+<User User_Name="OJESSIE" Default_Facility="1940 N ORANGE GROVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Jessie O'Brien" />
+<User User_Name="OMTEST" Default_Facility="1904 N OG AVE" Role="Office Manager" Physician_Library_ID="0" person_name="omtestfname omtestlname" />
+<User User_Name="OM_5" Default_Facility="138 HARVARD AVE" Role="Office Manager" Physician_Library_ID="0" person_name="OM_5" />
+<User User_Name="OM_7" Default_Facility="138 HARVARD AVE" Role="Office Manager" Physician_Library_ID="0" person_name="OM_7" />
+<User User_Name="PARIAL" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Platas, Arial" />
+<User User_Name="PA_1" Default_Facility="COUNTRY OAKS" Role="Physician Assistant" Physician_Library_ID="2853" person_name="PA_1" />
+<User User_Name="PCAUDILLO" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Patricia Caudillo" />
+<User User_Name="PCHIA" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Priscilla Chia" />
+<User User_Name="PERNIE" Default_Facility="CMG LAB AND ANCILLARY" Role="Technician" Physician_Library_ID="2869" person_name="Pererras  Ernie" />
+<User User_Name="PERODRIGUEZ" Default_Facility="138 HARVARD AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Penny Rodriguez" />
+<User User_Name="PFT" Default_Facility="CMG LAB AND ANCILLARY" Role="Machine" Physician_Library_ID="4190" person_name="PFT" />
+<User User_Name="PGALVAN" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Phyllis Galvan" />
+<User User_Name="PGHAYAL" Default_Facility="1866 N OG AVE # 202" Role="Physician" Physician_Library_ID="4196" person_name="Dr. Puneet Ghayal" />
+<User User_Name="PHY_1" Default_Facility="1904 N OG AVE" Role="Physician" Physician_Library_ID="2854" person_name="PHY_1" />
+<User User_Name="PHY_7" Default_Facility="1904 N OG AVE" Role="Physician" Physician_Library_ID="4328" person_name="PHY_7" />
+<User User_Name="PJPAUL" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="Philip Jayapaul. G" />
+<User User_Name="PKUO" Default_Facility="1880 N. ORANGE GROVE AVENUE" Role="Office Manager" Physician_Library_ID="0" person_name="Pei Kuo FNP" />
+<User User_Name="PLAI" Default_Facility="1904 N OG AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Phillip Lai" />
+<User User_Name="PLETO" Default_Facility="9170 HAVEN AVENUE, SUITE 108" Role="Front Office" Physician_Library_ID="0" person_name="Patty Leto" />
+<User User_Name="PNICIFOROS" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Physician" Physician_Library_ID="237" person_name="Dr.Peter Niciforos M.D" />
+<User User_Name="PORR" Default_Facility="430 W BASELINE AVE" Role="Physician" Physician_Library_ID="2323" person_name="Dr. Paul Orr" />
+<User User_Name="PPORTILLO" Default_Facility="430 W BASELINE AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Patricia Portillo" />
+<User User_Name="PREETHA" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="Preetha" />
+<User User_Name="PRODRIGUEZ" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Paola Rodriguez" />
+<User User_Name="PTIRRE" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Priscilla Tirre" />
+<User User_Name="PUSHPA" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="Pushupavathy S" />
+<User User_Name="PVIJI" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="Viji P" />
+<User User_Name="PZEPEDA" Default_Facility="1940 N ORANGE GROVE" Role="Office Manager" Physician_Library_ID="0" person_name="Patricia Zepeda" />
+<User User_Name="RACHEL" Default_Facility="790 E BONITA AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Rachel" />
+<User User_Name="RAJINI" Default_Facility="1904 N OG AVE" Role="Office Manager" Physician_Library_ID="0" person_name="P.Rajinikanth" />
+<User User_Name="RALANIZ" Default_Facility="1904 N OG AVE" Role="Front Office" Physician_Library_ID="0" person_name="Rachel Alaniz" />
+<User User_Name="RASHEED" Default_Facility="1904 N OG AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Rasheed Mohammed" />
+<User User_Name="RAT_1" Default_Facility="1866 N OG AVE # 202" Role="Physician" Physician_Library_ID="4238" person_name="Dr.Rama K Thumati M.D" />
+<User User_Name="RAT_2" Default_Facility="1866 N OG AVE # 202" Role="Physician" Physician_Library_ID="4239" person_name="Dr.Rama K Thumati M.D" />
+<User User_Name="RAT_3" Default_Facility="1866 N OG AVE # 202" Role="Physician" Physician_Library_ID="4283" person_name="Dr.Rama K Thumati M.D" />
+<User User_Name="RAT_4" Default_Facility="1866 N OG AVE # 202" Role="Physician" Physician_Library_ID="4284" person_name="Dr.Rama K Thumati M.D" />
+<User User_Name="RBEHROZ" Default_Facility="138 HARVARD AVE" Role="Front Office" Physician_Library_ID="0" person_name="Rashed Behroz" />
+<User User_Name="RBENITEZ" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Rebecca Benitez" />
+<User User_Name="RCANTRELL" Default_Facility="430 W BASELINE AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Rosemary Cantrell" />
+<User User_Name="RCASAS" Default_Facility="430 W BASELINE AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Rita Casas" />
+<User User_Name="RCURIEL" Default_Facility="1940 N ORANGE GROVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Rita Curiel" />
+<User User_Name="RERICA" Default_Facility="1904 N OG AVE" Role="Front Office" Physician_Library_ID="0" person_name="Eric Ruiz" />
+<User User_Name="RESPINOZA" Default_Facility="1330 SAN BERNARDINO RD #G" Role="Medical Assistant" Physician_Library_ID="0" person_name="Rosa Espinoza" />
+<User User_Name="RFLAMENCO" Default_Facility="9170 HAVEN AVENUE, SUITE 120" Role="Medical Assistant" Physician_Library_ID="0" person_name="Rosa Flamenco" />
+<User User_Name="RGABBRIELLINI" Default_Facility="520 E FOOTHILL BLVD #A" Role="Front Office" Physician_Library_ID="0" person_name="Regina Gabbriellini" />
+<User User_Name="RGERONIMO" Default_Facility="9190 HAVEN AVENUE (Haven Urgent Care)" Role="Physician" Physician_Library_ID="203" person_name="Dr.Redemption Geronimo MD" />
+<User User_Name="RGONZALES" Default_Facility="1866 N OG AVE # 202" Role="Front Office" Physician_Library_ID="0" person_name="Roxann Gonzales" />
+<User User_Name="RGRANADOS" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Raul Granados" />
+<User User_Name="RGT_1" Default_Facility="9190 HAVEN AVENUE (Haven Urgent Care)" Role="Physician" Physician_Library_ID="4285" person_name="Dr.Redemption Geronimo MD" />
+<User User_Name="RGT_2" Default_Facility="9190 HAVEN AVENUE (Haven Urgent Care)" Role="Physician" Physician_Library_ID="4286" person_name="Dr.Redemption Geronimo MD" />
+<User User_Name="RGT_3" Default_Facility="9190 HAVEN AVENUE (Haven Urgent Care)" Role="Physician" Physician_Library_ID="4287" person_name="Dr.Redemption Geronimo MD" />
+<User User_Name="RHADDAD" Default_Facility="8330 RED OAK" Role="Medical Assistant" Physician_Library_ID="0" person_name="Riyad Haddad" />
+<User User_Name="RHALL" Default_Facility="790 E BONITA AVE" Role="Physician" Physician_Library_ID="205" person_name="Dr.Roger Hall DO" />
+<User User_Name="RHANSON" Default_Facility="138 HARVARD AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Roberta  Hanson" />
+<User User_Name="RJACOBY" Default_Facility="430 W BASELINE AVE" Role="Physician" Physician_Library_ID="2839" person_name="Dr. Robyn Jacoby" />
+<User User_Name="RJONES" Default_Facility="790 E BONITA AVE" Role="Physician" Physician_Library_ID="213" person_name="Dr.Robert C Jones M.D" />
+<User User_Name="RJUAREZ" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Renee Juarez" />
+<User User_Name="RMARWAHA" Default_Facility="1866 N OG AVE # 102-B" Role="Physician" Physician_Library_ID="227" person_name="Dr.Rishu Marwaha M.D" />
+<User User_Name="RMEDINA" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Office Manager" Physician_Library_ID="0" person_name="Rosie Medina" />
+<User User_Name="RMEGA" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="R.Meghala" />
+<User User_Name="RMEGALA" Default_Facility="790 E BONITA AVE" Role="Coder" Physician_Library_ID="0" person_name="R. Megala" />
+<User User_Name="RMERLA" Default_Facility="790 E BONITA AVE" Role="Physician" Physician_Library_ID="3075" person_name="Dr. Ramanna Merla" />
+<User User_Name="RMORENO" Default_Facility="138 HARVARD AVE" Role="Front Office" Physician_Library_ID="0" person_name="RaeAnne Moreno" />
+<User User_Name="RPGANGA" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="Pavithra Ganga.R" />
+<User User_Name="RPRADHAN" Default_Facility="1904 N OG AVE" Role="Physician" Physician_Library_ID="105" person_name="Dr.Rita K Pradhan M.D" />
+<User User_Name="RPRADHAN_E" Default_Facility="790 E BONITA AVE" Role="Physician" Physician_Library_ID="2835" person_name="Rpradhan Emergency" />
+<User User_Name="RPREETHA" Default_Facility="790 E BONITA AVE" Role="Coder" Physician_Library_ID="0" person_name="R. Preetha" />
+<User User_Name="RREDDY" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Physician" Physician_Library_ID="247" person_name="Dr.Radha T. Reddy M.D" />
+<User User_Name="RRIVERA" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Office Manager" Physician_Library_ID="0" person_name="Raul Rivera" />
+<User User_Name="RSATHEESH" Default_Facility="1904 N OG AVE" Role="Office Manager" Physician_Library_ID="0" person_name="R Satheesh" />
+<User User_Name="RSHANTHI" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="R. Shanthi" />
+<User User_Name="RSINHA" Default_Facility="1940 N ORANGE GROVE" Role="Physician" Physician_Library_ID="265" person_name="Dr.Rakesh Sinha MD" />
+<User User_Name="RSMILEY" Default_Facility="9190 HAVEN AVENUE (Haven Urgent Care)" Role="Physician Assistant" Physician_Library_ID="3113" person_name="Roxanne Smiley PAC" />
+<User User_Name="RSMITH" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Physician" Physician_Library_ID="2938" person_name="Raymond Smith, F.N.P" />
+<User User_Name="RSOTO" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Office Manager" Physician_Library_ID="0" person_name="Rosalba Soto" />
+<User User_Name="RSTELLA" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Rebecca Stella" />
+<User User_Name="RTHUMATI" Default_Facility="1866 N OG AVE # 202" Role="Physician" Physician_Library_ID="268" person_name="Dr.Rama K Thumati M.D" />
+<User User_Name="RTOVAR" Default_Facility="138 HARVARD AVE" Role="Front Office" Physician_Library_ID="0" person_name="Rosario Tovar" />
+<User User_Name="RVALERIE" Default_Facility="CMG LAB AND ANCILLARY" Role="Technician" Physician_Library_ID="2870" person_name="Riddle  Valerie" />
+<User User_Name="RVENU" Default_Facility="790 E BONITA AVE" Role="Coder" Physician_Library_ID="0" person_name="R. Venugopal" />
+<User User_Name="RWALIA" Default_Facility="790 E BONITA AVE" Role="Physician" Physician_Library_ID="912" person_name="Dr. Rajeev K Walia" />
+<User User_Name="SADUSUMALLI" Default_Facility="1866 N OG AVE # 202" Role="Physician" Physician_Library_ID="4290" person_name="Sundeep Adusumalli MD" />
+<User User_Name="SARCHILA" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Shirly Archila" />
+<User User_Name="SAYESHA" Default_Facility="8330 RED OAK" Role="Medical Assistant" Physician_Library_ID="0" person_name="sayesha" />
+<User User_Name="SBALA" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="S.Balaji" />
+<User User_Name="SBARKATH" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="S.Barakathnisha" />
+<User User_Name="SBARRAS" Default_Facility="138 HARVARD AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Stephanie Barras" />
+<User User_Name="SBARROS" Default_Facility="138 HARVARD AVE" Role="Front Office" Physician_Library_ID="0" person_name="Stephannie Barros" />
+<User User_Name="SBERIDON" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Sharon Beridon" />
+<User User_Name="SBEYENE" Default_Facility="9170 HAVEN AVENUE, SUITE 108" Role="Physician" Physician_Library_ID="183" person_name="Sophia Beyene, D. 0" />
+<User User_Name="SBLACKARD" Default_Facility="1866 N OG AVE # 102-B" Role="Medical Assistant" Physician_Library_ID="0" person_name="Shannon Blackard" />
+<User User_Name="SBLAKELY" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Susan Blakely" />
+<User User_Name="SBOJORQUEZ" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Susie Bojorquez" />
+<User User_Name="SBREKHUS" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Physician" Physician_Library_ID="3066" person_name="Sharyn Brekhus, M.D." />
+<User User_Name="SCABRERA" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Stefanie Cabrera" />
+<User User_Name="SCASTILLO" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Silvia Castillo" />
+<User User_Name="SCERVANTES" Default_Facility="1904 N OG AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Sandra Cervantes" />
+<User User_Name="SCLARK" Default_Facility="9190 HAVEN AVENUE (Haven Urgent Care)" Role="Physician Assistant" Physician_Library_ID="3104" person_name="Stephanie Clark-Poveda, PA-C" />
+<User User_Name="SCLONTS" Default_Facility="520 E FOOTHILL BLVD #A" Role="Physician Assistant" Physician_Library_ID="2860" person_name="Charlaine S Clonts" />
+<User User_Name="SDAZA" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Soledad Daza" />
+<User User_Name="SDEATHRIAGE" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Saralyn Deathriage" />
+<User User_Name="SDELGADO" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Sabrina Delgado" />
+<User User_Name="SFELIX" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Sonia Felix" />
+<User User_Name="SGKUMAR" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="S.Ganesh Kumar" />
+<User User_Name="SIBANEZ" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Sandy Ibanez" />
+<User User_Name="SJAIN" Default_Facility="1940 N ORANGE GROVE" Role="Physician" Physician_Library_ID="713" person_name="Dr. Sarika Jain MD" />
+<User User_Name="SJEEREDDI" Default_Facility="790 E BONITA AVE" Role="Physician" Physician_Library_ID="211" person_name="Dr.Sudathi Jeereddi MD" />
+<User User_Name="SKONA" Default_Facility="1866 N OG AVE # 102" Role="Physician" Physician_Library_ID="101" person_name="Dr.Sudhakar R Kona M.D" />
+<User User_Name="SLEON" Default_Facility="1866 N OG AVE # 202" Role="Front Office" Physician_Library_ID="0" person_name="Sandra Leon" />
+<User User_Name="SLOPEZ" Default_Facility="430 W BASELINE AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Stacy Lopez" />
+<User User_Name="SMALSBERGER" Default_Facility="430 W BASELINE AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Suzanne Malsberger" />
+<User User_Name="SMELENDREZ" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Sandra Melendrez" />
+<User User_Name="SMICHEAL" Default_Facility="790 E BONITA AVE" Role="Coder" Physician_Library_ID="0" person_name="S. Micheal raj" />
+<User User_Name="SMONTOYA" Default_Facility="1904 N OG AVE" Role="Front Office" Physician_Library_ID="0" person_name="Saleane Montoya" />
+<User User_Name="SMORNI" Default_Facility="138 HARVARD AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Shah, Morni" />
+<User User_Name="SMRAJ" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="S.Micheal Raj" />
+<User User_Name="SMULLANGI" Default_Facility="138 HARVARD AVE" Role="Physician" Physician_Library_ID="233" person_name="Sivaprasad Mullangi, M.D., F.A.C.S." />
+<User User_Name="SNAZERI" Default_Facility="9170 HAVEN AVENUE, SUITE 120" Role="Physician" Physician_Library_ID="2857" person_name="Dr. Kavoos C Nazeri" />
+<User User_Name="SOFELIX" Default_Facility="591 N 13TH AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Sonia Felix" />
+<User User_Name="SOROZCO" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Sandra Orozco" />
+<User User_Name="SPRIYA" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="Shanmuga Priya R" />
+<User User_Name="SREVATHI" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="S.Revathi" />
+<User User_Name="SRINI" Default_Facility="1904 N OG AVE" Role="Front Office" Physician_Library_ID="0" person_name="B.Srinivasan" />
+<User User_Name="SROYBAL" Default_Facility="1940 N ORANGE GROVE" Role="Office Manager" Physician_Library_ID="0" person_name="Stephanie Roybal" />
+<User User_Name="SRUIZ" Default_Facility="8330 RED OAK" Role="Medical Assistant" Physician_Library_ID="0" person_name="Sandra Ruiz" />
+<User User_Name="SSRINATH" Default_Facility="160 E ARTESIA STE 220" Role="Physician" Physician_Library_ID="4289" person_name="Dr.Samudrala Srinath MD" />
+<User User_Name="SSUAZO" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Selena Suazo" />
+<User User_Name="SSUMMERS" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Office Manager" Physician_Library_ID="0" person_name="Susanna Summers" />
+<User User_Name="SSUNDAR" Default_Facility="790 E BONITA AVE" Role="Front Office" Physician_Library_ID="0" person_name="S. Sundarajan" />
+<User User_Name="STHIYAGU" Default_Facility="790 E BONITA AVE" Role="Coder" Physician_Library_ID="0" person_name="S. Thiyagarajan" />
+<User User_Name="SVARGAS" Default_Facility="1866 N OG AVE # 201" Role="Front Office" Physician_Library_ID="0" person_name="Vargas, Sonia" />
+<User User_Name="SVELIZ" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Sonia Veliz" />
+<User User_Name="SZAPIEN" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Front Office" Physician_Library_ID="0" person_name="Sarah Zapien" />
+<User User_Name="TACOSTA" Default_Facility="138 HARVARD AVE" Role="Front Office" Physician_Library_ID="0" person_name="Trina Acosta" />
+<User User_Name="TADMIN" Default_Facility="1904 N OG AVE" Role="Office Manager" Physician_Library_ID="0" person_name="Trans Admin" />
+<User User_Name="TFOLDEN" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Tania Folden" />
+<User User_Name="THERNANDEZ" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Front Office" Physician_Library_ID="0" person_name="Toila Hernandez" />
+<User User_Name="TKING" Default_Facility="1940 N ORANGE GROVE" Role="Office Manager" Physician_Library_ID="0" person_name="Terri King" />
+<User User_Name="TLEDESMA" Default_Facility="138 HARVARD AVE" Role="Front Office" Physician_Library_ID="0" person_name="Tiana ledesma" />
+<User User_Name="TLUCIO" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Theresa Lucio" />
+<User User_Name="TMA" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="TestMAFirstName MALastName" />
+<User User_Name="TMOY" Default_Facility="1866 N OG AVE # 202" Role="Physician" Physician_Library_ID="232" person_name="Dr.Tom Y Moy M.D" />
+<User User_Name="TPHAN" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Physician Assistant" Physician_Library_ID="2984" person_name="Trang Doan-Minh Phan, P.A.-C" />
+<User User_Name="TRAMON" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Teresa Ramon" />
+<User User_Name="TSAMS" Default_Facility="1866 N OG AVE # 104" Role="Physician" Physician_Library_ID="4331" person_name="Dr.Tatiana Sams MD" />
+<User User_Name="TSANCHEZ" Default_Facility="1866 N OG AVE # 202" Role="Medical Assistant" Physician_Library_ID="0" person_name="Tanya Sanchez" />
+<User User_Name="URGENTCARE_1" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Urgent Care 1" />
+<User User_Name="URGENTCARE_2" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Urgent Care 2" />
+<User User_Name="URGENTCARE_3" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Urgent Care 3" />
+<User User_Name="URGENTCARE_4" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Front Office" Physician_Library_ID="0" person_name="Urgent Care 4" />
+<User User_Name="UWARAICH" Default_Facility="1866 N OG AVE # 102-B" Role="Physician" Physician_Library_ID="3035" person_name="Dr. Uzma Waraich" />
+<User User_Name="VAGUILAR" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Virginia Aguilar" />
+<User User_Name="VALONSO" Default_Facility="1866 N OG AVE # 202" Role="Front Office" Physician_Library_ID="0" person_name="Veronica Alonso" />
+<User User_Name="VBARRERA" Default_Facility="1904 N OG AVE" Role="Front Office" Physician_Library_ID="0" person_name="Araliz Mancillas" />
+<User User_Name="VCARREON" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Victoria Carreon" />
+<User User_Name="VCASTRO_E" Default_Facility="790 E BONITA AVE" Role="Physician Assistant" Physician_Library_ID="2836" person_name="Vcastro Emergency" />
+<User User_Name="VELMA" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Velma D Yep NP-BC" />
+<User User_Name="VGONZALEZ" Default_Facility="1866 N OG AVE # 202" Role="Front Office" Physician_Library_ID="0" person_name="Vanessa Gonzalez" />
+<User User_Name="VGUZMAN" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Virginia Guzman" />
+<User User_Name="VHALL" Default_Facility="1866 N OG AVE # 101" Role="Medical Assistant" Physician_Library_ID="0" person_name="Vicky Hall" />
+<User User_Name="VHERNANDEZ" Default_Facility="520 E FOOTHILL BLVD #A" Role="Medical Assistant" Physician_Library_ID="0" person_name="Veronica Hernandez" />
+<User User_Name="VMUNOZ" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Vianey Munoz" />
+<User User_Name="VPEDREGO" Default_Facility="520 E FOOTHILL BLVD #A" Role="Physician Assistant" Physician_Library_ID="109" person_name="Vanessa Pedrego, PA-C" />
+<User User_Name="VRAMIREZ" Default_Facility="9190 HAVEN AVE 1ST FLR" Role="Medical Assistant" Physician_Library_ID="0" person_name="Vanessa Ramirez" />
+<User User_Name="VSEPULVEDA" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Vanessa Sepulveda" />
+<User User_Name="VSHUKLA" Default_Facility="790 E BONITA AVE" Role="Coder" Physician_Library_ID="0" person_name="Vivek Shukla" />
+<User User_Name="VYEP" Default_Facility="9190 HAVEN AVENUE (Haven Urgent Care)" Role="Physician Assistant" Physician_Library_ID="3077" person_name="Velma D Yep NP-BC" />
+<User User_Name="VZUKOWSKI" Default_Facility="1866 N OG AVE # 102-B" Role="Front Office" Physician_Library_ID="0" person_name="Vera Zukowski" />
+<User User_Name="VZUMARAN" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Venessa Zumaran" />
+<User User_Name="WDISCEPOLO" Default_Facility="520 E FOOTHILL BLVD #C" Role="Physician" Physician_Library_ID="3122" person_name="Dr.William L Discepolo" />
+<User User_Name="WMORALES" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Wendy Morales" />
+<User User_Name="YAKHRAM" Default_Facility="CMG LAB AND ANCILLARY" Role="Office Manager" Physician_Library_ID="0" person_name="Yazmeen Akhram" />
+<User User_Name="YAVILA" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Yannet Avila" />
+<User User_Name="YBENITEZ" Default_Facility="1940 N ORANGE GROVE" Role="Front Office" Physician_Library_ID="0" person_name="Yajaira Benitez" />
+<User User_Name="YFUENTES" Default_Facility="1904 N OG AVE" Role="Front Office" Physician_Library_ID="0" person_name="Yessica Fuentes" />
+<User User_Name="YGOMEZ" Default_Facility="1866 N OG AVE # 102" Role="Medical Assistant" Physician_Library_ID="0" person_name="Yuliana Gomez" />
+<User User_Name="YMARQUEZ" Default_Facility="160 E. ARTESIA STREET, STE #360" Role="Physician" Physician_Library_ID="4151" person_name="Yvette Marquez MD" />
+<User User_Name="YSAMENIEGA" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Yvonne Sameniega" />
+<User User_Name="YVEGA" Default_Facility="8330 RED OAK" Role="Medical Assistant" Physician_Library_ID="0" person_name="Yovanna Vega" />
+<User User_Name="YZERMENO" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Yanet Zermeno" />
+<User User_Name="ZLUEB" Default_Facility="1904 N OG AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Zulma Lueb" />
+<User User_Name="ZYESENIA" Default_Facility="790 E BONITA AVE" Role="Medical Assistant" Physician_Library_ID="0" person_name="Zamora Yesenia" />
+
+</UserList>

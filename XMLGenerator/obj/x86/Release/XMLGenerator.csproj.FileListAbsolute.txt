@@ -1,0 +1,7 @@
+C:\Users\srinivasanrm\Documents\Projects\XMLGenerator\XMLGenerator\bin\Release\XMLGenerator.exe.config
+C:\Users\srinivasanrm\Documents\Projects\XMLGenerator\XMLGenerator\bin\Release\XMLGenerator.exe
+C:\Users\srinivasanrm\Documents\Projects\XMLGenerator\XMLGenerator\bin\Release\XMLGenerator.pdb
+C:\Users\srinivasanrm\Documents\Projects\XMLGenerator\XMLGenerator\bin\Release\MySql.Data.dll
+C:\Users\srinivasanrm\Documents\Projects\XMLGenerator\XMLGenerator\obj\x86\Release\XMLGenerator.exe
+C:\Users\srinivasanrm\Documents\Projects\XMLGenerator\XMLGenerator\obj\x86\Release\XMLGenerator.pdb
+C:\Users\srinivasanrm\Documents\Projects\XMLGenerator\XMLGenerator\obj\x86\Release\XMLGenerator.csprojResolveAssemblyReference.cache

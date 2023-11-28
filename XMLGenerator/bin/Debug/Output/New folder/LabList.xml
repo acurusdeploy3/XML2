@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LabList>
+<Lab id="1" name="LabCorp" type="LAB" />
+<Lab id="2" name="Quest Diagnostics" type="LAB" />
+<Lab id="4" name="CentreLake Imaging &amp; Oncology" type="LAB" />
+<Lab id="5" name="Grove Diagnostic Imaging" type="LAB" />
+<Lab id="6" name="WestCliff Medical Laboratories Inc" type="LAB" />
+<Lab id="7" name="CMG Lab Centre" type="LAB" />
+<Lab id="8" name="AMA Laboratory" type="LAB" />
+<Lab id="9" name="Casa Colina" type="LAB" />
+<Lab id="10" name="Palm Imaging" type="LAB" />
+<Lab id="11" name="Whitefield Medical Lab" type="LAB" />
+<Lab id="12" name="PVHMC-Image" type="LAB" />
+<Lab id="13" name="SACH-Lab" type="LAB" />
+<Lab id="14" name="Queen Of The Valley Medical Centre" type="LAB" />
+<Lab id="15" name="Millennium Imaging Medical Center" type="LAB" />
+<Lab id="16" name="CMG Anc.-1866 #101" type="LAB" />
+<Lab id="17" name="Quest Diagnostics-Image" type="LAB" />
+<Lab id="18" name="Foundation Laboratory" type="LAB" />
+<Lab id="19" name="PVHMC-Lab" type="LAB" />
+<Lab id="20" name="SACH-Image" type="LAB" />
+<Lab id="21" name="Haven Urgent Care" type="LAB" />
+<Lab id="22" name="PVHMC SteadHeart &amp; Vascular Center - Non-Invasive Cardiology Request Form" type="LAB" />
+<Lab id="23" name="PVHMC SteadHeart &amp; Vascular Center - Vascular laboratory order form" type="LAB" />
+<Lab id="24" name="PVHMC - Cardiac Rehabilitation Initial Out-Patient Orders" type="LAB" />
+<Lab id="25" name="Valley Imaging Partners" type="LAB" />
+<Lab id="26" name="Foot Hill Hospital" type="LAB" />
+<Lab id="27" name="Atherotech Diagnostics Lab" type="LAB" />
+<Lab id="28" name="PVHMC - Pulmonology" type="LAB" />
+<Lab id="29" name="Loma Linda University Medical Center" type="LAB" />
+<Lab id="30" name="Others" type="LAB" />
+<Lab id="32" name="CMG Anc.-In House" type="LAB" />
+<Lab id="33" name="Berkeley Heart Lab" type="LAB" />
+<Lab id="34" name="Southern California Center for Neuroscience and Spine-Lab" type="LAB" />
+<Lab id="35" name="Southern California Center for Neuroscience and Spine-Image" type="LAB" />
+
+</LabList>

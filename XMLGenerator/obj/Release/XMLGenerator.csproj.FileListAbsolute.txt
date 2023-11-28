@@ -1,0 +1,8 @@
+C:\Users\AkilkumarK\Desktop\desk\support tool code lates\Multitenancy\.net framework 4.8\XMLGenerator\XMLGenerator\bin\Release\XMLGenerator.exe.config
+C:\Users\AkilkumarK\Desktop\desk\support tool code lates\Multitenancy\.net framework 4.8\XMLGenerator\XMLGenerator\bin\Release\XMLGenerator.exe
+C:\Users\AkilkumarK\Desktop\desk\support tool code lates\Multitenancy\.net framework 4.8\XMLGenerator\XMLGenerator\bin\Release\mysql.data.dll
+C:\Users\AkilkumarK\Desktop\desk\support tool code lates\Multitenancy\.net framework 4.8\XMLGenerator\XMLGenerator\obj\Release\XMLGenerator.csproj.AssemblyReference.cache
+C:\Users\AkilkumarK\Desktop\desk\support tool code lates\Multitenancy\.net framework 4.8\XMLGenerator\XMLGenerator\obj\Release\XMLGenerator.csproj.SuggestedBindingRedirects.cache
+C:\Users\AkilkumarK\Desktop\desk\support tool code lates\Multitenancy\.net framework 4.8\XMLGenerator\XMLGenerator\obj\Release\XMLGenerator.csproj.CoreCompileInputs.cache
+C:\Users\AkilkumarK\Desktop\desk\support tool code lates\Multitenancy\.net framework 4.8\XMLGenerator\XMLGenerator\obj\Release\XMLGenerator.csproj.CopyComplete
+C:\Users\AkilkumarK\Desktop\desk\support tool code lates\Multitenancy\.net framework 4.8\XMLGenerator\XMLGenerator\obj\Release\XMLGenerator.exe

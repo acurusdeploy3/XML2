@@ -1,0 +1,21 @@
+﻿<Properties StartupItem="XMLGenerator\XMLGenerator.csproj" RefactoringSettings.EnableRefactorings="True">
+  <MonoDevelop.Ide.Workspace ActiveConfiguration="Release|x86" />
+  <MonoDevelop.Ide.Workbench ActiveDocument="D:\XML files\Master_Vitals.xml">
+    <Files>
+      <File FileName="XMLGenerator\Program.cs" Line="1" Column="1" />
+      <File FileName="XMLGenerator\App.config" Line="39" Column="1" />
+      <File FileName="D:\XML files\User.xml" Line="1" Column="1" />
+      <File FileName="D:\XML files\PhysicianAddressDetails.xml" Line="1" Column="1" />
+      <File FileName="D:\XML files\Physician_POV.xml" Line="15" Column="53" />
+      <File FileName="D:\XML files\QuestionnaireTab_Lookup.xml" Line="1" Column="1" />
+      <File FileName="D:\XML files\Master_Vitals.xml" Line="118" Column="20" />
+      <File FileName="D:\XML files\Dynamic_Screen.xml" Line="645" Column="97" />
+    </Files>
+  </MonoDevelop.Ide.Workbench>
+  <MonoDevelop.Ide.DebuggingService.Breakpoints>
+    <BreakpointStore>
+      <Breakpoint file="C:\Users\srinivasanrm\Documents\Projects\XMLGenerator\XMLGenerator\Program.cs" line="1139" column="1" />
+    </BreakpointStore>
+  </MonoDevelop.Ide.DebuggingService.Breakpoints>
+  <MonoDevelop.Ide.DebuggingService.PinnedWatches />
+</Properties>

@@ -23,7 +23,7 @@ namespace XMLGenerator
             Console.Clear();
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine("Config XML File List");
-            Console.WriteLine("\n1 -- User table\r\n\n2 -- Lab List\r\n\n3 -- Lab Location\r\n\n4 -- Master Vitals\r\n\n5 -- Physician POV\r\n\n6 -- Physician Address Details\r\n\n7 -- Questionarie Lookup\r\n\n8 -- Dynamic Screen\r\n\n9 -- Doctype\r\n\n10 -- Facility_name\r\n\n11 -- Room In lookup\r\n\n12 -- machine_technician\r\n\n13 -- Insurance Plan\r\n\n14 -- Physician Review Protocols\r\n\n15 -- Speciality\r\n\n16 -- ICD 9 To 10 Mapping -- Speciality\r\n\n17 -- Physician Facility mapping\r\n\n18 -- CapellaScribeLookupList\r\n\n19 -- AssessmentVitalsLookup\r\n\n20 -- Vaccine_Procedure_Mapping\r\n\n21 -- pqri");
+            Console.WriteLine("\n1 -- User table\r\n\n2 -- Lab List\r\n\n3 -- Lab Location\r\n\n4 -- Master Vitals\r\n\n5 -- Physician POV\r\n\n6 -- Physician Address Details\r\n\n7 -- Questionarie Lookup\r\n\n8 -- Dynamic Screen\r\n\n9 -- Doctype\r\n\n10 -- Facility_name\r\n\n11 -- Room In lookup\r\n\n12 -- machine_technician\r\n\n13 -- Insurance Plan\r\n\n14 -- Physician Review Protocols\r\n\n15 -- Speciality\r\n\n16 -- ICD 9 To 10 Mapping -- Speciality\r\n\n17 -- Physician Facility mapping\r\n\n18 -- CapellaScribeLookupList\r\n\n19 -- AssessmentVitalsLookup\r\n\n20 -- Vaccine_Procedure_Mapping\r\n\n21 -- pqri\r\n\n22 -- AllUser Table");
 
             int choice = -1;
             while (choice != 0)
@@ -51,7 +51,7 @@ namespace XMLGenerator
                 case 1:
                     {
                         Console.WriteLine("Reading-User table data");
-                        DataSet dsReturn = dbInstance.ReadData("select User_Name,Default_Facility,Physician_Library_ID,person_name,role,Default_MyQ_Days,Legal_Org from user where status='A'");
+                        DataSet dsReturn = dbInstance.ReadData("select User_Name,Default_Facility,Physician_Library_ID,person_name,role,Default_MyQ_Days,Legal_Org,Is_All_Facilities from user where status='A'");
                         Console.WriteLine("Processsing-User table data");
                         StringBuilder sbr = new StringBuilder();
                         sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<UserList>" + "\r\n");
@@ -65,6 +65,7 @@ namespace XMLGenerator
                                 "\"" + @" person_name=""" + item["person_name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") + 
                                 "\"" + @" Default_MyQ_Days=""" + item["Default_MyQ_Days"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
                                 "\"" + @" Legal_Org=""" + item["Legal_Org"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Is_All_Facilities=""" + item["Is_All_Facilities"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
                                 "\" />\r\n");
                         }
                         sbr.Append("\r\n" + @"</UserList>");
@@ -640,7 +641,7 @@ namespace XMLGenerator
 
                             //sbr.Append(@"<Facility name=" + "\"" + dsReturn.Tables[0].Rows[i].Field<string>("Facility_Name").ToString() + "\"" + " default-physician-id=" + "\"" + dsReturn.Tables[0].Rows[i].Field<string>("phyid").ToString() + "\"" + ">\r\n");
 
-                            DataSet dsphy = dbInstance.ReadData("SELECT p.Physician_Prefix as prefix,p.Physician_First_Name as firstname,p.Physician_Middle_Name as middlename,p.Physician_Last_Name as lastname,p.Physician_Suffix as suffix,u.user_name as username,m.physician_id as ID,m.status as status,m.Legal_Org as legalorg,p.Physician_NPI as npi,if(t.Machine_Technician_Library_ID is null,'0',Machine_Technician_Library_ID) as machine_technician_id,m.Facility_name FROM `map_facility_physician` m left join physician_library p on (m.physician_id =p.physician_library_id) left join user u on (m.physician_id = u.physician_library_id) left join machine_technician_library t on (m.physician_id =t.physician_library_id  and t.facility_name=m.facility_name)  where m.facility_name ='" + dsReturn.Tables[0].Rows[i].Field<string>("Facility_Name").ToString() + "' and  m.status ='Y' ;");
+                            DataSet dsphy = dbInstance.ReadData("SELECT p.Physician_Prefix as prefix,p.Physician_First_Name as firstname,p.Physician_Middle_Name as middlename,p.Physician_Last_Name as lastname,p.Physician_Suffix as suffix,u.user_name as username,m.physician_id as ID,m.status as status,m.Legal_Org as legalorg,p.Physician_NPI as npi,if(t.Machine_Technician_Library_ID is null,'0',Machine_Technician_Library_ID) as machine_technician_id,m.Facility_name FROM `map_facility_physician` m left join physician_library p on (m.physician_id =p.physician_library_id) left join user u on (m.physician_id = u.physician_library_id) left join machine_technician_library t on (m.physician_id =t.physician_library_id  and t.facility_name=m.facility_name)  where m.facility_name ='" + dsReturn.Tables[0].Rows[i].Field<string>("Facility_Name").ToString() + "' and  m.status ='Y' and u.status='A' ;");
                             if (dsphy.Tables[0].Rows.Count > 0)
                             {
                                 sbr.Append(@"<Facility name=" + "\"" + dsReturn.Tables[0].Rows[i].Field<string>("Facility_Name").ToString() + "\"" + " default-physician-id=" + "\"" + dsReturn.Tables[0].Rows[i].Field<string>("phyid").ToString() + "\"" + " Legal_Org=" + "\"" + dsphy.Tables[0].Rows[0].Field<string>("legalorg").ToString() + "\"" + ">\r\n");
@@ -663,11 +664,11 @@ namespace XMLGenerator
                         }
                         sbr.Append(@"</UnMappedPhyList>" + "\r\n");
 
-                        DataSet dsPhyAsstList = dbInstance.ReadData("SELECT  Physician_Asst_ID,Default_Physician FROM `map_physician_phy_assistant` where Status ='A';");
+                        DataSet dsPhyAsstList = dbInstance.ReadData("SELECT  Physician_Asst_ID,Physician_ID,Default_Physician,Facility_Name FROM `map_physician_phy_assistant` where Status ='A';");
                         sbr.Append(@"<PhyAsstList>" + "\r\n");
                         for (int i = 0; i < dsPhyAsstList.Tables[0].Rows.Count; i++)
                         {
-                            sbr.Append(@"<PhysicianAssistant ID=" + "\"" + dsPhyAsstList.Tables[0].Rows[i].ItemArray[0] + "\"" + " Default_Physician=" + "\"" + dsPhyAsstList.Tables[0].Rows[i].ItemArray[1] + "\"" + "/>\r\n");
+                            sbr.Append(@"<PhysicianAssistant ID=" + "\"" + dsPhyAsstList.Tables[0].Rows[i].ItemArray[0] + "\"" + " Physician_ID=" + "\"" + dsPhyAsstList.Tables[0].Rows[i].ItemArray[1] + "\"" + " Default_Physician=" + "\"" + dsPhyAsstList.Tables[0].Rows[i].ItemArray[2] + "\"" + " Facility_Name=" + "\"" + dsPhyAsstList.Tables[0].Rows[i].ItemArray[3] + "\"" + "/>\r\n");
                         }
                         sbr.Append(@"</PhyAsstList>" + "\r\n");
 
@@ -764,6 +765,38 @@ namespace XMLGenerator
                         Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("pqri.xml Exported");
                         Console.ForegroundColor = ConsoleColor.White;
+                        break;
+                    }
+                #endregion
+
+                #region "All User table"
+                case 22:
+                    {
+                        Console.WriteLine("Reading-All User table data");
+                        DataSet dsReturn = dbInstance.ReadData("select User_Name,Default_Facility,Physician_Library_ID,person_name,role,Default_MyQ_Days,Legal_Org,Is_All_Facilities from user");
+                        Console.WriteLine("Processsing-All User table data");
+                        StringBuilder sbr = new StringBuilder();
+                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<UserList>" + "\r\n");
+                        foreach (DataRow item in dsReturn.Tables[0].Rows)
+                        {
+
+                            sbr.Append(@"<User User_Name=""" + item["User_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Default_Facility=""" + item["Default_Facility"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Role=""" + item["Role"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Library_ID=""" + item["Physician_Library_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" person_name=""" + item["person_name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Default_MyQ_Days=""" + item["Default_MyQ_Days"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Legal_Org=""" + item["Legal_Org"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Is_All_Facilities=""" + item["Is_All_Facilities"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\" />\r\n");
+                        }
+                        sbr.Append("\r\n" + @"</UserList>");
+                        dbInstance.CreateFile(sbr, @"AllUser.xml");
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("AllUser.xml Exported");
+                        Console.ForegroundColor = ConsoleColor.White;
+                        //<User User_Name="RAJESH" Default_Facility="1904 N OG AVE" Physician_Library_ID="0" Role="Front Office" person_name="Rajesh" />
+
                         break;
                     }
                 #endregion

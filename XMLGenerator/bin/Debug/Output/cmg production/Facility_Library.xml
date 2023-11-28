@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<FacilityList>
+  <!--CMG Facility List-->
+	<Facility Name ="160 E ARTESIA STE 202"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="Pomona" Slot_Length="5"/>
+	<Facility Name ="1866 N OG AVE # 202"  Primary_IP = "100.32.24.34" Secondary_IP="66.3.60.34" Start_Time="08:00:00" End_Time="17:00:00" City="Pomona" Slot_Length="5"/>
+	<Facility Name ="1904 N OG AVE"  Primary_IP = "115.160.252.30" Secondary_IP="66.166.54.18" Start_Time="08:00:00" End_Time="17:00:00" City="Pomona" Slot_Length="5"/>
+	<Facility Name ="790 E BONITA AVE"  Primary_IP = "68.164.92.214" Secondary_IP="71.165.88.204" Start_Time="08:00:00" End_Time="17:00:00" City="Pomona" Slot_Length="5"/>
+	<Facility Name ="138 HARVARD AVE"  Primary_IP = "108.47.232.58" Secondary_IP="72.244.168.18" Start_Time="08:00:00" End_Time="17:00:00" City="Claremont" Slot_Length="5"/>
+	<Facility Name ="430 W BASELINE AVE"  Primary_IP = "173.198.43.2" Secondary_IP="71.160.246.154" Start_Time="08:00:00" End_Time="17:00:00" City="Claremont" Slot_Length="5"/>
+	<Facility Name ="1196 N PARK AVE"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="" Slot_Length="5"/>
+	<Facility Name ="160 E. ARTESIA STREET, STE #360"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="" Slot_Length="5"/>
+	<Facility Name ="16465 S LAKES PRKWY # 250"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="Fontana" Slot_Length="5"/>
+	<Facility Name ="1866 N OG AVE # 101"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="Pomona" Slot_Length="5"/>
+	<Facility Name ="1866 N OG AVE # 102"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="Pomona" Slot_Length="5"/>
+	<Facility Name ="1866 N OG AVE # 102-A"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="Pomona" Slot_Length="5"/>
+	<Facility Name ="1866 N OG AVE # 102-B"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="Pomona" Slot_Length="5"/>
+	<Facility Name ="1866 N OG AVE # 102-C"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="Pomona" Slot_Length="5"/>
+	<Facility Name ="1866 N OG AVE # 104"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="Pomona" Slot_Length="5"/>
+	<Facility Name ="1866 N OG AVE # 201"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="Pomona" Slot_Length="5"/>
+	<Facility Name ="1880 N. ORANGE GROVE AVENUE"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="POMONA" Slot_Length="5"/>
+	<Facility Name ="1900 ROYALTY STE 205"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="POMONA" Slot_Length="5"/>
+	<Facility Name ="1940 N ORANGE GROVE"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="POMONA" Slot_Length="5"/>
+	<Facility Name ="3110 CHINO AVE.. SUITE 270"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="CHINO HILLS" Slot_Length="5"/>
+	<Facility Name ="401 E. HIGHLAND AVE SUITE 553"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="SAN BERNARDINO" Slot_Length="5"/>
+	<Facility Name ="520 E FOOTHILL BLVD #A"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="Upland" Slot_Length="5"/>
+	<Facility Name ="585 N MTN AVE STE A"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="Upland" Slot_Length="5"/>
+	<Facility Name ="585 N MTN AVE STE C"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="Upland" Slot_Length="5"/>
+	<Facility Name ="591 N 13TH AVE"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="Upland" Slot_Length="5"/>
+	<Facility Name ="8330 RED OAK"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="Rancho Cucamonga" Slot_Length="5"/>
+	<Facility Name ="9170 HAVEN AVENUE, SUITE 108"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="Rancho Cucamonga" Slot_Length="5"/>
+	<Facility Name ="9170 HAVEN AVENUE, SUITE 120"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="Rancho Cucamonga" Slot_Length="5"/>
+	<Facility Name ="9190 HAVEN AVE 1ST FLR"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="Rancho Cucamonga" Slot_Length="5"/>
+	<Facility Name ="9190 HAVEN AVENUE (Haven Urgent Care)"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="Rancho Cucamonga" Slot_Length="5"/>
+	<Facility Name ="American Sleep Center"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="Rancho Cucamonga" Slot_Length="5"/>
+	<Facility Name ="CASA COLINA SURGERY CTR"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="POMONA" Slot_Length="5"/>
+	<Facility Name ="CMG LAB AND ANCILLARY"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="Pomona" Slot_Length="5"/>
+	<Facility Name ="Community Health and Hospitals"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="" Slot_Length="5"/>
+	<Facility Name ="COUNTRY OAKS"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="POMONA" Slot_Length="5"/>
+	<Facility Name ="Get Well Clinic"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="" Slot_Length="5"/>
+	<Facility Name ="KINDRED HOSPITAL ONTARIO"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="ONTARIO" Slot_Length="5"/>
+	<Facility Name ="MOUNT SAN ANTONIO GARDENS"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="POMONA" Slot_Length="5"/>
+	<Facility Name ="PILGRIM PLACE"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="CLAREMONT" Slot_Length="5"/>
+	<Facility Name ="160 E ARTESIA STE 220"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="POMONA" Slot_Length="5"/>
+
+	<Facility Name ="520 E FOOTHILL BLVD #C"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="POMONA" Slot_Length="5"/>
+
+	<!--<Facility Name ="PVHMC - Physical Therapy & Rehabilitation"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" Slot_Length="5"/>--><!--
+	<Facility Name ="SAN ANTONIO HOSPITAL"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="UPLAND" Slot_Length="5"/>
+	--><!--<Facility Name ="Visiting Nurse Association & Hospice of Southern California"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" Slot_Length="5"/>--><!--
+	<Facility Name ="1915 ERVILLA AVENUE"  Primary_IP = " " Secondary_IP=" " Start_Time="08:00:00" End_Time="17:00:00" City="POMONA" Slot_Length="5"/>-->
+
+	<Facility Name ="1330 SAN BERNARDINO RD #G"  Primary_IP = "" Secondary_IP="" Start_Time="08:00:00" End_Time="17:00:00" City="UPLAND" Slot_Length="5"/>
+
+	<!--CMG Facility List-->
+
+</FacilityList>

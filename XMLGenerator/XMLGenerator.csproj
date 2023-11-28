@@ -59,19 +59,5 @@
     <None Include="App.config">
       <SubType>Designer</SubType>
     </None>
-    <None Include="bin\Debug\XMLGenerator.exe.config" />
-    <None Include="bin\Debug\XMLGenerator.vshost.exe.config" />
-    <None Include="bin\Debug\XMLGenerator.vshost.exe.manifest" />
-    <None Include="bin\Release\XMLGenerator.exe.config" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="bin\Debug\mysql.data.dll" />
-    <Content Include="bin\Debug\XMLGenerator.exe" />
-    <Content Include="bin\Debug\XMLGenerator.pdb" />
-    <Content Include="bin\Debug\XMLGenerator.vshost.exe" />
-    <Content Include="bin\mysql.data.dll" />
-    <Content Include="bin\Release\MySql.Data.dll" />
-    <Content Include="bin\Release\XMLGenerator.exe" />
-    <Content Include="bin\Release\XMLGenerator.pdb" />
   </ItemGroup>
 </Project>

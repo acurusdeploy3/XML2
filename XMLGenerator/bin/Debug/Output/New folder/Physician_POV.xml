@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PhyList>
+<P1 Purpose_of_Visit="Annual Wellness Visit" Duration="45" Sort_Order="1" Description="Annual Physical Exam" Default_Value="Annual Wellness Visit"/>
+<P1 Purpose_of_Visit="Vaccination" Duration="45" Sort_Order="1" Description="Vaccination/Immunization" Default_Value="Wellness Visit"/>
+<P1 Purpose_of_Visit="Bone Density/Dexa" Duration="45" Sort_Order="1" Description="Bone Density/Dexa" Default_Value="Wellness Visit"/>
+<P1 Purpose_of_Visit="Bone Denisty/Dexa &amp; Vaccine" Duration="45" Sort_Order="1" Description="Bone Denisty/Dexa and Vaccine" Default_Value="Wellness Visit"/>
+<P1 Purpose_of_Visit="Tests" Duration="45" Sort_Order="1" Description="Tests" Default_Value="Wellness Visit"/>
+<P2 Purpose_of_Visit="Annual Wellness Visit" Duration="45" Sort_Order="1" Description="Annual Physical Exam" Default_Value="Annual Wellness Visit"/>
+<P2 Purpose_of_Visit="Vaccination" Duration="45" Sort_Order="1" Description="Vaccination/Immunization" Default_Value="Wellness Visit"/>
+<P2 Purpose_of_Visit="Bone Density/Dexa" Duration="45" Sort_Order="1" Description="Bone Density/Dexa" Default_Value="Wellness Visit"/>
+<P2 Purpose_of_Visit="Bone Denisty/Dexa &amp; Vaccine" Duration="45" Sort_Order="1" Description="Bone Denisty/Dexa and Vaccine" Default_Value="Wellness Visit"/>
+<P2 Purpose_of_Visit="Tests" Duration="45" Sort_Order="1" Description="Tests" Default_Value="Wellness Visit"/>
+<P3 Purpose_of_Visit="Annual Wellness Visit" Duration="45" Sort_Order="1" Description="Annual Physical Exam" Default_Value="Annual Wellness Visit"/>
+<P3 Purpose_of_Visit="Vaccination" Duration="45" Sort_Order="1" Description="Vaccination/Immunization" Default_Value="Wellness Visit"/>
+<P3 Purpose_of_Visit="Bone Density/Dexa" Duration="45" Sort_Order="1" Description="Bone Density/Dexa" Default_Value="Wellness Visit"/>
+<P3 Purpose_of_Visit="Bone Denisty/Dexa &amp; Vaccine" Duration="45" Sort_Order="1" Description="Bone Denisty/Dexa and Vaccine" Default_Value="Wellness Visit"/>
+<P3 Purpose_of_Visit="Tests" Duration="45" Sort_Order="1" Description="Tests" Default_Value="Wellness Visit"/>
+<P4 Purpose_of_Visit="Annual Wellness Visit" Duration="45" Sort_Order="1" Description="Annual Physical Exam" Default_Value="Annual Wellness Visit"/>
+<P4 Purpose_of_Visit="Vaccination" Duration="45" Sort_Order="1" Description="Vaccination/Immunization" Default_Value="Wellness Visit"/>
+<P4 Purpose_of_Visit="Bone Density/Dexa" Duration="45" Sort_Order="1" Description="Bone Density/Dexa" Default_Value="Wellness Visit"/>
+<P4 Purpose_of_Visit="Bone Denisty/Dexa &amp; Vaccine" Duration="45" Sort_Order="1" Description="Bone Denisty/Dexa and Vaccine" Default_Value="Wellness Visit"/>
+<P4 Purpose_of_Visit="Tests" Duration="45" Sort_Order="1" Description="Tests" Default_Value="Wellness Visit"/>
+<P5 Purpose_of_Visit="Annual Wellness Visit" Duration="45" Sort_Order="1" Description="Annual Physical Exam" Default_Value="Annual Wellness Visit"/>
+<P5 Purpose_of_Visit="Vaccination" Duration="45" Sort_Order="1" Description="Vaccination/Immunization" Default_Value="Wellness Visit"/>
+<P5 Purpose_of_Visit="Bone Density/Dexa" Duration="45" Sort_Order="1" Description="Bone Density/Dexa" Default_Value="Wellness Visit"/>
+<P5 Purpose_of_Visit="Bone Denisty/Dexa &amp; Vaccine" Duration="45" Sort_Order="1" Description="Bone Denisty/Dexa and Vaccine" Default_Value="Wellness Visit"/>
+<P5 Purpose_of_Visit="Tests" Duration="45" Sort_Order="1" Description="Tests" Default_Value="Wellness Visit"/>
+<P101 Purpose_of_Visit="Annual Wellness Visit" Duration="45" Sort_Order="1" Description="Annual Physical Exam" Default_Value="Annual Wellness Visit"/>
+<P101 Purpose_of_Visit="Vaccination" Duration="45" Sort_Order="1" Description="Vaccination/Immunization" Default_Value="Wellness Visit"/>
+<P101 Purpose_of_Visit="Bone Density/Dexa" Duration="45" Sort_Order="1" Description="Bone Density/Dexa" Default_Value="Wellness Visit"/>
+<P101 Purpose_of_Visit="Bone Denisty/Dexa &amp; Vaccine" Duration="45" Sort_Order="1" Description="Bone Denisty/Dexa and Vaccine" Default_Value="Wellness Visit"/>
+<P101 Purpose_of_Visit="Tests" Duration="45" Sort_Order="1" Description="Tests" Default_Value="Wellness Visit"/>
+<P987 Purpose_of_Visit="Annual Wellness Visit" Duration="45" Sort_Order="1" Description="Annual Physical Exam" Default_Value="Annual Wellness Visit"/>
+<P987 Purpose_of_Visit="Vaccination" Duration="45" Sort_Order="1" Description="Vaccination/Immunization" Default_Value="Wellness Visit"/>
+<P987 Purpose_of_Visit="Bone Density/Dexa" Duration="45" Sort_Order="1" Description="Bone Density/Dexa" Default_Value="Wellness Visit"/>
+<P987 Purpose_of_Visit="Bone Denisty/Dexa &amp; Vaccine" Duration="45" Sort_Order="1" Description="Bone Denisty/Dexa and Vaccine" Default_Value="Wellness Visit"/>
+<P987 Purpose_of_Visit="Tests" Duration="45" Sort_Order="1" Description="Tests" Default_Value="Wellness Visit"/>
+<P482 Purpose_of_Visit="Annual Wellness Visit" Duration="45" Sort_Order="1" Description="Annual Physical Exam" Default_Value="Annual Wellness Visit"/>
+<P482 Purpose_of_Visit="Vaccination" Duration="45" Sort_Order="1" Description="Vaccination/Immunization" Default_Value="Wellness Visit"/>
+<P482 Purpose_of_Visit="Bone Density/Dexa" Duration="45" Sort_Order="1" Description="Bone Density/Dexa" Default_Value="Wellness Visit"/>
+<P482 Purpose_of_Visit="Bone Denisty/Dexa &amp; Vaccine" Duration="45" Sort_Order="1" Description="Bone Denisty/Dexa and Vaccine" Default_Value="Wellness Visit"/>
+<P482 Purpose_of_Visit="Tests" Duration="45" Sort_Order="1" Description="Tests" Default_Value="Wellness Visit"/>
+<P1013 Purpose_of_Visit="Annual Wellness Visit" Duration="45" Sort_Order="1" Description="Annual Physical Exam" Default_Value="Annual Wellness Visit"/>
+<P1013 Purpose_of_Visit="Vaccination" Duration="45" Sort_Order="1" Description="Vaccination/Immunization" Default_Value="Wellness Visit"/>
+<P1013 Purpose_of_Visit="Bone Density/Dexa" Duration="45" Sort_Order="1" Description="Bone Density/Dexa" Default_Value="Wellness Visit"/>
+<P1013 Purpose_of_Visit="Bone Denisty/Dexa &amp; Vaccine" Duration="45" Sort_Order="1" Description="Bone Denisty/Dexa and Vaccine" Default_Value="Wellness Visit"/>
+<P1013 Purpose_of_Visit="Tests" Duration="45" Sort_Order="1" Description="Tests" Default_Value="Wellness Visit"/>
+<P988 Purpose_of_Visit="Annual Wellness Visit" Duration="45" Sort_Order="1" Description="Annual Physical Exam" Default_Value="Annual Wellness Visit"/>
+<P988 Purpose_of_Visit="Vaccination" Duration="45" Sort_Order="1" Description="Vaccination/Immunization" Default_Value="Wellness Visit"/>
+<P988 Purpose_of_Visit="Bone Density/Dexa" Duration="45" Sort_Order="1" Description="Bone Density/Dexa" Default_Value="Wellness Visit"/>
+<P988 Purpose_of_Visit="Bone Denisty/Dexa &amp; Vaccine" Duration="45" Sort_Order="1" Description="Bone Denisty/Dexa and Vaccine" Default_Value="Wellness Visit"/>
+<P988 Purpose_of_Visit="Tests" Duration="45" Sort_Order="1" Description="Tests" Default_Value="Wellness Visit"/>
+<P972 Purpose_of_Visit="Annual Wellness Visit" Duration="45" Sort_Order="1" Description="Annual Physical Exam" Default_Value="Annual Wellness Visit"/>
+<P972 Purpose_of_Visit="Vaccination" Duration="45" Sort_Order="1" Description="Vaccination/Immunization" Default_Value="Wellness Visit"/>
+<P972 Purpose_of_Visit="Bone Density/Dexa" Duration="45" Sort_Order="1" Description="Bone Density/Dexa" Default_Value="Wellness Visit"/>
+<P972 Purpose_of_Visit="Bone Denisty/Dexa &amp; Vaccine" Duration="45" Sort_Order="1" Description="Bone Denisty/Dexa and Vaccine" Default_Value="Wellness Visit"/>
+<P972 Purpose_of_Visit="Tests" Duration="45" Sort_Order="1" Description="Tests" Default_Value="Wellness Visit"/>
+<P945 Purpose_of_Visit="Annual Wellness Visit" Duration="45" Sort_Order="1" Description="Annual Physical Exam" Default_Value="Annual Wellness Visit"/>
+<P945 Purpose_of_Visit="Vaccination" Duration="45" Sort_Order="1" Description="Vaccination/Immunization" Default_Value="Wellness Visit"/>
+<P945 Purpose_of_Visit="Bone Density/Dexa" Duration="45" Sort_Order="1" Description="Bone Density/Dexa" Default_Value="Wellness Visit"/>
+<P945 Purpose_of_Visit="Bone Denisty/Dexa &amp; Vaccine" Duration="45" Sort_Order="1" Description="Bone Denisty/Dexa and Vaccine" Default_Value="Wellness Visit"/>
+<P945 Purpose_of_Visit="Tests" Duration="45" Sort_Order="1" Description="Tests" Default_Value="Wellness Visit"/>
+<P980 Purpose_of_Visit="Annual Wellness Visit" Duration="45" Sort_Order="1" Description="Annual Physical Exam" Default_Value="Annual Wellness Visit"/>
+<P980 Purpose_of_Visit="Vaccination" Duration="45" Sort_Order="1" Description="Vaccination/Immunization" Default_Value="Wellness Visit"/>
+<P980 Purpose_of_Visit="Bone Density/Dexa" Duration="45" Sort_Order="1" Description="Bone Density/Dexa" Default_Value="Wellness Visit"/>
+<P980 Purpose_of_Visit="Bone Denisty/Dexa &amp; Vaccine" Duration="45" Sort_Order="1" Description="Bone Denisty/Dexa and Vaccine" Default_Value="Wellness Visit"/>
+<P980 Purpose_of_Visit="Tests" Duration="45" Sort_Order="1" Description="Tests" Default_Value="Wellness Visit"/>
+<P134 Purpose_of_Visit="Annual Wellness Visit" Duration="45" Sort_Order="1" Description="Annual Physical Exam" Default_Value="Annual Wellness Visit"/>
+<P134 Purpose_of_Visit="Vaccination" Duration="45" Sort_Order="1" Description="Vaccination/Immunization" Default_Value="Wellness Visit"/>
+<P134 Purpose_of_Visit="Bone Density/Dexa" Duration="45" Sort_Order="1" Description="Bone Density/Dexa" Default_Value="Wellness Visit"/>
+<P134 Purpose_of_Visit="Bone Denisty/Dexa &amp; Vaccine" Duration="45" Sort_Order="1" Description="Bone Denisty/Dexa and Vaccine" Default_Value="Wellness Visit"/>
+<P134 Purpose_of_Visit="Tests" Duration="45" Sort_Order="1" Description="Tests" Default_Value="Wellness Visit"/>
+<P986 Purpose_of_Visit="Annual Wellness Visit" Duration="45" Sort_Order="1" Description="Annual Physical Exam" Default_Value="Annual Wellness Visit"/>
+<P986 Purpose_of_Visit="Vaccination" Duration="45" Sort_Order="1" Description="Vaccination/Immunization" Default_Value="Wellness Visit"/>
+<P986 Purpose_of_Visit="Bone Density/Dexa" Duration="45" Sort_Order="1" Description="Bone Density/Dexa" Default_Value="Wellness Visit"/>
+<P986 Purpose_of_Visit="Bone Denisty/Dexa &amp; Vaccine" Duration="45" Sort_Order="1" Description="Bone Denisty/Dexa and Vaccine" Default_Value="Wellness Visit"/>
+<P986 Purpose_of_Visit="Tests" Duration="45" Sort_Order="1" Description="Tests" Default_Value="Wellness Visit"/>
+<P80 Purpose_of_Visit="Annual Wellness Visit" Duration="45" Sort_Order="1" Description="Annual Physical Exam" Default_Value="Annual Wellness Visit"/>
+<P80 Purpose_of_Visit="Vaccination" Duration="45" Sort_Order="1" Description="Vaccination/Immunization" Default_Value="Wellness Visit"/>
+<P80 Purpose_of_Visit="Bone Density/Dexa" Duration="45" Sort_Order="1" Description="Bone Density/Dexa" Default_Value="Wellness Visit"/>
+<P80 Purpose_of_Visit="Bone Denisty/Dexa &amp; Vaccine" Duration="45" Sort_Order="1" Description="Bone Denisty/Dexa and Vaccine" Default_Value="Wellness Visit"/>
+<P80 Purpose_of_Visit="Tests" Duration="45" Sort_Order="1" Description="Tests" Default_Value="Wellness Visit"/>
+
+</PhyList>
