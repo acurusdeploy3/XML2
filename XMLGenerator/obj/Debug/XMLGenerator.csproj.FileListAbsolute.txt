@@ -189,3 +189,13 @@ E:\support tool code -20231115 -from desktop\desktop files_20231115\XMLGenerator
 E:\support tool code -20231115 -from desktop\desktop files_20231115\XMLGenerator_Alluser\XMLGenerator\obj\Debug\XMLGenerator.csproj.CopyComplete
 E:\support tool code -20231115 -from desktop\desktop files_20231115\XMLGenerator_Alluser\XMLGenerator\obj\Debug\XMLGenerator.exe
 E:\support tool code -20231115 -from desktop\desktop files_20231115\XMLGenerator_Alluser\XMLGenerator\obj\Debug\XMLGenerator.pdb
+C:\Users\AkilkumarK\source\repos\xml-generator20230305\XMLGenerator\bin\Debug\XMLGenerator.exe.config
+C:\Users\AkilkumarK\source\repos\xml-generator20230305\XMLGenerator\bin\Debug\XMLGenerator.exe
+C:\Users\AkilkumarK\source\repos\xml-generator20230305\XMLGenerator\bin\Debug\XMLGenerator.pdb
+C:\Users\AkilkumarK\source\repos\xml-generator20230305\XMLGenerator\bin\Debug\mysql.data.dll
+C:\Users\AkilkumarK\source\repos\xml-generator20230305\XMLGenerator\obj\Debug\XMLGenerator.csproj.AssemblyReference.cache
+C:\Users\AkilkumarK\source\repos\xml-generator20230305\XMLGenerator\obj\Debug\XMLGenerator.csproj.SuggestedBindingRedirects.cache
+C:\Users\AkilkumarK\source\repos\xml-generator20230305\XMLGenerator\obj\Debug\XMLGenerator.csproj.CoreCompileInputs.cache
+C:\Users\AkilkumarK\source\repos\xml-generator20230305\XMLGenerator\obj\Debug\XMLGenerator.csproj.CopyComplete
+C:\Users\AkilkumarK\source\repos\xml-generator20230305\XMLGenerator\obj\Debug\XMLGenerator.exe
+C:\Users\AkilkumarK\source\repos\xml-generator20230305\XMLGenerator\obj\Debug\XMLGenerator.pdb
