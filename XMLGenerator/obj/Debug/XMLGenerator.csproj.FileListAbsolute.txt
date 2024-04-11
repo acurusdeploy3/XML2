@@ -199,3 +199,12 @@ C:\Users\AkilkumarK\source\repos\xml-generator20230305\XMLGenerator\obj\Debug\XM
 C:\Users\AkilkumarK\source\repos\xml-generator20230305\XMLGenerator\obj\Debug\XMLGenerator.csproj.CopyComplete
 C:\Users\AkilkumarK\source\repos\xml-generator20230305\XMLGenerator\obj\Debug\XMLGenerator.exe
 C:\Users\AkilkumarK\source\repos\xml-generator20230305\XMLGenerator\obj\Debug\XMLGenerator.pdb
+E:\Acurus_Web\Solutions\Capella2.0\2024-04-11 - XMLGeneration\XMLGenerator\bin\Debug\XMLGenerator.exe.config
+E:\Acurus_Web\Solutions\Capella2.0\2024-04-11 - XMLGeneration\XMLGenerator\bin\Debug\XMLGenerator.exe
+E:\Acurus_Web\Solutions\Capella2.0\2024-04-11 - XMLGeneration\XMLGenerator\bin\Debug\XMLGenerator.pdb
+E:\Acurus_Web\Solutions\Capella2.0\2024-04-11 - XMLGeneration\XMLGenerator\obj\Debug\XMLGenerator.csproj.AssemblyReference.cache
+E:\Acurus_Web\Solutions\Capella2.0\2024-04-11 - XMLGeneration\XMLGenerator\obj\Debug\XMLGenerator.csproj.SuggestedBindingRedirects.cache
+E:\Acurus_Web\Solutions\Capella2.0\2024-04-11 - XMLGeneration\XMLGenerator\obj\Debug\XMLGenerator.csproj.CoreCompileInputs.cache
+E:\Acurus_Web\Solutions\Capella2.0\2024-04-11 - XMLGeneration\XMLGenerator\obj\Debug\XMLGenerator.csproj.CopyComplete
+E:\Acurus_Web\Solutions\Capella2.0\2024-04-11 - XMLGeneration\XMLGenerator\obj\Debug\XMLGenerator.exe
+E:\Acurus_Web\Solutions\Capella2.0\2024-04-11 - XMLGeneration\XMLGenerator\obj\Debug\XMLGenerator.pdb

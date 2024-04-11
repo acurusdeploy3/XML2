@@ -23,7 +23,7 @@ namespace XMLGenerator
             Console.Clear();
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine("Config XML File List");
-            Console.WriteLine("\n1 -- User table\r\n\n2 -- Lab List\r\n\n3 -- Lab Location\r\n\n4 -- Master Vitals\r\n\n5 -- Physician POV\r\n\n6 -- Physician Address Details\r\n\n7 -- Questionarie Lookup\r\n\n8 -- Dynamic Screen\r\n\n9 -- Doctype\r\n\n10 -- Facility_name\r\n\n11 -- Room In lookup\r\n\n12 -- machine_technician\r\n\n13 -- Insurance Plan\r\n\n14 -- Physician Review Protocols\r\n\n15 -- Speciality\r\n\n16 -- ICD 9 To 10 Mapping -- Speciality\r\n\n17 -- Physician Facility mapping\r\n\n18 -- CapellaScribeLookupList\r\n\n19 -- AssessmentVitalsLookup\r\n\n20 -- Vaccine_Procedure_Mapping\r\n\n21 -- pqri\r\n\n22 -- AllUser Table");
+            Console.WriteLine("\n1 -- User table\r\n\n2 -- Lab List\r\n\n3 -- Lab Location\r\n\n4 -- Master Vitals\r\n\n5 -- Physician POV\r\n\n6 -- Physician Address Details\r\n\n7 -- Questionarie Lookup\r\n\n8 -- Dynamic Screen\r\n\n9 -- Doctype\r\n\n10 -- Facility_name\r\n\n11 -- Room In lookup\r\n\n12 -- machine_technician\r\n\n13 -- Insurance Plan\r\n\n14 -- Physician Review Protocols\r\n\n15 -- Speciality\r\n\n16 -- ICD 9 To 10 Mapping -- Speciality\r\n\n17 -- Physician Facility mapping\r\n\n18 -- CapellaScribeLookupList\r\n\n19 -- AssessmentVitalsLookup\r\n\n20 -- Vaccine_Procedure_Mapping\r\n\n21 -- pqri\r\n\n22 -- User table -XSLT\r\n\n23 -- All User -XSLT\r\n\n24 -- Facility Library -XSLT\r\n\n25 -- Insurance Plan -XSLT\r\n\n26 -- Master Vitals -XSLT\r\n\n27 -- Physician Id -XSLT\r\n\n28 -- Physician Library -XSLT\r\n\n29 -- Physician Address Details -XSLT\r\n\n30 -- Procedure Code Library -XSLT\r\n\n31 -- Dynamic Screen -XSLT");
 
             int choice = -1;
             while (choice != 0)
@@ -50,6 +50,9 @@ namespace XMLGenerator
                 #region "User table"
                 case 1:
                     {
+                        string stest = "85";
+                        ulong testu = Convert.ToUInt64(stest);
+
                         Console.WriteLine("Reading-User table data");
                         DataSet dsReturn = dbInstance.ReadData("select User_Name,Default_Facility,Physician_Library_ID,person_name,role,Default_MyQ_Days,Legal_Org,Is_All_Facilities from user where status='A'");
                         Console.WriteLine("Processsing-User table data");
@@ -600,8 +603,7 @@ namespace XMLGenerator
                         break;
                     }
                 #endregion
-
-                //<Facility Name ="1866 N OG AVE # 202"  Primary_IP = "100.32.24.34" Secondary_IP="66.3.60.34" Start_Time="08:00:00" End_Time="17:00:00" City="Pomona" Slot_Length="5"/>
+                
                 #region "ICD 9 To 10 Mapping"
                 case 16:
                     {
@@ -682,8 +684,6 @@ namespace XMLGenerator
                     }
 
                 #endregion
-
-
 
                 #region "CapellaScribeLookupList"
                 case 18:
@@ -769,8 +769,74 @@ namespace XMLGenerator
                     }
                 #endregion
 
-                #region "All User table"
+                //#region "All User table"
+                //case 22:
+                //    {
+                //        Console.WriteLine("Reading-All User table data");
+                //        DataSet dsReturn = dbInstance.ReadData("select User_Name,Default_Facility,Physician_Library_ID,person_name,role,Default_MyQ_Days,Legal_Org,Is_All_Facilities from user");
+                //        Console.WriteLine("Processsing-All User table data");
+                //        StringBuilder sbr = new StringBuilder();
+                //        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<UserList>" + "\r\n");
+                //        foreach (DataRow item in dsReturn.Tables[0].Rows)
+                //        {
+
+                //            sbr.Append(@"<User User_Name=""" + item["User_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                //                "\"" + @" Default_Facility=""" + item["Default_Facility"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                //                "\"" + @" Role=""" + item["Role"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                //                "\"" + @" Physician_Library_ID=""" + item["Physician_Library_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                //                "\"" + @" person_name=""" + item["person_name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                //                "\"" + @" Default_MyQ_Days=""" + item["Default_MyQ_Days"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                //                "\"" + @" Legal_Org=""" + item["Legal_Org"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                //                "\"" + @" Is_All_Facilities=""" + item["Is_All_Facilities"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                //                "\" />\r\n");
+                //        }
+                //        sbr.Append("\r\n" + @"</UserList>");
+                //        dbInstance.CreateFile(sbr, @"AllUser.xml");
+                //        Console.ForegroundColor = ConsoleColor.Red;
+                //        Console.WriteLine("AllUser.xml Exported");
+                //        Console.ForegroundColor = ConsoleColor.White;
+                //        //<User User_Name="RAJESH" Default_Facility="1904 N OG AVE" Physician_Library_ID="0" Role="Front Office" person_name="Rajesh" />
+
+                //        break;
+                //    }
+                //#endregion
+
+                #region "User table"
                 case 22:
+                    {
+                        string stest = "85";
+                        ulong testu = Convert.ToUInt64(stest);
+
+                        Console.WriteLine("Reading-User table data");
+                        DataSet dsReturn = dbInstance.ReadData("select User_Name,Default_Facility,Physician_Library_ID,person_name,role,Default_MyQ_Days,Legal_Org,Is_All_Facilities from user where status='A'");
+                        Console.WriteLine("Processsing-User table data");
+                        StringBuilder sbr = new StringBuilder();
+                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<UserList>" + "\r\n");
+                        foreach (DataRow item in dsReturn.Tables[0].Rows)
+                        {
+
+                            sbr.Append(@"<User User_Name=""" + item["User_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Default_Facility=""" + item["Default_Facility"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Role=""" + item["Role"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Library_ID=""" + item["Physician_Library_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" person_name=""" + item["person_name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Default_MyQ_Days=""" + item["Default_MyQ_Days"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Legal_Org=""" + item["Legal_Org"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Is_All_Facilities=""" + item["Is_All_Facilities"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\" />\r\n");
+                        }
+                        sbr.Append("\r\n" + @"</UserList>");
+                        dbInstance.CreateFileXSLT(sbr, @"User.xml");
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("User.xml Exported");
+                        Console.ForegroundColor = ConsoleColor.White;
+                        break;
+                    }
+                #endregion
+
+                #region "All User"
+
+                case 23:
                     {
                         Console.WriteLine("Reading-All User table data");
                         DataSet dsReturn = dbInstance.ReadData("select User_Name,Default_Facility,Physician_Library_ID,person_name,role,Default_MyQ_Days,Legal_Org,Is_All_Facilities from user");
@@ -791,15 +857,783 @@ namespace XMLGenerator
                                 "\" />\r\n");
                         }
                         sbr.Append("\r\n" + @"</UserList>");
-                        dbInstance.CreateFile(sbr, @"AllUser.xml");
+                        dbInstance.CreateFileXSLT(sbr, @"AllUser.xml");
                         Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("AllUser.xml Exported");
                         Console.ForegroundColor = ConsoleColor.White;
-                        //<User User_Name="RAJESH" Default_Facility="1904 N OG AVE" Physician_Library_ID="0" Role="Front Office" person_name="Rajesh" />
-
                         break;
                     }
                 #endregion
+
+                #region "Facility Library"
+                case 24:
+                    {
+                        Console.WriteLine("Reading-All Facility Library table data");
+                        DataSet dsReturn = dbInstance.ReadData("Select Facility_Name, Facility_Primary_Code_Type, Facility_Primary_ID_Code, Facility_Address1, Facility_Address2, Facility_City, Facility_State, Facility_Zip, Facility_Specality_Code, Facility_Telephone, Facility_Fax, Facility_Email, Facility_Type, Facility_Notes, Facility_NPI, Facility_Qual, Facility_Other_ID, Slot_Length, Start_Time, End_Time, Time_Zone, Is_Room_In_Needed, POS, POS_Description, Created_By,cast(date_format(Created_Date_And_Time,'%Y-%m-%d %h:%i:%s') as char(100)) as Created_Date_And_Time, Modified_By,cast(date_format(Modified_Date_And_Time,'%Y-%m-%d %h:%i:%s') as char(100)) as Modified_Date_And_Time, Version, LabCorp_Account_Number, Quest_Account_Number, HosporClinic, County, Sort_Order, Short_Name, Fac_Type_Abbr, Taxonomy_Code, Taxonomy_Description, Healthcare_Service_Location_Code, Is_Ancillary, Legal_Org from facility_library");
+                        Console.WriteLine("Processsing-All Facility Library table data");
+                        StringBuilder sbr = new StringBuilder();
+                        sbr.Append(@"<?xml version=""1.0"" encoding=""ISO-8859-15""?>" + "\n" + "<FacilityLibrary>" + "\n");
+                        sbr.Append("\n" + @"<FacilityLibraryFirstList>" + "\n");
+
+                        foreach (DataRow item in dsReturn.Tables[0].Rows)
+                        {
+                            sbr.Append(@"<FacilityLibrary Facility_Name =" + "\"" + item["Facility_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Primary_Code_Type =" + "\"" + item["Facility_Primary_Code_Type"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Primary_ID_Code =" + "\"" + item["Facility_Primary_ID_Code"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Address1 =" + "\"" + item["Facility_Address1"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Address2 =" + "\"" + item["Facility_Address2"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_City =" + "\"" + item["Facility_City"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_State =" + "\"" + item["Facility_State"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Zip =" + "\"" + item["Facility_Zip"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Specality_Code =" + "\"" + item["Facility_Specality_Code"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Telephone =" + "\"" + item["Facility_Telephone"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Fax =" + "\"" + item["Facility_Fax"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Email =" + "\"" + item["Facility_Email"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Type =" + "\"" + item["Facility_Type"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Notes =" + "\"" + item["Facility_Notes"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_NPI =" + "\"" + item["Facility_NPI"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Qual =" + "\"" + item["Facility_Qual"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Other_ID =" + "\"" + item["Facility_Other_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Slot_Length =" + "\"" + item["Slot_Length"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Start_Time =" + "\"" + item["Start_Time"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " End_Time =" + "\"" + item["End_Time"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Time_Zone =" + "\"" + item["Time_Zone"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Is_Room_In_Needed =" + "\"" + item["Is_Room_In_Needed"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " POS =" + "\"" + item["POS"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " POS_Description =" + "\"" + item["POS_Description"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Created_By =" + "\"" + item["Created_By"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Created_Date_And_Time =" + "\"" + item["Created_Date_And_Time"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Modified_By =" + "\"" + item["Modified_By"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Modified_Date_And_Time =" + "\"" + item["Modified_Date_And_Time"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Version =" + "\"" + item["Version"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " LabCorp_Account_Number =" + "\"" + item["LabCorp_Account_Number"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Quest_Account_Number =" + "\"" + item["Quest_Account_Number"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " HosporClinic =" + "\"" + item["HosporClinic"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " County =" + "\"" + item["County"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Sort_Order =" + "\"" + item["Sort_Order"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Short_Name =" + "\"" + item["Short_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Fac_Type_Abbr =" + "\"" + item["Fac_Type_Abbr"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Taxonomy_Code =" + "\"" + item["Taxonomy_Code"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Taxonomy_Description =" + "\"" + item["Taxonomy_Description"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Healthcare_Service_Location_Code =" + "\"" + item["Healthcare_Service_Location_Code"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Is_Ancillary =" + "\"" + item["Is_Ancillary"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Legal_Org =" + "\"" + item["Legal_Org"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\" />\n");
+                        }
+                        sbr.Append("\n" + @"</FacilityLibraryFirstList>" + "\n");
+
+                        sbr.Append("\n" + @"<FacilityLibrarySecondList>" + "\n");
+                        sbr.Append(@"<FacilityLibrary Facility_Name =" + "\"" + ("9190 HAVEN AVE 1ST FLR").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Primary_Code_Type =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Primary_ID_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Address1 =" + "\"" + ("9190 Haven Avenue, Suite 101").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Address2 =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_City =" + "\"" + ("RANCHO CUCAMONGA").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_State =" + "\"" + ("CA").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Zip =" + "\"" + ("91730-5431").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Specality_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Telephone =" + "\"" + ("(909)581-6736").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Fax =" + "\"" + ("(909)581-6737").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Email =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Type =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Notes =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_NPI =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Qual =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Other_ID =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Slot_Length =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Start_Time =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " End_Time =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Time_Zone =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Is_Room_In_Needed =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " POS =" + "\"" + ("").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " POS_Description =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Created_By =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Created_Date_And_Time =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Modified_By =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Modified_Date_And_Time =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Version =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " LabCorp_Account_Number =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Quest_Account_Number =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " HosporClinic =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " County =" + "\"" + ("").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Sort_Order =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Short_Name =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Fac_Type_Abbr =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Taxonomy_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Taxonomy_Description =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Healthcare_Service_Location_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Is_Ancillary =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Legal_Org =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\" />\n");
+
+                        sbr.Append(@"<FacilityLibrary Facility_Name =" + "\"" + ("9190 HAVEN AVE II FLOOR SUITE# 210").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Primary_Code_Type =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Primary_ID_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Address1 =" + "\"" + ("9190 II Floor, Suite# 210, Haven Ave").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Address2 =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_City =" + "\"" + ("RANCHO CUCAMONGA").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_State =" + "\"" + ("CA").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Zip =" + "\"" + ("91730").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Specality_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Telephone =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Fax =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Email =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Type =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Notes =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_NPI =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Qual =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Other_ID =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Slot_Length =" + "\"" + ("5").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Start_Time =" + "\"" + ("08:00:00").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " End_Time =" + "\"" + ("17:00:00").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Time_Zone =" + "\"" + ("(GMT-08:00) PACIFIC TIME (US & CANADA);TIJUANA").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Is_Room_In_Needed =" + "\"" + ("Y").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " POS =" + "\"" + ("11").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " POS_Description =" + "\"" + ("OFFICE VISIT").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Created_By =" + "\"" + ("Acurus").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Created_Date_And_Time =" + "\"" + ("2018-01-23 00:00:00").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Modified_By =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Modified_Date_And_Time =" + "\"" + ("0001-01-01 00:00:00").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Version =" + "\"" + ("1").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " LabCorp_Account_Number =" + "\"" + ("04281070").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Quest_Account_Number =" + "\"" + ("91767810").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " HosporClinic =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " County =" + "\"" + ("").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Sort_Order =" + "\"" + ("9999").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Short_Name =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Fac_Type_Abbr =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Taxonomy_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Taxonomy_Description =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Healthcare_Service_Location_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Is_Ancillary =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Legal_Org =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\" />\n");
+
+                        sbr.Append(@"<FacilityLibrary Facility_Name =" + "\"" + ("1940 N ORANGE GROVE").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Primary_Code_Type =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Primary_ID_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Address1 =" + "\"" + ("1940 N. Orange Grove Avenue - Pulmonary").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Address2 =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_City =" + "\"" + ("POMONA").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_State =" + "\"" + ("CA").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Zip =" + "\"" + ("91767-3008").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Specality_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Telephone =" + "\"" + ("(909) 865-6900").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Fax =" + "\"" + ("(909) 865-6300").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Email =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Type =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Notes =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_NPI =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Qual =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Other_ID =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Slot_Length =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Start_Time =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " End_Time =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Time_Zone =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Is_Room_In_Needed =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " POS =" + "\"" + ("").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " POS_Description =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Created_By =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Created_Date_And_Time =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Modified_By =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Modified_Date_And_Time =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Version =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " LabCorp_Account_Number =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Quest_Account_Number =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " HosporClinic =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " County =" + "\"" + ("").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Sort_Order =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Short_Name =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Fac_Type_Abbr =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Taxonomy_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Taxonomy_Description =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Healthcare_Service_Location_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Is_Ancillary =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Legal_Org =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\" />\n");
+
+                        sbr.Append(@"<FacilityLibrary Facility_Name =" + "\"" + ("1880 N. ORANGE GROVE AVENUE").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Primary_Code_Type =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Primary_ID_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Address1 =" + "\"" + ("1880 N. Orange Grove Avenue").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Address2 =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_City =" + "\"" + ("POMONA").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_State =" + "\"" + ("CA").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Zip =" + "\"" + ("91767").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Specality_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Telephone =" + "\"" + ("(909) 630-7158").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Fax =" + "\"" + ("(909) 630-7983").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Email =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Type =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Notes =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_NPI =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Qual =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Other_ID =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Slot_Length =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Start_Time =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " End_Time =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Time_Zone =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Is_Room_In_Needed =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " POS =" + "\"" + ("").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " POS_Description =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Created_By =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Created_Date_And_Time =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Modified_By =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Modified_Date_And_Time =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Version =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " LabCorp_Account_Number =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Quest_Account_Number =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " HosporClinic =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " County =" + "\"" + ("").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Sort_Order =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Short_Name =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Fac_Type_Abbr =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Taxonomy_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Taxonomy_Description =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Healthcare_Service_Location_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Is_Ancillary =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Legal_Org =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\" />\n");
+
+                        sbr.Append(@"<FacilityLibrary Facility_Name =" + "\"" + ("520 E FOOTHILL").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Primary_Code_Type =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Primary_ID_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Address1 =" + "\"" + ("520 E. Foothill Blvd., Unit # C").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Address2 =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_City =" + "\"" + ("POMONA").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_State =" + "\"" + ("CA").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Zip =" + "\"" + ("91767").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Specality_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Telephone =" + "\"" + ("(909) 622-3065").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Fax =" + "\"" + ("(909) 784-3399").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Email =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Type =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Notes =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_NPI =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Qual =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Other_ID =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Slot_Length =" + "\"" + ("5").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Start_Time =" + "\"" + ("08:00:00").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " End_Time =" + "\"" + ("17:00:00").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Time_Zone =" + "\"" + ("(GMT-08:00) PACIFIC TIME (US & CANADA);TIJUANA").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Is_Room_In_Needed =" + "\"" + ("Y").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " POS =" + "\"" + ("11").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " POS_Description =" + "\"" + ("OFFICE VISIT").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Created_By =" + "\"" + ("Acurus").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Created_Date_And_Time =" + "\"" + ("2018-01-23 00:00:00").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Modified_By =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Modified_Date_And_Time =" + "\"" + ("0001-01-01 00:00:00").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Version =" + "\"" + ("1").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " LabCorp_Account_Number =" + "\"" + ("04281070").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Quest_Account_Number =" + "\"" + ("91767810").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " HosporClinic =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " County =" + "\"" + ("").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Sort_Order =" + "\"" + ("9999").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Short_Name =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Fac_Type_Abbr =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Taxonomy_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Taxonomy_Description =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Healthcare_Service_Location_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Is_Ancillary =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Legal_Org =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\" />\n");
+
+                        sbr.Append("\n" + @"</FacilityLibrarySecondList>" + "\n");
+
+                        sbr.Append("\n" + @"<FacilityLibraryThirdList>" + "\n");
+                        sbr.Append(@"<FacilityLibrary Facility_Name =" + "\"" + ("1940 N ORANGE GROVE").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Primary_Code_Type =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Primary_ID_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Address1 =" + "\"" + ("1940 N. Orange Grove Ave. - Cardiothoracic").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Address2 =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_City =" + "\"" + ("POMONA").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_State =" + "\"" + ("CA").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Zip =" + "\"" + ("91767-3008").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Specality_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Telephone =" + "\"" + ("(909) 865-9099").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Fax =" + "\"" + ("(909) 865-8439").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Email =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Type =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Notes =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_NPI =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Qual =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Other_ID =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Slot_Length =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Start_Time =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " End_Time =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Time_Zone =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Is_Room_In_Needed =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " POS =" + "\"" + ("").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " POS_Description =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Created_By =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Created_Date_And_Time =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Modified_By =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Modified_Date_And_Time =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Version =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " LabCorp_Account_Number =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Quest_Account_Number =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " HosporClinic =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " County =" + "\"" + ("").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Sort_Order =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Short_Name =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Fac_Type_Abbr =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Taxonomy_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Taxonomy_Description =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Healthcare_Service_Location_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Is_Ancillary =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Legal_Org =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\" />\n");
+                        sbr.Append(@"<FacilityLibrary Facility_Name =" + "\"" + ("9190 HAVEN AVE 1ST FLR").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Primary_Code_Type =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Primary_ID_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Address1 =" + "\"" + ("9190 Haven Avenue, Suite 102").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Address2 =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_City =" + "\"" + ("RANCHO CUCAMONGA").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_State =" + "\"" + ("CA").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Zip =" + "\"" + ("91730-5431").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Specality_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Telephone =" + "\"" + ("(909) 527-8110").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Fax =" + "\"" + ("(909) 581-6738").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Email =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Type =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Notes =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_NPI =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Qual =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Facility_Other_ID =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Slot_Length =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Start_Time =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " End_Time =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Time_Zone =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Is_Room_In_Needed =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " POS =" + "\"" + ("").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " POS_Description =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Created_By =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Created_Date_And_Time =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Modified_By =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Modified_Date_And_Time =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Version =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " LabCorp_Account_Number =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Quest_Account_Number =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " HosporClinic =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " County =" + "\"" + ("").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Sort_Order =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Short_Name =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Fac_Type_Abbr =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Taxonomy_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Taxonomy_Description =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Healthcare_Service_Location_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Is_Ancillary =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Legal_Org =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\" />\n");
+                        sbr.Append(@"<FacilityLibrary Facility_Name =" + "\"" + ("9190 HAVEN AVE II FLOOR SUITE# 210").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Primary_Code_Type =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Primary_ID_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Address1 =" + "\"" + ("9190 II Floor, Suite# 210, Haven Ave").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Address2 =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_City =" + "\"" + ("RANCHO CUCAMONGA").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_State =" + "\"" + ("CA").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Zip =" + "\"" + ("91730").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Specality_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Telephone =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Fax =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Email =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Type =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Notes =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_NPI =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Qual =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Other_ID =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Slot_Length =" + "\"" + ("5").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Start_Time =" + "\"" + ("08:00:00").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " End_Time =" + "\"" + ("17:00:00").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Time_Zone =" + "\"" + ("(GMT-08:00) PACIFIC TIME (US & CANADA);TIJUANA").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Is_Room_In_Needed =" + "\"" + ("Y").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " POS =" + "\"" + ("11").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " POS_Description =" + "\"" + ("OFFICE VISIT").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Created_By =" + "\"" + ("Acurus").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Created_Date_And_Time =" + "\"" + ("2018-01-23 00:00:00").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Modified_By =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Modified_Date_And_Time =" + "\"" + ("0001-01-01 00:00:00").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Version =" + "\"" + ("1").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " LabCorp_Account_Number =" + "\"" + ("04281070").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Quest_Account_Number =" + "\"" + ("91767810").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " HosporClinic =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " County =" + "\"" + ("").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Sort_Order =" + "\"" + ("9999").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Short_Name =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Fac_Type_Abbr =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Taxonomy_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Taxonomy_Description =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Healthcare_Service_Location_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Is_Ancillary =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Legal_Org =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\" />\n");
+                        sbr.Append("\n" + @"</FacilityLibraryThirdList>" + "\n");
+
+                        sbr.Append("\n" + @"<FacilityLibraryFourthList>" + "\n");
+                        sbr.Append(@"<FacilityLibrary Facility_Name =" + "\"" + ("9190 HAVEN AVE 1ST FLR").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Primary_Code_Type =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Primary_ID_Code =" + "\"" + ("HAV 101").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Address1 =" + "\"" + ("9190 Haven Ave Suite# 102").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Address2 =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_City =" + "\"" + ("RANCHO CUCAMONGA").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_State =" + "\"" + ("CA").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Zip =" + "\"" + ("91730-5431").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Specality_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Telephone =" + "\"" + ("(909) 981-0989").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Fax =" + "\"" + ("(909) 949-6214").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Email =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Type =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Notes =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_NPI =" + "\"" + ("1093777666").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Qual =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Facility_Other_ID =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Slot_Length =" + "\"" + ("5").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Start_Time =" + "\"" + ("08:00:00").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " End_Time =" + "\"" + ("17:00:00").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Time_Zone =" + "\"" + ("(GMT-08:00) PACIFIC TIME (US & CANADA);TIJUANA").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Is_Room_In_Needed =" + "\"" + ("Y").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " POS =" + "\"" + ("11").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " POS_Description =" + "\"" + ("OFFICE VISIT").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Created_By =" + "\"" + ("Acurus").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Created_Date_And_Time =" + "\"" + ("2011-05-25 14:00:00").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Modified_By =" + "\"" + ("Acurus").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Modified_Date_And_Time =" + "\"" + ("2011-05-25 14:00:00").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Version =" + "\"" + ("1").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " LabCorp_Account_Number =" + "\"" + ("04544790").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Quest_Account_Number =" + "\"" + ("91767810").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " HosporClinic =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " County =" + "\"" + ("").Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Sort_Order =" + "\"" + ("9999").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Short_Name =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Fac_Type_Abbr =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Taxonomy_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Taxonomy_Description =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Healthcare_Service_Location_Code =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Is_Ancillary =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                //"\"" + " Legal_Org =" + "\"" + ("").ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\" />\n");
+
+                        sbr.Append("\n" + @"</FacilityLibraryFourthList>" + "\n");
+                        sbr.Append("\n" + @"</FacilityLibrary>");
+                        dbInstance.CreateFileXSLT(sbr, @"Facility_Library.xml");
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("FacilityLibrary.xml Exported");
+                        Console.ForegroundColor = ConsoleColor.White;
+                        break;
+                    }
+
+                #endregion
+
+                #region "Insurance Plan"
+                case 25:
+                    {
+                        Console.WriteLine("Insurance Plan data");
+                        DataSet dsReturn = dbInstance.ReadData("select insurance_plan_id,insurance_plan_name,carrier_id,active from insurance_plan ;");
+                        Console.WriteLine("Processsing-Insurance Plan table data");
+                        StringBuilder sbr = new StringBuilder();
+                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<InsurancePlanList>" + "\r\n");
+                        foreach (DataRow item in dsReturn.Tables[0].Rows)
+                        {
+                            sbr.Append(@"<insuranceplan insurance_plan_id =" + "\"" + item["insurance_plan_id"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" insurance_plan_name=" + "\"" + item["insurance_plan_name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" carrier_id=" + "\"" + item["carrier_id"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" active=" + "\"" + item["active"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\" />\r\n");
+                        }
+                        sbr.Append("\r\n" + @"</InsurancePlanList>");
+                        //sbr.Replace(@"&", "&amp;");
+                        dbInstance.CreateFileXSLT(sbr, @"Insurance_Plan.xml");
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("Insurance_Plan.xml Exported");
+                        Console.ForegroundColor = ConsoleColor.White;
+                        break;
+                    }
+                #endregion
+
+                #region "Master Vitals"
+
+                case 26:
+                    {
+                        Console.WriteLine("Reading-All Master Vitals table data");
+                        DataSet dsReturn = dbInstance.ReadData("select Master_Vitals_ID, Vital_Name, Vital_Unit, Vital_Type, Sort_Order from master_vitals");
+                        Console.WriteLine("Processsing-All Master Vitals table data");
+                        StringBuilder sbr = new StringBuilder();
+                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<MasterVitalsList>" + "\r\n");
+                        foreach (DataRow item in dsReturn.Tables[0].Rows)
+                        {
+
+                            sbr.Append(@"<MasterVitals Id =" + "\"" + item["Master_Vitals_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Vital_Name =" + "\"" + item["Vital_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Vital_Unit =" + "\"" + item["Vital_Unit"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Vital_Type =" + "\"" + item["Vital_Type"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Sort_Order =" + "\"" + item["Sort_Order"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\" />\r\n");
+                        }
+                        sbr.Append("\r\n" + @"</MasterVitalsList>");
+                        dbInstance.CreateFileXSLT(sbr, @"Master_Vitals.xml");
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("Master Vitals.xml Exported");
+                        Console.ForegroundColor = ConsoleColor.White;
+                        break;
+                    }
+                #endregion
+
+                #region "Physician Id"
+
+                case 27:
+                    {
+                        Console.WriteLine("Reading-All Physician Id table data");
+                        DataSet dsReturn = dbInstance.ReadData("SELECT p.Physician_Library_ID as Physician_ID,concat(if(p.Physician_Prefix !='',concat(p.Physician_Prefix,' '),''),if(p.Physician_First_Name !='',concat(p.Physician_First_Name,' '),''),if(p.Physician_Middle_Name !='',concat(p.Physician_Middle_Name,' '),''),if(p.Physician_Last_Name !='',concat(p.Physician_Last_Name,' '),''),if(p.Physician_Suffix !='',concat(p.Physician_Suffix,' '),'')) as Physician_Name,group_concat(s.Specialty separator ', ') as Specialties  FROM physician_library p left join physician_specialty s on (p.Physician_Library_ID = s.Physician_ID) group by  Physician_ID,Physician_Name  order by Physician_ID");
+                        Console.WriteLine("Processsing-All Physician Id table data");
+                        StringBuilder sbr = new StringBuilder();
+                        sbr.Append(@"<?xml version=""1.0"" encoding=""ISO-8859-15""?>" + "\r\n" + "<rootTag>" + "\r\n");
+                        foreach (DataRow item in dsReturn.Tables[0].Rows)
+                        {
+
+                            sbr.Append(@"<Physician Physician_ID =" + "\"" + item["Physician_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Name =" + "\"" + item["Physician_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Specialties =" + "\"" + item["Specialties"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\" />\r\n");
+                        }
+                        sbr.Append("\r\n" + @"</rootTag>");
+                        dbInstance.CreateFileXSLT(sbr, @"Physician_Id.xml");
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("Physician Id.xml Exported");
+                        Console.ForegroundColor = ConsoleColor.White;
+                        break;
+                    }
+                #endregion
+
+                #region "Physician Library"
+
+                case 28:
+                    {
+                        Console.WriteLine("Reading-All Physician Library table data");
+                        DataSet dsReturn = dbInstance.ReadData("SELECT p.Physician_Library_ID as Physician_Library_ID, Physician_Prefix, Physician_First_Name, Physician_Middle_Name, Physician_Last_Name, Physician_Suffix, Physician_Primary_Code_Type, Physician_Primary_ID_Code, Physician_Address1, Physician_Address2, Physician_City, Physician_State, Physician_Zip, Physician_Telephone, Physician_Fax, Physician_EMail, Physician_Type, Physician_Notes, Physician_NPI, Physician_Qual, Physician_Other_ID, Physician_Color, Physician_Template, State_License_Number, Group_TaxID_Number, Medicare_Provider_Number_or_CCN_Number, Medical_Provider_Number, Medical_Submitter_Number, Physician_SSN_Number, Physician_Number1, Physician_Number2, Physician_Number3, Physician_Number4,cast(date_format(Created_Date_And_Time,'%Y-%m-%d %h:%i:%s') as char(100)) as Created_Date_And_Time,cast(date_format(Modified_Date_And_Time,'%Y-%m-%d %h:%i:%s') as char(100)) as  Modified_Date_And_Time, Version, Sort_Order, Category, Encounter_Mode, Is_Active, Physician_Password, Taxonomy_Code, Taxonomy_Description, Physician_EMail_Password, Physician_EMail_Port, Physician_Other_EMail_Username, Physician_Other_EMail_Password, Physician_Other_EMail_Port, Company, Created_By, Modified_By, Mail_Server_Address, Physician_MDoffice_EMail_Username, Physician_MDoffice_EMail_Password, Physician_Other_EMail_Server_Address FROM physician_library as p left join user u on (u.Physician_Library_ID = p.Physician_Library_ID) where u.Role in ('Physician Assistant','Physician')  order by p.Physician_Library_ID");
+                        Console.WriteLine("Processsing-All Physician Library table data");
+                        StringBuilder sbr = new StringBuilder();
+                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\n" + "<rootTag>" + "\n");
+                        foreach (DataRow item in dsReturn.Tables[0].Rows)
+                        {
+
+                            sbr.Append(@"<Physician_Library Physician_Library_ID =" + "\"" + item["Physician_Library_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Prefix =" + "\"" + item["Physician_Prefix"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_First_Name =" + "\"" + item["Physician_First_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Middle_Name =" + "\"" + item["Physician_Middle_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Last_Name =" + "\"" + item["Physician_Last_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Suffix =" + "\"" + item["Physician_Suffix"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Primary_Code_Type =" + "\"" + item["Physician_Primary_Code_Type"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Primary_ID_Code =" + "\"" + item["Physician_Primary_ID_Code"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Address1 =" + "\"" + item["Physician_Address1"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Address2 =" + "\"" + item["Physician_Address2"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_City =" + "\"" + item["Physician_City"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_State =" + "\"" + item["Physician_State"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Zip =" + "\"" + item["Physician_Zip"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Telephone =" + "\"" + item["Physician_Telephone"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Fax =" + "\"" + item["Physician_Fax"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_EMail =" + "\"" + item["Physician_EMail"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Type =" + "\"" + item["Physician_Type"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Notes =" + "\"" + item["Physician_Notes"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_NPI =" + "\"" + item["Physician_NPI"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Qual =" + "\"" + item["Physician_Qual"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Other_ID =" + "\"" + item["Physician_Other_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Color =" + "\"" + item["Physician_Color"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Template =" + "\"" + item["Physician_Template"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" State_License_Number =" + "\"" + item["State_License_Number"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Group_TaxID_Number =" + "\"" + item["Group_TaxID_Number"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Medicare_Provider_Number_or_CCN_Number =" + "\"" + item["Medicare_Provider_Number_or_CCN_Number"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Medical_Provider_Number =" + "\"" + item["Medical_Provider_Number"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Medical_Submitter_Number =" + "\"" + item["Medical_Submitter_Number"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_SSN_Number =" + "\"" + item["Physician_SSN_Number"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Number1 =" + "\"" + item["Physician_Number1"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Number2 =" + "\"" + item["Physician_Number2"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Number3 =" + "\"" + item["Physician_Number3"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Number4 =" + "\"" + item["Physician_Number4"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Created_Date_And_Time =" + "\"" + item["Created_Date_And_Time"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Modified_Date_And_Time =" + "\"" + item["Modified_Date_And_Time"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Version =" + "\"" + item["Version"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Sort_Order =" + "\"" + item["Sort_Order"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Category =" + "\"" + item["Category"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Encounter_Mode =" + "\"" + item["Encounter_Mode"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Is_Active =" + "\"" + item["Is_Active"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Password =" + "\"" + item["Physician_Password"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Taxonomy_Code =" + "\"" + item["Taxonomy_Code"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Taxonomy_Description =" + "\"" + item["Taxonomy_Description"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_EMail_Password =" + "\"" + item["Physician_EMail_Password"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_EMail_Port =" + "\"" + item["Physician_EMail_Port"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Other_EMail_Username =" + "\"" + item["Physician_Other_EMail_Username"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Other_EMail_Password =" + "\"" + item["Physician_Other_EMail_Password"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Other_EMail_Port =" + "\"" + item["Physician_Other_EMail_Port"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Company =" + "\"" + item["Company"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Created_By =" + "\"" + item["Created_By"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Modified_By =" + "\"" + item["Modified_By"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Mail_Server_Address =" + "\"" + item["Mail_Server_Address"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_MDoffice_EMail_Username =" + "\"" + item["Physician_MDoffice_EMail_Username"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_MDoffice_EMail_Password =" + "\"" + item["Physician_MDoffice_EMail_Password"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Other_EMail_Server_Address =" + "\"" + item["Physician_Other_EMail_Server_Address"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\" />\n");
+                        }
+                        sbr.Append("\n" + @"</rootTag>");
+                        dbInstance.CreateFileXSLT(sbr, @"Physician_Library.xml");
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("Physician Library.xml Exported");
+                        Console.ForegroundColor = ConsoleColor.White;
+                        break;
+                    }
+                #endregion
+
+                #region "Physician Address"
+                case 29:
+                    {
+                        Console.WriteLine("Reading-Physician Address table data");
+                        DataSet dsReturn = dbInstance.ReadData("SELECT pl.Physician_Library_ID,pl.Physician_Address1, pl.Physician_Address2, pl.Physician_City, pl.Physician_State, pl.Physician_Zip,pl.Physician_Telephone, pl.Physician_Fax ,group_concat(distinct ps.Specialty separator ',') as Specialties,pl.Physician_NPI,pl.Physician_EMail as Physician_EMail,pl.Physician_prefix as Physician_prefix,pl.Physician_First_Name as Physician_First_Name,pl.Physician_Last_Name as Physician_Last_Name,pl.Physician_Type as Physician_Type,pl.Physician_Library_ID as Physician_Library_ID,group_concat(distinct m.Facility_Name separator '|') as Facility_Name,pl.Company,pl.Category,pl.Physician_Middle_Name,pl.Physician_Suffix FROM physician_library pl left join physician_specialty ps on (pl.Physician_Library_ID = ps.physician_id)  left join map_facility_physician m on (pl.Physician_Library_ID= m.Physician_ID) group by pl.Physician_Library_ID");
+                        Console.WriteLine("Processsing-Physician Address table data");
+                        StringBuilder sbr = new StringBuilder();
+                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\n" + "<PhysicianAddress>" + "\n");
+                        //string tempSpec;
+                        foreach (DataRow item in dsReturn.Tables[0].Rows)
+                        {
+
+                            sbr.Append(@"<p" + item["Physician_Library_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                " Physician_Address1=\"" + item["Physician_Address1"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Address2=""" + item["Physician_Address2"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_City=""" + item["Physician_City"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_State=""" + item["Physician_State"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Zip=""" + item["Physician_Zip"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Telephone=""" + item["Physician_Telephone"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Fax=""" + item["Physician_Fax"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Specialties=""" + item["Specialties"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_NPI=""" + item["Physician_NPI"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_EMail=""" + item["Physician_EMail"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_prefix=""" + item["Physician_prefix"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_First_Name=""" + item["Physician_First_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Last_Name=""" + item["Physician_Last_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Type=""" + item["Physician_Type"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Library_ID=""" + item["Physician_Library_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Facility_Name=""" + item["Facility_Name"].ToString().ToUpper().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Company=""" + item["Company"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Category=""" + item["Category"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Middle_Name=""" + item["Physician_Middle_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Physician_Suffix=""" + item["Physician_Suffix"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") + "\" />\n");
+                        }
+
+                        sbr.Append("\n" + @"</PhysicianAddress>");
+                        // sbr;
+                        dbInstance.CreateFileXSLT(sbr, @"PhysicianAddressDetails.xml");
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("PhysicianAddressDetails.xml Exported");
+                        Console.ForegroundColor = ConsoleColor.White;
+
+                        break;
+
+                    }
+                #endregion
+
+                #region "Procedure Code Library"
+                case 30:
+                    {
+                        Console.WriteLine("Reading-Procedure Code Library table data");
+                        DataSet dsReturn = dbInstance.ReadData("SELECT Procedure_Code, Modifier, Procedure_Charge, Procedure_Allowed, Procedure_Adjust, Procedure_Code_Description, Procedure_Contract_ID, Procedure_CMN_Req, Procedure_Type, Procedure_Product_Code, CVX_Code, CVX_Code_Description,Created_By,cast(date_format(Created_Date_And_Time,'%Y-%m-%d %h:%i:%s') as char(100)) as Created_Date_And_Time, Modified_By,cast(date_format(Modified_Date_And_Time,'%Y-%m-%d %h:%i:%s') as char(100)) as Modified_Date_And_Time, Version, Order_Group_Name, Sort_Order, Short_Description, Is_Active,cast(date_format(From_Date,'%Y-%m-%d %h:%i:%s') as char(100)) as  From_Date,cast(date_format(To_Date,'%Y-%m-%d %h:%i:%s') as char(100)) as  To_Date, Category, Default_Dose FROM procedure_code_library");
+                        Console.WriteLine("Processsing-Procedure Code Library table data");
+                        StringBuilder sbr = new StringBuilder();
+                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\n" + "<rootTag>" + "\n");
+                        //string tempSpec;
+                        foreach (DataRow item in dsReturn.Tables[0].Rows)
+                        {
+
+                            sbr.Append(@"<ProcedureCode Procedure_Code =" + "\"" + item["Procedure_Code"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Modifier =" + "\"" + item["Modifier"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Procedure_Charge =" + "\"" + item["Procedure_Charge"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Procedure_Allowed =" + "\"" + item["Procedure_Allowed"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Procedure_Adjust =" + "\"" + item["Procedure_Adjust"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Procedure_Code_Description =" + "\"" + item["Procedure_Code_Description"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Procedure_Contract_ID =" + "\"" + item["Procedure_Contract_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Procedure_CMN_Req =" + "\"" + item["Procedure_CMN_Req"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Procedure_Type =" + "\"" + item["Procedure_Type"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Procedure_Product_Code =" + "\"" + item["Procedure_Product_Code"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" CVX_Code =" + "\"" + item["CVX_Code"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" CVX_Code_Description =" + "\"" + item["CVX_Code_Description"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Created_By =" + "\"" + item["Created_By"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Created_Date_And_Time =" + "\"" + item["Created_Date_And_Time"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Modified_By =" + "\"" + item["Modified_By"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Modified_Date_And_Time =" + "\"" + item["Modified_Date_And_Time"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Version =" + "\"" + item["Version"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Order_Group_Name =" + "\"" + item["Order_Group_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Sort_Order =" + "\"" + item["Sort_Order"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Short_Description =" + "\"" + item["Short_Description"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Is_Active =" + "\"" + item["Is_Active"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" From_Date =" + "\"" + item["From_Date"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" To_Date =" + "\"" + item["To_Date"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Category =" + "\"" + item["Category"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Default_Dose =" + "\"" + item["Default_Dose"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") + "\" />\n");
+                        }
+
+                        sbr.Append("\n" + @"</rootTag>");
+                        // sbr;
+                        dbInstance.CreateFileXSLT(sbr, @"Procedure_Code_Library.xml");
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("Procedure_Code_Library.xml Exported");
+                        Console.ForegroundColor = ConsoleColor.White;
+
+                        break;
+
+                    }
+                #endregion
+
+                #region "Dynamic Screen"
+
+                case 31:
+                    {
+                        Console.WriteLine("Reading-Dynamic Screen table data");
+                        DataSet dsReturn = dbInstance.ReadData("select Dynamic_Screen_ID,SCN_ID,Master_Vitals_ID,Control_Name,Control_Type,Display_Text,LookUp_Field,Table_Name,Column_Name,Mandatory,Minimum_Value,Maximum_Value,Column_Span,Is_Editable,LookUp_Method,Utility_Method,Parent_Control_ID,Maximum_Length,Allow_Decimal,Sort_Order,Control_Content_Type,Loinc_Identifier,Acurus_Result_Code,Acurus_Result_Description,Is_Flow_Sheet_Required,Control_Name_Thin_Client,Column_Span_Thin_Client,LookUp_Method_Thin_Client,Snomed_Code,Is_Macra_Field from dynamic_screen ");
+                        Console.WriteLine("Processsing-Dynamic Screen table data");
+                        StringBuilder sbr = new StringBuilder();
+                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\n" + "<DynamicScreenList>" + "\n");
+
+                        foreach (DataRow item in dsReturn.Tables[0].Rows)
+                        {
+                            sbr.Append(@"<DynamicScreen" + " Dynamic_Screen_ID=\"" + item["Dynamic_Screen_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Screen_ID=\"" + item["SCN_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Master_Vitals_ID=\"" + item["Master_Vitals_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Control_Name=\"" + item["Control_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Control_Type=\"" + item["Control_Type"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Display_Text=\"" + item["Display_Text"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " LookUp_Field=\"" + item["LookUp_Field"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Table_Name=\"" + item["Table_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Column_Name=\"" + item["Column_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Mandatory=\"" + item["Mandatory"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Minimum_Value=\"" + item["Minimum_Value"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Maximum_Value=\"" + item["Maximum_Value"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Column_Span=\"" + item["Column_Span"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Is_Editable=\"" + item["Is_Editable"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " LookUp_Method=\"" + item["LookUp_Method"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Utility_Method=\"" + item["Utility_Method"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Parent_Control_ID=\"" + item["Parent_Control_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Maximum_Length=\"" + item["Maximum_Length"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Allow_Decimal=\"" + item["Allow_Decimal"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Sort_Order=\"" + item["Sort_Order"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Control_Content_Type=\"" + item["Control_Content_Type"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Loinc_Identifier=\"" + item["Loinc_Identifier"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Acurus_Result_Code=\"" + item["Acurus_Result_Code"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Acurus_Result_Description=\"" + item["Acurus_Result_Description"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Is_Flow_Sheet_Required=\"" + item["Is_Flow_Sheet_Required"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Control_Name_Thin_Client=\"" + item["Control_Name_Thin_Client"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Column_Span_Thin_Client=\"" + item["Column_Span_Thin_Client"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " LookUp_Method_Thin_Client=\"" + item["LookUp_Method_Thin_Client"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Snomed_Code=\"" + item["Snomed_Code"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + " Is_Macra_Field=\"" + item["Is_Macra_Field"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + "/>" + "\n");
+                        }
+                        sbr.Append("\n" + @"</DynamicScreenList>");
+                        dbInstance.CreateFileXSLT(sbr, @"Dynamic_Screen.xml");
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("Dynamic_Screen.xml Exported");
+                        Console.ForegroundColor = ConsoleColor.White;
+                        break;
+                    }
+
+                #endregion
+
                 default:
 
                     Console.WriteLine("You are Completed Now");
@@ -812,45 +1646,45 @@ namespace XMLGenerator
 
     }
 
-    public class DBConnector
-    {
-        MySqlDataAdapter MyDataAdap = null;
+    //public class DBConnector
+    //{
+    //    MySqlDataAdapter MyDataAdap = null;
 
-        private string ReadConnection()
-        {
-            string ConnectionData;
-            ConnectionData = ConfigurationManager.ConnectionStrings["local"].ConnectionString;
-            return ConnectionData;
-        }
+    //    private string ReadConnection()
+    //    {
+    //        string ConnectionData;
+    //        ConnectionData = ConfigurationManager.ConnectionStrings["local"].ConnectionString;
+    //        return ConnectionData;
+    //    }
 
-        public DataSet ReadData(string Query)
-        {
-            DataSet DsReturn = new DataSet();
-            MyDataAdap = new MySqlDataAdapter(Query, ReadConnection());
-            MyDataAdap.Fill(DsReturn);
-            return DsReturn;
-        }
+    //    public DataSet ReadData(string Query)
+    //    {
+    //        DataSet DsReturn = new DataSet();
+    //        MyDataAdap = new MySqlDataAdapter(Query, ReadConnection());
+    //        MyDataAdap.Fill(DsReturn);
+    //        return DsReturn;
+    //    }
 
-        public bool CreateFile(StringBuilder sbrContent, string FileName)
-        {
-            bool status = false;
+    //    public bool CreateFile(StringBuilder sbrContent, string FileName)
+    //    {
+    //        bool status = false;
 
 
-            string OutputDir = ConfigurationManager.AppSettings["Output"];
+    //        string OutputDir = ConfigurationManager.AppSettings["Output"];
 
-            if (!Directory.Exists(OutputDir))
-            {
-                Directory.CreateDirectory(OutputDir);
+    //        if (!Directory.Exists(OutputDir))
+    //        {
+    //            Directory.CreateDirectory(OutputDir);
 
-            }
+    //        }
 
-            string OutputFile = ConfigurationManager.AppSettings["Output"] + FileName;
+    //        string OutputFile = ConfigurationManager.AppSettings["Output"] + FileName;
 
-            System.IO.File.WriteAllText(OutputFile, sbrContent.ToString());
+    //        System.IO.File.WriteAllText(OutputFile, sbrContent.ToString());
 
-            return status;
+    //        return status;
 
-        }
+    //    }
 
-    }
+    //}
 }

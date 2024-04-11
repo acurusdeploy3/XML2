@@ -51,6 +51,7 @@
     <Reference Include="System.Data.DataSetExtensions" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DBConnector.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -59,5 +60,30 @@
     <None Include="App.config">
       <SubType>Designer</SubType>
     </None>
+    <None Include="bin\Debug\XMLGenerator.exe.config" />
+    <None Include="bin\Debug\XMLGenerator.vshost.exe.config" />
+    <None Include="bin\Debug\XMLGenerator.vshost.exe.manifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="bin\Debug\mysql.data.dll" />
+    <Content Include="bin\Debug\Output\cmg production\Facility_Library.xml" />
+    <Content Include="bin\Debug\Output\cmg production\PhysicianFacilityMapping.xml" />
+    <Content Include="bin\Debug\Output\cmg production\User.xml" />
+    <Content Include="bin\Debug\Output\cmg test\Facility_Library.xml" />
+    <Content Include="bin\Debug\Output\cmg test\PhysicianFacilityMapping.xml" />
+    <Content Include="bin\Debug\Output\cmg test\User.xml" />
+    <Content Include="bin\Debug\Output\New folder\Dynamic_Screen.xml" />
+    <Content Include="bin\Debug\Output\New folder\Facility_Library.xml" />
+    <Content Include="bin\Debug\Output\New folder\LabList.xml" />
+    <Content Include="bin\Debug\Output\New folder\PhysicianAddressDetails.xml" />
+    <Content Include="bin\Debug\Output\New folder\PhysicianFacilityMapping.xml" />
+    <Content Include="bin\Debug\Output\New folder\Physician_POV.xml" />
+    <Content Include="bin\Debug\Output\New folder\QuestionnaireTab_Lookup.xml" />
+    <Content Include="bin\Debug\Output\New folder\User.xml" />
+    <Content Include="bin\Debug\XMLGenerator.exe" />
+    <Content Include="bin\Debug\XMLGenerator.pdb" />
+    <Content Include="bin\Debug\XMLGenerator.vshost.exe" />
+    <Content Include="bin\mysql.data.dll" />
+    <Content Include="bin\Release\XMLGenerator.pdb" />
   </ItemGroup>
 </Project>
