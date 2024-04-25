@@ -391,26 +391,24 @@ namespace XMLGenerator
                 case 9:
                     {
                         Console.WriteLine("Reading-DocType table data");
-                        DataSet dsReturn = dbInstance.ReadData("select field_name,value,sort_order from static_lookup where field_name in ('Encounters','History and Physical','Hospital Reports','Insurance','Legal Documents','Medication','Miscellaneous','Orders','Patient Documents','Referral/Consultation','Results','Procedures','Forms');");
+                        DataSet dsReturn = dbInstance.ReadData("select value,Sort_Order,Default_Value from static_lookup where Field_Name='document type' order by sort_order");
                         Console.WriteLine("Processsing-DocType table data");
                         StringBuilder sbr = new StringBuilder();
                         sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<Root>" + "\r\n");
-
-                        /*<DocElement name="Encounters" Sort="1">
-                        <subDoc  name="Encounter Forms"></subDoc>
-                        <subDoc  name="Health Questionnaire"></subDoc>
-                        <subDoc  name="Instruction"></subDoc>
-                        <subDoc  name="Patient Log"></subDoc>
-                        <subDoc  name="Physical Examination"></subDoc>
-                        <subDoc  name="Progress Notes"></subDoc>
-                        <subDoc  name="Procedure Notes"></subDoc>
-                        <subDoc  name="Urgent Care Notes"></subDoc>
-                        </DocElement>*/
+                        foreach (DataRow item in dsReturn.Tables[0].Rows)
+                        {
+                            sbr.Append(@"<DocElement name=" + "\"" + item["value"].ToString() + "\"" + " Sort=" + "\"" + item["Sort_Order"].ToString() + "\"" + " Default_Value=" + "\"" + item["Default_Value"].ToString() + "\"" + ">\r\n");
+                            DataSet dsSubReturn = dbInstance.ReadData("select value,Default_Value from static_lookup where Field_Name='" + item["value"].ToString() + "' order by sort_order");
 
 
-                        //					foreach (DataRow item in dsReturn.Tables[0].Rows) {
-                        //						sbr.Append (@"<DynamicScreen" + " Dynamic_Screen_ID=\"" + item ["Dynamic_Screen_ID"] + "\"" + " Screen_ID=\"" + item ["SCN_ID"] + "\"" + " Master_Vitals_ID=\"" + item ["Master_Vitals_ID"] + "\"" + " Control_Name=\"" + item ["Control_Name"] + "\"" + " Control_Type=\"" + item ["Control_Type"] + "\"" + " Display_Text=\"" + item ["Display_Text"] + "\"" + " LookUp_Field=\"" + item ["LookUp_Field"] + "\"" + " Table_Name=\"" + item ["Table_Name"] + "\"" + " Column_Name=\"" + item ["Column_Name"] + "\"" + " Mandatory=\"" + item ["Mandatory"] + "\"" + " Minimum_Value=\"" + item ["Minimum_Value"] + "\"" + " Maximum_Value=\"" + item ["Maximum_Value"] + "\"" + " Column_Span=\"" + item ["Column_Span"] + "\"" + " Is_Editable=\"" + item ["Is_Editable"] + "\"" + " LookUp_Method=\"" + item ["LookUp_Method"] + "\"" + " Utility_Method=\"" + item ["Utility_Method"] + "\"" + " Parent_Control_ID=\"" + item ["Parent_Control_ID"] + "\"" + " Maximum_Length=\"" + item ["Maximum_Length"] + "\"" + " Allow_Decimal=\"" + item ["Allow_Decimal"] + "\"" + " Sort_Order=\"" + item ["Sort_Order"] + "\"" + " Control_Content_Type=\"" + item ["Control_Content_Type"] + "\"" + " Loinc_Identifier=\"" + item ["Loinc_Identifier"] + "\"" + " Acurus_Result_Code=\"" + item ["Acurus_Result_Code"] + "\"" + " Acurus_Result_Description=\"" + item ["Acurus_Result_Description"] + "\"" + " Is_Flow_Sheet_Required=\"" + item ["Is_Flow_Sheet_Required"] + "\"" + " Control_Name_Thin_Client=\"" + item ["Control_Name_Thin_Client"] + "\"" + " Column_Span_Thin_Client=\"" + item ["Column_Span_Thin_Client"] + "\"" + " LookUp_Method_Thin_Client=\"" + item ["LookUp_Method_Thin_Client"] + "\"" + "/>" + "\r\n");
-                        //					}
+                            foreach (DataRow Value in dsSubReturn.Tables[0].Rows)
+                            {
+                                sbr.Append(@"<subDoc name=" + "\"" + Value["value"].ToString() + "\"" + " Default_Value=" + "\"" + Value["Default_Value"].ToString() + "\"" + ">");
+                                sbr.Append(@"</subDoc >" + "\r\n");
+                            }
+                            sbr.Append(@"</DocElement >" + "\r\n");
+                        }
+
                         sbr.Append("\r\n" + @"</Root>");
                         sbr.Replace(@"&", "&amp;");
                         dbInstance.CreateFile(sbr, @"Doctype.xml");
