@@ -235,10 +235,10 @@ namespace XMLGenerator
                         //Modified bY Saravanan.
 
                         Console.WriteLine("Reading-Physician Address table data");
-                        DataSet dsReturn = dbInstance.ReadData("SELECT pl.Physician_Library_ID,pl.Physician_Address1, pl.Physician_Address2, pl.Physician_City, pl.Physician_State, pl.Physician_Zip,pl.Physician_Telephone, pl.Physician_Fax ,group_concat(distinct ps.Specialty separator ',') as Specialties,pl.Physician_NPI,pl.Physician_EMail as Physician_EMail,pl.Physician_prefix as Physician_prefix,pl.Physician_First_Name as Physician_First_Name,pl.Physician_Last_Name as Physician_Last_Name,pl.Physician_Type as Physician_Type,pl.Physician_Library_ID as Physician_Library_ID,group_concat(distinct m.Facility_Name separator '|') as Facility_Name,pl.Company,pl.Category,pl.Physician_Middle_Name,pl.Physician_Suffix FROM physician_library pl left join physician_specialty ps on (pl.Physician_Library_ID = ps.physician_id)  left join map_facility_physician m on (pl.Physician_Library_ID= m.Physician_ID) group by pl.Physician_Library_ID");
+                        DataSet dsReturn = dbInstance.ReadData("SELECT pl.Physician_Library_ID,pl.Physician_Address1, pl.Physician_Address2, pl.Physician_City, pl.Physician_State, pl.Physician_Zip,pl.Physician_Telephone, pl.Physician_Fax ,group_concat(distinct ps.Specialty separator ',') as Specialties,pl.Physician_NPI,pl.Physician_EMail as Physician_EMail,pl.Physician_prefix as Physician_prefix,pl.Physician_First_Name as Physician_First_Name,pl.Physician_Last_Name as Physician_Last_Name,pl.Physician_Type as Physician_Type,pl.Physician_Library_ID as Physician_Library_ID,group_concat(distinct m.Facility_Name separator '|') as Facility_Name,pl.Company,pl.Category,pl.Physician_Middle_Name,pl.Physician_Suffix FROM physician_library pl left join physician_specialty ps on (pl.Physician_Library_ID = ps.physician_id)  left join map_facility_physician m on (pl.Physician_Library_ID= m.Physician_ID) where pl.category not in ('NON CAPELLA USER','NON CAPELLA USER(Physician)','ORGANIZATION')  group by pl.Physician_Library_ID");
                         Console.WriteLine("Processsing-Physician Address table data");
                         StringBuilder sbr = new StringBuilder();
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<PhysicianAddress>" + "\r\n");
+                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\n" + "<PhysicianAddress>" + "\n");
                         //string tempSpec;
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
                         {
@@ -263,10 +263,10 @@ namespace XMLGenerator
                                 "\"" + @" Company=""" + item["Company"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
                                 "\"" + @" Category=""" + item["Category"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
                                 "\"" + @" Physician_Middle_Name=""" + item["Physician_Middle_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Physician_Suffix=""" + item["Physician_Suffix"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") + "\" />\r\n");
+                                "\"" + @" Physician_Suffix=""" + item["Physician_Suffix"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") + "\" />\n");
                         }
 
-                        sbr.Append("\r\n" + @"</PhysicianAddress>");
+                        sbr.Append("\n" + @"</PhysicianAddress>");
                         // sbr;
                         dbInstance.CreateFile(sbr, @"PhysicianAddressDetails.xml");
                         Console.ForegroundColor = ConsoleColor.Red;
