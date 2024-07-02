@@ -582,7 +582,7 @@ namespace XMLGenerator
                 case 15:
                     {
                         Console.WriteLine("Speciality Protocols");
-                        DataSet dsReturn = dbInstance.ReadData("select ucase(specialty) as specialty from physician_specialty where specialty <>'' group by specialty;");
+                        DataSet dsReturn = dbInstance.ReadData("select ucase(specialty) as specialty from physician_specialty where specialty <>'' group by specialty order by Specialty;");
                         Console.WriteLine("Speciality data");
                         StringBuilder sbr = new StringBuilder();
                         sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<specialitylist>" + "\r\n");
