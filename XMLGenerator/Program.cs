@@ -805,7 +805,7 @@ namespace XMLGenerator
                 case 24:
                     {
                         Console.WriteLine("Reading-All User table data");
-                        DataSet dsReturn = dbInstance.ReadData("select User_Name,Default_Facility,Physician_Library_ID,person_name,role,Default_MyQ_Days,Legal_Org,Is_All_Facilities from user");
+                        DataSet dsReturn = dbInstance.ReadData("select User_Name,Default_Facility,Physician_Library_ID,person_name,role,Default_MyQ_Days,Legal_Org,Is_All_Facilities,Email_Address from user");
                         Console.WriteLine("Processsing-All User table data");
                         StringBuilder sbr = new StringBuilder();
                         sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\n" + "<UserList>" + "\n");
@@ -820,6 +820,7 @@ namespace XMLGenerator
                                 "\"" + @" Default_MyQ_Days=""" + item["Default_MyQ_Days"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
                                 "\"" + @" Legal_Org=""" + item["Legal_Org"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
                                 "\"" + @" Is_All_Facilities=""" + item["Is_All_Facilities"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
+                                "\"" + @" Email_Address=""" + item["Email_Address"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
                                 "\" />\n");
                         }
                         sbr.Append(@"</UserList>");
