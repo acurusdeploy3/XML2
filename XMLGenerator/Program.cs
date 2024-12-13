@@ -1887,34 +1887,27 @@ namespace XMLGenerator
                 #endregion
 
                 #region "Master Vitals table"
-
-
                 case 4:
                     {
                         Console.WriteLine("Reading-Master Vitals table data");
                         DataSet dsReturn = dbInstance.ReadData("SELECT master_vitals_Id,Vital_Name,Vital_Unit,Vital_Type,Sort_Order FROM `master_vitals`;");
                         Console.WriteLine("Processsing-Master Vitals table data");
-                        StringBuilder sbr = new StringBuilder();
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<MasterVitalsList>" + "\r\n");
+                        Master_VitalList masterVitalRoot = new Master_VitalList();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
                         {
-                            sbr.Append(@"<MasterVitals Id=""" + item["master_vitals_Id"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Vital_Name=""" + item["Vital_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Vital_Unit=""" + item["Vital_Unit"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Vital_Type=""" + item["Vital_Type"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Sort_Order=""" + item["Sort_Order"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"/>\r\n");
+                            masterVitalRoot.MasterVitals.Add(new Master_Vital()
+                            {
+                                Id = item["master_vitals_Id"].ToString(),
+                                Sort_Order = item["Sort_Order"].ToString(),
+                                Vital_Name = item["Vital_Name"].ToString(),
+                                Vital_Type = item["Vital_Type"].ToString(),
+                                Vital_Unit = item["Vital_Unit"].ToString(),
+                            });
                         }
-                        sbr.Append("\r\n" + @"</MasterVitalsList>");
-                        //sbr.Replace(@"&", "&amp;");
-                        dbInstance.CreateFile(sbr, @"Master_Vitals.xml");
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("Master_Vitals.xml Exported");
-                        Console.ForegroundColor = ConsoleColor.White;
-                        //<MasterVitals Id="1" Vital_Name="Height" Vital_Unit="Ft Inch" Vital_Type="Standard" Sort_Order="2" />
 
+                        string jsonText = JsonConvert.SerializeObject(masterVitalRoot, Newtonsoft.Json.Formatting.Indented);
+                        ConvertXmlToJson("Master_Vitals.json", jsonText);
                         break;
-
                     }
                 #endregion
 
