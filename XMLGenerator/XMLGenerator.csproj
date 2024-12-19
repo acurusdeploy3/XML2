@@ -55,8 +55,16 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DBConnector.cs" />
+    <Compile Include="Models\AssessmentVitalsLookup.cs" />
+    <Compile Include="Models\Doctype.cs" />
     <Compile Include="Models\Dynamic_Screen.cs" />
+    <Compile Include="Models\Insurance_Plan.cs" />
+    <Compile Include="Models\LabList.cs" />
+    <Compile Include="Models\machine_technician.cs" />
     <Compile Include="Models\PhysicianAddressDetails.cs" />
+    <Compile Include="Models\PhysicianFacilityMapping.cs" />
+    <Compile Include="Models\PhysicianReviewProtocols.cs" />
+    <Compile Include="Models\Physician_POV.cs" />
     <Compile Include="Models\QuestionnaireTab_Lookup.cs" />
     <Compile Include="Models\Room_in_lookup.cs" />
     <Compile Include="Models\Facility_Library.cs" />
@@ -65,6 +73,7 @@
     <Compile Include="Models\Speciality.cs" />
     <Compile Include="Models\Master_Vitals.cs" />
     <Compile Include="Models\CapellaScribeLookup.cs" />
+    <Compile Include="Models\User.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

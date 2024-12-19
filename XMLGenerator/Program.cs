@@ -1792,35 +1792,27 @@ namespace XMLGenerator
 
                 #region "User table"
                 case 1:
-                    {
-                        string stest = "85";
-                        ulong testu = Convert.ToUInt64(stest);
-
+                    {                                               
                         Console.WriteLine("Reading-User table data");
                         DataSet dsReturn = dbInstance.ReadData("select User_Name,Default_Facility,Physician_Library_ID,person_name,role,Default_MyQ_Days,Legal_Org,Is_All_Facilities from user where status='A'");
                         Console.WriteLine("Processsing-User table data");
-                        StringBuilder sbr = new StringBuilder();
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<UserList>" + "\r\n");
+                        userList objuser = new userList();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
                         {
-
-                            sbr.Append(@"<User User_Name=""" + item["User_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Default_Facility=""" + item["Default_Facility"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Role=""" + item["Role"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Physician_Library_ID=""" + item["Physician_Library_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" person_name=""" + item["person_name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Default_MyQ_Days=""" + item["Default_MyQ_Days"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Legal_Org=""" + item["Legal_Org"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Is_All_Facilities=""" + item["Is_All_Facilities"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\" />\r\n");
+                            objuser.User.Add(new User()
+                            {
+                                User_Name = item["User_Name"]?.ToString(),
+                                Default_Facility = item["Default_Facility"]?.ToString(),
+                                Role = item["Role"]?.ToString(),
+                                Physician_Library_ID = item["Physician_Library_ID"]?.ToString(),
+                                person_name = item["person_name"]?.ToString(),
+                                Default_MyQ_Days = item["Default_MyQ_Days"]?.ToString(),
+                                Legal_Org = item["Legal_Org"]?.ToString(),
+                                Is_All_Facilities = item["Is_All_Facilities"]?.ToString()
+                            });
                         }
-                        sbr.Append("\r\n" + @"</UserList>");
-                        dbInstance.CreateFile(sbr, @"User.xml");
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("User.xml Exported");
-                        Console.ForegroundColor = ConsoleColor.White;
-                        //<User User_Name="RAJESH" Default_Facility="1904 N OG AVE" Physician_Library_ID="0" Role="Front Office" person_name="Rajesh" />
-
+                        string jsonText = JsonConvert.SerializeObject(objuser, Newtonsoft.Json.Formatting.Indented);
+                        ConvertXmlToJson("User.json", jsonText);
                         break;
                     }
                 #endregion
@@ -1833,25 +1825,19 @@ namespace XMLGenerator
                         Console.WriteLine("Reading-labList table data");
                         DataSet dsReturn = dbInstance.ReadData("SELECT Lab_ID,Lab_Name,Lab_Type,Sort_order FROM `lab`;");
                         Console.WriteLine("Processsing-lab table data");
-                        StringBuilder sbr = new StringBuilder();
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<LabList>" + "\r\n");
+                        Lablist objlab = new Lablist();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
                         {
-                            sbr.Append(@"<Lab id=""" + item["Lab_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" name=""" + item["Lab_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" type=""" + item["Lab_Type"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" sort_order=""" + item["Sort_order"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"  />\r\n");
+                            objlab.Lab.Add(new Lab()
+                            {
+                                id = item["Lab_ID"]?.ToString(),
+                                name = item["Lab_Name"]?.ToString(),
+                                type = item["Lab_Type"]?.ToString(),
+                                sort_order = item["Sort_order"]?.ToString()
+                            });
                         }
-                        sbr.Append("\r\n" + @"</LabList>");
-                        //sbr.Replace(@"&", "&amp;");
-                        dbInstance.CreateFile(sbr, @"LabList.xml");
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("LabList.xml Exported");
-                        Console.ForegroundColor = ConsoleColor.White;
-                        //<Lab id="4" name="CentreLake Imaging &amp; Oncology" type="IMAGE" />
-                        //					<Lab id="4" name="CentreLake Imaging &amp; Oncology" type="IMAGE" />
-
+                        string jsonText = JsonConvert.SerializeObject(objlab, Newtonsoft.Json.Formatting.Indented);
+                        ConvertXmlToJson("LabList.json", jsonText);
                         break;
                     }
                 #endregion
@@ -1914,26 +1900,22 @@ namespace XMLGenerator
                         Console.WriteLine("Reading-Physician POV table data");
                         DataSet dsReturn = dbInstance.ReadData("SELECT  Physician_ID, Purpose_of_Visit, Duration, Sort_Order, Default_Value, Description,Legal_Org FROM physician_pov");
                         Console.WriteLine("Processsing-Physician POV table data");
-                        StringBuilder sbr = new StringBuilder();
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<PhyList>" + "\r\n");
+                        Physician_POVList objPOVList = new Physician_POVList();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
                         {
-                            sbr.Append(@"<P" + item["Physician_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                " Purpose_of_Visit=\"" + item["Purpose_of_Visit"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Duration=""" + item["Duration"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Sort_Order=""" + item["Sort_Order"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Description=""" + item["Description"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Default_Value=""" + item["Default_Value"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Legal_Org=""" + item["Legal_Org"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"/>\r\n");
+                            objPOVList.Physician_POV.Add(new Physician_POV()
+                            {
+                                Physician_Library_ID = item["Physician_ID"]?.ToString(),
+                                Purpose_of_Visit = item["Purpose_of_Visit"]?.ToString(),
+                                Duration = item["Duration"]?.ToString(),
+                                Sort_Order = item["Sort_Order"]?.ToString(),
+                                Description = item["Description"]?.ToString(),
+                                Default_Value = item["Default_Value"]?.ToString(),
+                                Legal_Org = item["Legal_Org"]?.ToString()
+                            });
                         }
-                        sbr.Append("\r\n" + @"</PhyList>");
-                        //sbr.Replace(@"&", "&amp;");
-                        dbInstance.CreateFile(sbr, @"Physician_POV.xml");
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("Physician_POV.xml Exported");
-                        Console.ForegroundColor = ConsoleColor.White;
-                        //<P100 Purpose_of_Visit="Ancillary visit" Duration="10" Sort_Order="1" Description="X-ray, ECG, Echo, Ultrasound visit" Default_Value="Established patient"/>
+                        string jsonText = JsonConvert.SerializeObject(objPOVList, Newtonsoft.Json.Formatting.Indented);
+                        ConvertXmlToJson("Physician_POV.json", jsonText);
 
                         break;
 
@@ -2081,32 +2063,33 @@ namespace XMLGenerator
 
                 #region DocType
                 case 9:
-                    {
+                    {                        
                         Console.WriteLine("Reading-DocType table data");
-                        DataSet dsReturn = dbInstance.ReadData("select value,Sort_Order,Default_Value from static_lookup where Field_Name='document type' order by sort_order");
-                        Console.WriteLine("Processsing-DocType table data");
-                        StringBuilder sbr = new StringBuilder();
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<Root>" + "\r\n");
+                        DataSet dsReturn = dbInstance.ReadData("select value,Sort_Order,Default_Value from static_lookup where Field_Name='document type' order by sort_order");                        
+                        doctypeList objdoctype = new doctypeList();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
                         {
-                            sbr.Append(@"<DocElement name=" + "\"" + item["value"].ToString() + "\"" + " Sort=" + "\"" + item["Sort_Order"].ToString() + "\"" + " Default_Value=" + "\"" + item["Default_Value"].ToString() + "\"" + ">\r\n");
                             DataSet dsSubReturn = dbInstance.ReadData("select value,Default_Value from static_lookup where Field_Name='" + item["value"].ToString() + "' order by sort_order");
-
-
+                            List<SubDoc> lstsubDoc = new List<SubDoc>();
                             foreach (DataRow Value in dsSubReturn.Tables[0].Rows)
                             {
-                                sbr.Append(@"<subDoc name=" + "\"" + Value["value"].ToString() + "\"" + " Default_Value=" + "\"" + Value["Default_Value"].ToString() + "\"" + ">");
-                                sbr.Append(@"</subDoc >" + "\r\n");
+                                lstsubDoc.Add(new SubDoc()
+                                {
+                                    name = Value["value"]?.ToString(),
+                                    Default_Value = Value["Default_Value"]?.ToString()
+                                });
                             }
-                            sbr.Append(@"</DocElement >" + "\r\n");
-                        }
 
-                        sbr.Append("\r\n" + @"</Root>");
-                        sbr.Replace(@"&", "&amp;");
-                        dbInstance.CreateFile(sbr, @"Doctype.xml");
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("Doctype.xml Exported");
-                        Console.ForegroundColor = ConsoleColor.White;
+                            objdoctype.DocType.Add(new Doctype()
+                            {
+                                name = item["value"]?.ToString(),
+                                Sort = item["Sort_Order"]?.ToString(),
+                                Default_Value = item["Default_Value"]?.ToString(),
+                                subDoc = lstsubDoc,
+                            });
+                        }
+                        string jsonText = JsonConvert.SerializeObject(objdoctype, Newtonsoft.Json.Formatting.Indented);
+                        ConvertXmlToJson("Doctype.json", jsonText);
 
                         break;
                     }
@@ -2185,26 +2168,22 @@ namespace XMLGenerator
                 case 12:
                     {
                         Console.WriteLine("machine technician table data");
-                        DataSet dsReturn = dbInstance.ReadData("SELECT Machine_Technician_Library_ID, Machine_Name, Physician_Library_ID, Status FROM `machine_technician_library`;");
-                        Console.WriteLine("Processsing-machine technician table data");
-                        StringBuilder sbr = new StringBuilder();
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<MachineTechnician>" + "\r\n");
+                        DataSet dsReturn = dbInstance.ReadData("SELECT Machine_Technician_Library_ID, Machine_Name, Physician_Library_ID, Status, Is_General_Queue_Appoinment FROM `machine_technician_library`;");
+                        Console.WriteLine("Processsing-machine technician table data");                        
+                        machine_technicianList objmachinetec = new machine_technicianList();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
                         {
-
-                            sbr.Append(@"<MachineTechnician" + item["Machine_Technician_Library_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                " machine_technician_library_id=\"" + item["Machine_Technician_Library_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" machine_name=""" + item["Machine_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Physician_Library_ID=""" + item["Physician_Library_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" status=""" + item["Status"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\" />\r\n");
+                            objmachinetec.MachineTechnician.Add(new machine_technician()
+                            {
+                                machine_technician_library_id = item["Machine_Technician_Library_ID"]?.ToString(),
+                                machine_name = item["Machine_Name"]?.ToString(),
+                                Physician_Library_ID = item["Physician_Library_ID"]?.ToString(),
+                                status = item["status"]?.ToString(),
+                                Is_General_Queue_Appoinment = item["Is_General_Queue_Appoinment"]?.ToString()
+                            });
                         }
-                        sbr.Append("\r\n" + @"</MachineTechnician>");
-                        sbr.Replace(@"&", "&amp;");
-                        dbInstance.CreateFile(sbr, @"machine_technician.xml");
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("machine_technician.xml Exported");
-                        Console.ForegroundColor = ConsoleColor.White;
+                        string jsonText = JsonConvert.SerializeObject(objmachinetec, Newtonsoft.Json.Formatting.Indented);
+                        ConvertXmlToJson("machine_technician.json", jsonText);
                         break;
                     }
                 #endregion
@@ -2214,23 +2193,19 @@ namespace XMLGenerator
                     {
                         Console.WriteLine("Insurance Plan data");
                         DataSet dsReturn = dbInstance.ReadData("select insurance_plan_id,insurance_plan_name,carrier_id,active from insurance_plan ;");
-                        Console.WriteLine("Processsing-Insurance Plan table data");
-                        StringBuilder sbr = new StringBuilder();
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<InsurancePlanList>" + "\r\n");
+                        InsuranceplanList objinsurancePlanList = new InsuranceplanList();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
                         {
-                            sbr.Append(@"<insuranceplan" + " " + " insurance_plan_id=\"" + item["insurance_plan_id"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" insurance_plan_name=""" + item["insurance_plan_name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" carrier_id=""" + item["carrier_id"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" active=""" + item["active"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\" />\r\n");
+                            objinsurancePlanList.InsurancePlan.Add(new InsurancePlan()
+                            {
+                                insurance_plan_id = item["insurance_plan_id"]?.ToString(),
+                                insurance_plan_name = item["insurance_plan_name"]?.ToString(),
+                                carrier_id = item["carrier_id"]?.ToString(),
+                                active = item["active"]?.ToString()
+                            });
                         }
-                        sbr.Append("\r\n" + @"</InsurancePlanList>");
-                        //sbr.Replace(@"&", "&amp;");
-                        dbInstance.CreateFile(sbr, @"Insurance_Plan.xml");
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("Insurance_Plan.xml Exported");
-                        Console.ForegroundColor = ConsoleColor.White;
+                        string jsonText = JsonConvert.SerializeObject(objinsurancePlanList, Newtonsoft.Json.Formatting.Indented);
+                        ConvertXmlToJson("Insurance_Plan.json", jsonText);                        
                         break;
                     }
                 #endregion
@@ -2240,31 +2215,30 @@ namespace XMLGenerator
                     {
                         Console.WriteLine("Physician Review Protocols");
                         DataSet dsReturn = dbInstance.ReadData("SELECT p.phy_asst_user_name as phy_asst_user_name ,p.Provider_User_Name as Provider_User_Name,p.Rule as Rule,u.Physician_Library_ID as Physician_Library_ID,u.Person_Name as Person_Name FROM provider_review_rule_master p left join user u on (u.user_name =p.phy_asst_user_name)  group by  p.phy_asst_user_name;");
-                        //DataSet dsReturn = dbInstance.ReadData("SELECT p.phy_asst_user_name as phy_asst_user_name ,p.Provider_User_Name as Provider_User_Name,p.Rule as Rule,u.Physician_Library_ID as Physician_Library_ID,u.Person_Name as Person_Name FROM provider_review_rule_master p left join user u on (u.user_name =p.phy_asst_user_name)  group by  p.phy_asst_user_name,p.Provider_User_Name;");
-                        Console.WriteLine("Physician Review Protocols data");
-                        StringBuilder sbr = new StringBuilder();
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<PhyAsstSpecificProtocolsList>" + "\r\n");
+                        PhyAsstSpecificProtocoList objPhyAsstSpecificProtocol = new PhyAsstSpecificProtocoList();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
                         {
-                            sbr.Append(@"<PhyAsstSpecificProtocol id=""" + item["Physician_Library_ID"] + "\"" + @" value=""" + item["Person_Name"] + "\" >\r\n");
                             DataSet dsPhysicianReturn = dbInstance.ReadData("select Physician_Library_ID as PhysicianLibraryID,Person_Name as PersonName from user where user_name='" + item["Provider_User_Name"] + "';");
-                            sbr.Append(@"<PhysicianList>" + "\r\n");
+                            List<Physician> lstPhysician = new List<Physician>();
                             foreach (DataRow item2 in dsPhysicianReturn.Tables[0].Rows)
                             {
-                                sbr.Append(@"<Physician id=""" + item2["PhysicianLibraryID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                    "\"" + @" value=""" + item2["PersonName"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                    "\"" + @" rule=""" + item["Rule"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                    "\" />\r\n");
-                            }
-                            sbr.Append(@"</PhysicianList>" + "\r\n");
-                            sbr.Append(@"</PhyAsstSpecificProtocol>" + "\r\n");
+                                lstPhysician.Add(new Physician()
+                                {
+                                    id = item2["PhysicianLibraryID"]?.ToString(),
+                                    value = item2["PersonName"]?.ToString(),
+                                    rule = item["Rule"]?.ToString()
+                                });
+                            }                            
+                            objPhyAsstSpecificProtocol.PhyAsstSpecificProtocols.Add(new PhyAsstSpecificProtocol()
+                            {
+                                Physician_Assiatant_id = item["Physician_Library_ID"]?.ToString(),
+                                Physician_Assiatant_value = item["Person_Name"]?.ToString(),
+                                Physician = lstPhysician                                
+                            });
+
                         }
-                        sbr.Append(@"</PhyAsstSpecificProtocolsList>");
-                        sbr.Replace(@"&", "&amp;");
-                        dbInstance.CreateFile(sbr, @"PhysicianReviewProtocols.xml");
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("PhysicianReviewProtocols.xml Exported");
-                        Console.ForegroundColor = ConsoleColor.White;
+                        string jsonText = JsonConvert.SerializeObject(objPhyAsstSpecificProtocol, Newtonsoft.Json.Formatting.Indented);
+                        ConvertXmlToJson("PhysicianReviewProtocols.json", jsonText);
                         break;
                     }
                 #endregion
@@ -2317,53 +2291,81 @@ namespace XMLGenerator
                     {
                         Console.WriteLine("Physician Facility Mapping");
                         DataSet dsReturn = dbInstance.ReadData("SELECT Facility_Name,group_concat(Physician_ID) as phyid FROM `map_default_fac_phy` group by Facility_Name");
-                        Console.WriteLine("Processsing-Physician Facility Mapping ....");
-                        StringBuilder sbr = new StringBuilder();
-                        //List<DataTable> list;                    
-
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""utf-8"" ?>" + "\r\n" + "<ROOT>" + "\r\n" + "<PhyList>" + "\r\n");
+                        Console.WriteLine("Processsing-Physician Facility Mapping ....");                        
+                        PhysicianFacilityMapping objphyMapping = new PhysicianFacilityMapping();
+                        List<facility> lstfacility = new List<facility>();
                         for (int i = 0; i < dsReturn.Tables[0].Rows.Count; i++)
                         {
-
-                            //sbr.Append(@"<Facility name=" + "\"" + dsReturn.Tables[0].Rows[i].Field<string>("Facility_Name").ToString() + "\"" + " default-physician-id=" + "\"" + dsReturn.Tables[0].Rows[i].Field<string>("phyid").ToString() + "\"" + ">\r\n");
-
                             DataSet dsphy = dbInstance.ReadData("SELECT p.Physician_Prefix as prefix,p.Physician_First_Name as firstname,p.Physician_Middle_Name as middlename,p.Physician_Last_Name as lastname,p.Physician_Suffix as suffix,u.user_name as username,m.physician_id as ID,m.status as status,m.Legal_Org as legalorg,p.Physician_NPI as npi,if(t.Machine_Technician_Library_ID is null,'0',Machine_Technician_Library_ID) as machine_technician_id,m.Facility_name FROM `map_facility_physician` m left join physician_library p on (m.physician_id =p.physician_library_id) left join user u on (m.physician_id = u.physician_library_id) left join machine_technician_library t on (m.physician_id =t.physician_library_id  and t.facility_name=m.facility_name)  where m.facility_name ='" + dsReturn.Tables[0].Rows[i].Field<string>("Facility_Name").ToString() + "' and  m.status ='Y' and u.status='A' ;");
                             if (dsphy.Tables[0].Rows.Count > 0)
                             {
-                                sbr.Append(@"<Facility name=" + "\"" + dsReturn.Tables[0].Rows[i].Field<string>("Facility_Name").ToString() + "\"" + " default-physician-id=" + "\"" + dsReturn.Tables[0].Rows[i].Field<string>("phyid").ToString() + "\"" + " Legal_Org=" + "\"" + dsphy.Tables[0].Rows[0].Field<string>("legalorg").ToString() + "\"" + ">\r\n");
-
+                                List<physician> lstPhysician = new List<physician>();
                                 for (int j = 0; j < dsphy.Tables[0].Rows.Count; j++)
                                 {
+                                    lstPhysician.Add(new physician()
+                                    {
+                                        prefix = dsphy.Tables[0].Rows[j].Field<string>("prefix").ToString(),
+                                        firstname = dsphy.Tables[0].Rows[j].Field<string>("firstname").ToString(),
+                                        middlename = dsphy.Tables[0].Rows[j].Field<string>("middlename").ToString(),
+                                        lastname = dsphy.Tables[0].Rows[j].Field<string>("lastname").ToString(),
+                                        suffix = dsphy.Tables[0].Rows[j].Field<string>("suffix").ToString(),
+                                        username = dsphy.Tables[0].Rows[j].Field<string>("username").ToString(),
+                                        ID = dsphy.Tables[0].Rows[j].ItemArray[6].ToString(),
+                                        status = dsphy.Tables[0].Rows[j].Field<string>("status").ToString(),
+                                        npi = dsphy.Tables[0].Rows[j].Field<string>("npi").ToString(),
+                                        machine_technician_id = dsphy.Tables[0].Rows[j].Field<string>("machine_technician_id").ToString(),
+                                        Legal_Org = dsphy.Tables[0].Rows[j].Field<string>("legalorg").ToString()
 
-                                    sbr.Append(@"<Physician prefix=" + "\"" + dsphy.Tables[0].Rows[j].Field<string>("prefix") + "\"" + " firstname=" + "\"" + dsphy.Tables[0].Rows[j].Field<string>("firstname") + "\"" + " middlename=" + "\"" + dsphy.Tables[0].Rows[j].Field<string>("middlename") + "\"" + " lastname=" + "\"" + dsphy.Tables[0].Rows[j].Field<string>("lastname") + "\"" + " suffix=" + "\"" + dsphy.Tables[0].Rows[j].Field<string>("suffix") + "\"" + " username=" + "\"" + dsphy.Tables[0].Rows[j].Field<string>("username") + "\"" + " ID=" + "\"" + dsphy.Tables[0].Rows[j].ItemArray[6] + "\"" + " status=" + "\"" + dsphy.Tables[0].Rows[j].Field<string>("status").ToString() + "\"" + " npi=" + "\"" + dsphy.Tables[0].Rows[j].Field<string>("npi") + "\"" + " machine_technician_id=" + "\"" + dsphy.Tables[0].Rows[j].Field<string>("machine_technician_id").ToString() + "\"" + " Legal_Org=" + "\"" + dsphy.Tables[0].Rows[j].Field<string>("legalorg").ToString() + "\"" + "/>\r\n");
+                                    });
                                 }
-                                sbr.Append(@"</Facility>" + "\r\n");
+                                lstfacility.Add(new facility()
+                                {
+                                    Physician = lstPhysician,
+                                    name = dsReturn.Tables[0].Rows[i].Field<string>("Facility_Name").ToString(),
+                                    defaultphysicianid = dsReturn.Tables[0].Rows[i].Field<string>("phyid").ToString(),
+                                    Legal_Org = dsphy.Tables[0].Rows[0].Field<string>("legalorg").ToString()
+                                });
                             }
                         }
+                        
+
                         DataSet dsunmapped = dbInstance.ReadData("select  p.Physician_Prefix as prefix,p.Physician_First_Name as firstname,p.Physician_Middle_Name as middlename,p.Physician_Last_Name as lastname,p.Physician_Suffix as suffix,u.user_name as username,p.physician_library_id as ID,'Y' as status,p.Physician_NPI as npi from physician_library p left join user u on (p.physician_library_id = u.physician_library_id) where p.physician_library_id not in (select physician_id from map_facility_physician ) ;");
-                        //DataSet dsunmapped = dbInstance.ReadData("select  p.Physician_Prefix as prefix,p.Physician_First_Name as firstname,p.Physician_Middle_Name as middlename,p.Physician_Last_Name as lastname,p.Physician_Suffix as suffix,u.user_name as username,u.physician_library_id as ID,u.status as status,p.Physician_NPI as npi from physician_library p left join user u on (p.physician_library_id = u.physician_library_id) where p.physician_library_id not in (select physician_id from map_physician_phy_assistant where physician_id) and u.status='A';");
-                        sbr.Append(@"</PhyList>" + "\r\n");
-                        sbr.Append(@"<UnMappedPhyList>" + "\r\n");
+                        List<physician> lstunmappedPhysician = new List<physician>();
                         for (int j = 0; j < dsunmapped.Tables[0].Rows.Count; j++)
                         {
-                            sbr.Append(@"<Physician prefix=" + "\"" + dsunmapped.Tables[0].Rows[j].Field<string>("prefix") + "\"" + " firstname=" + "\"" + dsunmapped.Tables[0].Rows[j].Field<string>("firstname") + "\"" + " middlename=" + "\"" + dsunmapped.Tables[0].Rows[j].Field<string>("middlename") + "\"" + " lastname=" + "\"" + dsunmapped.Tables[0].Rows[j].Field<string>("lastname") + "\"" + " suffix=" + "\"" + dsunmapped.Tables[0].Rows[j].Field<string>("suffix") + "\"" + " username=" + "\"" + dsunmapped.Tables[0].Rows[j].Field<string>("username") + "\"" + " ID=" + "\"" + dsunmapped.Tables[0].Rows[j].ItemArray[6] + "\"" + " status=" + "\"" + dsunmapped.Tables[0].Rows[j].Field<string>("status").ToString() + "\"" + " npi=" + "\"" + dsunmapped.Tables[0].Rows[j].Field<string>("npi") + "\"" + "/>\r\n");
+                            lstunmappedPhysician.Add(new physician()
+                            {
+                                prefix = dsunmapped.Tables[0].Rows[j].Field<string>("prefix").ToString(),
+                                firstname = dsunmapped.Tables[0].Rows[j].Field<string>("firstname").ToString(),
+                                middlename = dsunmapped.Tables[0].Rows[j].Field<string>("middlename").ToString(),
+                                lastname = dsunmapped.Tables[0].Rows[j].Field<string>("lastname").ToString(),
+                                suffix = dsunmapped.Tables[0].Rows[j].Field<string>("suffix").ToString(),
+                                username = dsunmapped.Tables[0].Rows[j].Field<string>("username"),
+                                ID = dsunmapped.Tables[0].Rows[j].ItemArray[6].ToString(),
+                                status = dsunmapped.Tables[0].Rows[j].Field<string>("status").ToString(),
+                                npi = dsunmapped.Tables[0].Rows[j].Field<string>("npi")
+                            });
                         }
-                        sbr.Append(@"</UnMappedPhyList>" + "\r\n");
-
+                        
                         DataSet dsPhyAsstList = dbInstance.ReadData("SELECT  Physician_Asst_ID,Physician_ID,Default_Physician,Facility_Name FROM `map_physician_phy_assistant` where Status ='A';");
-                        sbr.Append(@"<PhyAsstList>" + "\r\n");
+                        List<PhysicianAssistant> lstphysicianAssistant = new List<PhysicianAssistant>();
                         for (int i = 0; i < dsPhyAsstList.Tables[0].Rows.Count; i++)
                         {
-                            sbr.Append(@"<PhysicianAssistant ID=" + "\"" + dsPhyAsstList.Tables[0].Rows[i].ItemArray[0] + "\"" + " Physician_ID=" + "\"" + dsPhyAsstList.Tables[0].Rows[i].ItemArray[1] + "\"" + " Default_Physician=" + "\"" + dsPhyAsstList.Tables[0].Rows[i].ItemArray[2] + "\"" + " Facility_Name=" + "\"" + dsPhyAsstList.Tables[0].Rows[i].ItemArray[3] + "\"" + "/>\r\n");
+                            lstphysicianAssistant.Add(new PhysicianAssistant()
+                            {
+                                ID = dsPhyAsstList.Tables[0].Rows[i].ItemArray[0].ToString(),
+                                Physician_ID = dsPhyAsstList.Tables[0].Rows[i].ItemArray[1].ToString(),
+                                Default_Physician = dsPhyAsstList.Tables[0].Rows[i].ItemArray[2].ToString(),
+                                Facility_Name = dsPhyAsstList.Tables[0].Rows[i].ItemArray[3].ToString(),
+                            });
                         }
-                        sbr.Append(@"</PhyAsstList>" + "\r\n");
+                        
+                        objphyMapping.PhysicianFacility = lstfacility;
+                        objphyMapping.UnmappedPhysician = lstunmappedPhysician;
+                        objphyMapping.PhysicianAssistant = lstphysicianAssistant;
 
-                        sbr.Append("\r\n" + @"</ROOT>");
-                        sbr.Replace(@"&", "&amp;");
-                        dbInstance.CreateFile(sbr, @"PhysicianFacilityMapping.xml");
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("PhysicianFacilityMapping.xml Exported");
-                        Console.ForegroundColor = ConsoleColor.White;
+                        string jsonText = JsonConvert.SerializeObject(objphyMapping, Newtonsoft.Json.Formatting.Indented);
+                        ConvertXmlToJson("PhysicianFacilityMapping.json", jsonText);
                         break;
                     }
 
@@ -2396,21 +2398,33 @@ namespace XMLGenerator
 
                 #region "AssessmentVitalsLookup"
                 case 19:
-                    {
+                    {                        
                         Console.WriteLine("Reading-Assessment_vitals_lookup table data");
                         DataSet dsReturn = dbInstance.ReadData("SELECT Assessment_Vitals_Lookup_ID, Field_Name, Description, Value, ICD, Sort_Order, ICD_10, ICD_10_Description, Entity_Name, Hirarrchy, Is_Current_Encounter, Is_Current_Encounter, Is_Mutually_Exclusive, Is_Macra_Field FROM assessment_vitals_lookup");
-                        Console.WriteLine("Processsing-Assessment_vitals_lookup data");
-                        StringBuilder sbr = new StringBuilder();
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""utf-8"" ?>" + "\r\n" + "<Assessment_vitals_lookupList>" + "\r\n");
+                        Console.WriteLine("Processsing-Assessment_vitals_lookup data");                        
+                        AssessmentVitalslookupList objAssessmentVitalsLookupList = new AssessmentVitalslookupList();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
                         {
-                            sbr.Append(@"<Assessment_vitals_lookup Id=" + "\"" + item["Assessment_Vitals_Lookup_ID"] + "\"" + " Field_Name=" + "\"" + item["Field_Name"] + "\"" + " Description=" + "\"" + item["Description"] + "\"" + " Value=" + "\"" + item["Value"] + "\"" + " ICD=" + "\"" + item["ICD"] + "\"" + " Sort_Order=" + "\"" + item["Sort_Order"] + "\"" + " ICD_10=" + "\"" + item["ICD_10"] + "\"" + " ICD_10_Description=" + "\"" + item["ICD_10_Description"] + "\"" + " Entity_Name=" + "\"" + item["Entity_Name"] + "\"" + " Hirarrchy=" + "\"" + item["Hirarrchy"] + "\"" + " Is_Current_Encounter=" + "\"" + item["Is_Current_Encounter"] + "\"" + " Is_Mutually_Exclusive=" + "\"" + item["Is_Mutually_Exclusive"] + "\"" + " Is_Macra_Field=" + "\"" + item["Is_Macra_Field"] + "\"" + "/>\r\n");
+                            objAssessmentVitalsLookupList.Assessment_vitals_lookup.Add(new AssessmentVitalsLookup()
+                            {
+                                Id = item["Assessment_Vitals_Lookup_ID"]?.ToString(),
+                                Field_Name = item["Field_Name"]?.ToString(),
+                                Description = item["Description"]?.ToString(),
+                                Value = item["Value"]?.ToString(),
+                                ICD = item["ICD"]?.ToString(),
+                                Sort_Order = item["Sort_Order"]?.ToString(),
+                                ICD_10 = item["ICD_10"]?.ToString(),
+                                ICD_10_Description = item["ICD_10_Description"]?.ToString(),
+                                Entity_Name = item["Entity_Name"]?.ToString(),
+                                Hirarrchy = item["Hirarrchy"]?.ToString(),
+                                Is_Current_Encounter = item["Is_Current_Encounter"]?.ToString(),
+                                Is_Mutually_Exclusive = item["Is_Mutually_Exclusive"]?.ToString(),
+                                Is_Macra_Field = item["Is_Macra_Field"]?.ToString(),
+                            });
                         }
-                        sbr.Append("\r\n" + @"</Assessment_vitals_lookupList>");
-                        dbInstance.CreateFile(sbr, @"AssessmentVitalsLookup.xml");
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("AssessmentVitalsLookup.xml Exported");
-                        Console.ForegroundColor = ConsoleColor.White;
+                        string jsonText = JsonConvert.SerializeObject(objAssessmentVitalsLookupList, Newtonsoft.Json.Formatting.Indented);
+                        ConvertXmlToJson("AssessmentVitalsLookup.json", jsonText);
+
                         break;
                     }
                 #endregion
@@ -3482,7 +3496,7 @@ namespace XMLGenerator
         {
             try
             {
-                string IISServer1 = ConfigurationManager.AppSettings["IISServer1"];
+                string IISServer1 = ConfigurationManager.AppSettings["IISServer1"];               
                 string IISServer2 = ConfigurationManager.AppSettings["IISServer2"];
                 if (!string.IsNullOrEmpty(IISServer1))
                 {
