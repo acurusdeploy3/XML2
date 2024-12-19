@@ -26,7 +26,7 @@ namespace XMLGenerator
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine("Config XML File List");
             //Console.WriteLine("\n1 -- User table\r\n\n2 -- Lab List\r\n\n3 -- Lab Location\r\n\n4 -- Master Vitals\r\n\n5 -- Physician POV\r\n\n6 -- Physician Address Details\r\n\n7 -- Questionarie Lookup\r\n\n8 -- Dynamic Screen\r\n\n9 -- Doctype\r\n\n10 -- Facility_name\r\n\n11 -- Room In lookup\r\n\n12 -- machine_technician\r\n\n13 -- Insurance Plan\r\n\n14 -- Physician Review Protocols\r\n\n15 -- Speciality\r\n\n16 -- ICD 9 To 10 Mapping -- Speciality\r\n\n17 -- Physician Facility mapping\r\n\n18 -- CapellaScribeLookupList\r\n\n19 -- AssessmentVitalsLookup\r\n\n20 -- Vaccine_Procedure_Mapping\r\n\n21 -- pqri\r\n\n22 -- User table -XSLT\r\n\n23 -- All User -XSLT\r\n\n24 -- Facility Library -XSLT\r\n\n25 -- Insurance Plan -XSLT\r\n\n26 -- Master Vitals -XSLT\r\n\n27 -- Physician Id -XSLT\r\n\n28 -- Physician Library -XSLT\r\n\n29 -- Physician Address Details -XSLT\r\n\n30 -- Procedure Code Library -XSLT\r\n\n31 -- Dynamic Screen -XSLT");
-            Console.WriteLine("\n1 -- User table\r\n\n2 -- Lab List\r\n\n3 -- Lab Location\r\n\n4 -- Master Vitals\r\n\n5 -- Physician POV\r\n\n6 -- Physician Address Details\r\n\n7 -- Questionarie Lookup\r\n\n8 -- Dynamic Screen\r\n\n9 -- Doctype\r\n\n10 -- Facility_name\r\n\n11 -- Room In lookup\r\n\n12 -- machine_technician\r\n\n13 -- Insurance Plan\r\n\n14 -- Physician Review Protocols\r\n\n15 -- Speciality\r\n\n16 -- ICD 9 To 10 Mapping -- Speciality\r\n\n17 -- Physician Facility mapping\r\n\n18 -- CapellaScribeLookupList\r\n\n19 -- AssessmentVitalsLookup\r\n\n20 -- Vaccine_Procedure_Mapping\r\n\n21 -- pqri\r\n\n23 -- User table -XSLT\r\n\n24 -- All User -XSLT\r\n\n25 -- Facility Library -XSLT\r\n\n26 -- Insurance Plan -XSLT\r\n\n27 -- Physician Id -XSLT\r\n\n28 -- Physician Address Details -XSLT\r\n\n29 -- Vitals Height -XSLT");
+            Console.WriteLine("\n1 -- User table\r\n\n2 -- Lab List\r\n\n3 -- Lab Location\r\n\n4 -- Master Vitals\r\n\n5 -- Physician POV\r\n\n6 -- Physician Address Details\r\n\n7 -- Questionarie Lookup\r\n\n8 -- Dynamic Screen\r\n\n9 -- Doctype\r\n\n10 -- Facility_name\r\n\n11 -- Room In lookup\r\n\n12 -- machine_technician\r\n\n13 -- Insurance Plan\r\n\n14 -- Physician Review Protocols\r\n\n15 -- Speciality\r\n\n16 -- ICD 9 To 10 Mapping -- Speciality\r\n\n17 -- Physician Facility mapping\r\n\n18 -- CapellaScribeLookupList\r\n\n19 -- AssessmentVitalsLookup\r\n\n20 -- User table -XSLT\r\n\n21 -- All User -XSLT\r\n\n22 -- Facility Library -XSLT\r\n\n23 -- Insurance Plan -XSLT\r\n\n24 -- Physician Id -XSLT\r\n\n25 -- Physician Address Details -XSLT\r\n\n26 -- Vitals Height -XSLT");
             int choice = -1;
             while (choice != 0)
             {
@@ -1862,25 +1862,20 @@ namespace XMLGenerator
                         Console.WriteLine("Reading-lab location table data");
                         DataSet dsReturn = dbInstance.ReadData("SELECT Lab_location_Id,Location_name,Lab_Id,City,Fax_No FROM `lab_location`;");
                         Console.WriteLine("Processsing-lab table data");
-                        StringBuilder sbr = new StringBuilder();
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<LabLocationList>" + "\r\n");
+                        LabLocationList labLocationList = new LabLocationList();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
                         {
-                            sbr.Append(@"<LabLocation id=""" + item["Lab_location_Id"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" locationname=""" + item["Location_name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" labid=""" + item["Lab_Id"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" city=""" + item["City"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" fax_no=""" + item["Fax_No"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"/>\r\n");
+                            labLocationList.LabLocation.Add(new LabLocation()
+                            {
+                                city = item["City"].ToString(),
+                                fax_no = item["Fax_No"].ToString(),
+                                id = item["Lab_location_Id"].ToString(),
+                                labid = item["Lab_Id"].ToString(),
+                                locationname = item["Location_name"].ToString(),
+                            });
                         }
-                        sbr.Append("\r\n" + @"</LabLocationList>");
-                        //sbr.Replace(@"&", "&amp;");
-                        dbInstance.CreateFile(sbr, @"LabLocationList.xml");
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("LabLocationList.xml Exported");
-                        Console.ForegroundColor = ConsoleColor.White;
-                        //<Lab id="4" name="CentreLake Imaging &amp; Oncology" type="IMAGE" />
-
+                        string jsonText = JsonConvert.SerializeObject(labLocationList, Newtonsoft.Json.Formatting.Indented);
+                        ConvertXmlToJson("LabLocationList.json", jsonText);
                         break;
                     }
 
@@ -1948,69 +1943,39 @@ namespace XMLGenerator
                 #region "Physician Address"
                 case 6:
                     {
-                        //comment by saravanan
-                        //Console.WriteLine("Reading-Physician Address table data");
-                        //DataSet dsReturn = dbInstance.ReadData("SELECT pl.Physician_Library_ID,pl.Physician_Address1, pl.Physician_Address2, pl.Physician_City, pl.Physician_State, pl.Physician_Zip,pl.Physician_Telephone, pl.Physician_Fax ,group_concat(distinct ps.Specialty separator ',') as Specialties,pl.Physician_NPI,pl.Physician_EMail as Physician_EMail,pl.Physician_prefix as Physician_prefix,pl.Physician_First_Name as Physician_First_Name,pl.Physician_Last_Name as Physician_Last_Name,pl.Physician_Type as Physician_Type,pl.Physician_Library_ID as Physician_Library_ID FROM physician_library pl left join physician_specialty ps on (pl.Physician_Library_ID = ps.physician_id) group by pl.Physician_Library_ID");
-                        //Console.WriteLine("Processsing-Physician Address table data");
-                        //StringBuilder sbr = new StringBuilder();
-                        //sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<PhysicianAddress>" + "\r\n");
-                        ////string tempSpec;
-                        //foreach (DataRow item in dsReturn.Tables[0].Rows)
-                        //{
-
-                        //    sbr.Append(@"<p" + item["Physician_Library_ID"] + " Physician_Address1=\"" + item["Physician_Address1"] + "\"" + @" Physician_Address2=""" + item["Physician_Address2"] + "\"" + @" Physician_City=""" + item["Physician_City"] + "\"" + @" Physician_State=""" + item["Physician_State"] + "\"" + @" Physician_Zip=""" + item["Physician_Zip"] + "\"" + @" Physician_Telephone=""" + item["Physician_Telephone"] + "\"" + @" Physician_Fax=""" + item["Physician_Fax"] + "\"" + @" Specialties=""" + item["Specialties"] + "\"" + @" Physician_NPI=""" + item["Physician_NPI"] + "\"" + @" Physician_EMail=""" + item["Physician_EMail"] + "\"" + @" Physician_prefix=""" + item["Physician_prefix"] + "\"" + @" Physician_First_Name=""" + item["Physician_First_Name"] + "\"" + @" Physician_Last_Name=""" + item["Physician_Last_Name"] + "\"" + @" Physician_Type=""" + item["Physician_Type"] + "\"" + @" Physician_Library_ID=""" + item["Physician_Library_ID"] + "\" />\r\n");
-                        //}
-
-                        //sbr.Append("\r\n" + @"</PhysicianAddress>");
-                        //sbr.Replace(@"&", "&amp;");
-                        //dbInstance.CreateFile(sbr, @"PhysicianAddressDetails.xml");
-                        //Console.ForegroundColor = ConsoleColor.Red;
-                        //Console.WriteLine("PhysicianAddressDetails.xml Exported");
-                        //Console.ForegroundColor = ConsoleColor.White;
-
-                        //Modified bY Saravanan.
-
                         Console.WriteLine("Reading-Physician Address table data");
                         DataSet dsReturn = dbInstance.ReadData("SELECT pl.Physician_Library_ID,pl.Physician_Address1, pl.Physician_Address2, pl.Physician_City, pl.Physician_State, pl.Physician_Zip,pl.Physician_Telephone, pl.Physician_Fax ,group_concat(distinct ps.Specialty separator ',') as Specialties,pl.Physician_NPI,pl.Physician_EMail as Physician_EMail,pl.Physician_prefix as Physician_prefix,pl.Physician_First_Name as Physician_First_Name,pl.Physician_Last_Name as Physician_Last_Name,pl.Physician_Type as Physician_Type,pl.Physician_Library_ID as Physician_Library_ID,group_concat(distinct m.Facility_Name separator '|') as Facility_Name,pl.Company,pl.Category,pl.Physician_Middle_Name,pl.Physician_Suffix FROM physician_library pl left join physician_specialty ps on (pl.Physician_Library_ID = ps.physician_id)  left join map_facility_physician m on (pl.Physician_Library_ID= m.Physician_ID) where pl.category not in ('NON CAPELLA USER','NON CAPELLA USER(Physician)','ORGANIZATION')  group by pl.Physician_Library_ID");
                         Console.WriteLine("Processsing-Physician Address table data");
-                        StringBuilder sbr = new StringBuilder();
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\n" + "<PhysicianAddress>" + "\n");
-                        //string tempSpec;
+                        PhysicianAddressList physicianAddressList = new PhysicianAddressList();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
                         {
-
-                            sbr.Append(@"<p" + item["Physician_Library_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                " Physician_Address1=\"" + item["Physician_Address1"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Physician_Address2=""" + item["Physician_Address2"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Physician_City=""" + item["Physician_City"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Physician_State=""" + item["Physician_State"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Physician_Zip=""" + item["Physician_Zip"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Physician_Telephone=""" + item["Physician_Telephone"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Physician_Fax=""" + item["Physician_Fax"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Specialties=""" + item["Specialties"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Physician_NPI=""" + item["Physician_NPI"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Physician_EMail=""" + item["Physician_EMail"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Physician_prefix=""" + item["Physician_prefix"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Physician_First_Name=""" + item["Physician_First_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Physician_Last_Name=""" + item["Physician_Last_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Physician_Type=""" + item["Physician_Type"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Physician_Library_ID=""" + item["Physician_Library_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Facility_Name=""" + item["Facility_Name"].ToString().ToUpper().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Company=""" + item["Company"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Category=""" + item["Category"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Physician_Middle_Name=""" + item["Physician_Middle_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" Physician_Suffix=""" + item["Physician_Suffix"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") + "\" />\n");
+                            physicianAddressList.PhysicianAddress.Add(new PhysicianAddress()
+                            {
+                                Category = item["Category"].ToString(),
+                                Company = item["Company"].ToString(),
+                                Facility_Name = item["Facility_Name"].ToString(),
+                                Physician_Address1 = item["Physician_Address1"].ToString(),
+                                Physician_Address2 = item["Physician_Address2"].ToString(),
+                                Physician_City = item["Physician_City"].ToString(),
+                                Physician_EMail = item["Physician_EMail"].ToString(),
+                                Physician_Fax = item["Physician_Fax"].ToString(),
+                                Physician_First_Name = item["Physician_First_Name"].ToString(),
+                                Physician_Last_Name = item["Physician_Last_Name"].ToString(),
+                                Physician_Library_ID = item["Physician_Library_ID"].ToString(),
+                                Physician_Middle_Name = item["Physician_Middle_Name"].ToString(),
+                                Physician_NPI = item["Physician_NPI"].ToString(),
+                                Physician_prefix = item["Physician_prefix"].ToString(),
+                                Physician_State = item["Physician_State"].ToString(),
+                                Physician_Suffix = item["Physician_Suffix"].ToString(),
+                                Physician_Telephone = item["Physician_Telephone"].ToString(),
+                                Physician_Type = item["Physician_Type"].ToString(),
+                                Physician_Zip = item["Physician_Zip"].ToString(),
+                                Specialties = item["Specialties"].ToString(),
+                            });
                         }
-
-                        sbr.Append("\n" + @"</PhysicianAddress>");
-                        // sbr;
-                        dbInstance.CreateFile(sbr, @"PhysicianAddressDetails.xml");
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("PhysicianAddressDetails.xml Exported");
-                        Console.ForegroundColor = ConsoleColor.White;
-
+                        string jsonText = JsonConvert.SerializeObject(physicianAddressList, Newtonsoft.Json.Formatting.Indented);
+                        ConvertXmlToJson("PhysicianAddressDetails.json", jsonText);
                         break;
-
                     }
                 #endregion
 
@@ -2020,48 +1985,46 @@ namespace XMLGenerator
                         Console.WriteLine("Reading-Questionarielookup table data");
                         DataSet dsReturn = dbInstance.ReadData("SELECT User_Name,Questionnaire_Category,is_ros_type FROM `questionnaire_lookup` group by user_name,Questionnaire_Category;");
                         Console.WriteLine("Processsing-Questionarielookup table data");
-                        StringBuilder sbr = new StringBuilder();
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<questionnairelookuplist>" + "\r\n");
                         string tempSpec = string.Empty;
                         string category = string.Empty;
                         int k = dsReturn.Tables[0].Rows.Count;
                         int i = 0;
+                        QuestionnaireList questionnaireRoot = new QuestionnaireList();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
                         {
                             i++;
                             if (tempSpec == string.Empty || tempSpec == item["User_Name"].ToString())
                             {
-                                tempSpec = item["User_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;");
-                                category += item["Questionnaire_Category"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") + "|" + item["is_ros_type"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") + ",";
+                                tempSpec = item["User_Name"].ToString();
+                                category += item["Questionnaire_Category"].ToString() + "|" + item["is_ros_type"].ToString() + ",";
                             }
                             else
                             {
-                                //category.Remove(category.LastIndexOf(",") - 2);
-                                sbr.Append(@"<questionnaire" + " user_name=\"" + tempSpec + "\"" + @" Questionnaire_category=""" + category.Remove(category.LastIndexOf(",")) + "\" />\r\n");
+                                questionnaireRoot.questionnaire.Add(new Questionnaire()
+                                {
+                                    user_name = tempSpec,
+                                    Questionnaire_category = category.Remove(category.LastIndexOf(","))
+                                });
                                 category = string.Empty;
                                 tempSpec = string.Empty;
-                                tempSpec = item["User_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;");
-                                category += item["Questionnaire_Category"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") + "|" + item["is_ros_type"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") + ",";
-
+                                tempSpec = item["User_Name"].ToString();
+                                category += item["Questionnaire_Category"].ToString() + "|" + item["is_ros_type"].ToString() + ",";
                             }
                             if (k == i)
                             {
-                                sbr.Append(@"<questionnaire" + " user_name=\"" + tempSpec + "\"" + @" Questionnaire_category=""" + category.Remove(category.LastIndexOf(",")) + "\" />\r\n");
+                                questionnaireRoot.questionnaire.Add(new Questionnaire()
+                                {
+                                    user_name = tempSpec,
+                                    Questionnaire_category = category.Remove(category.LastIndexOf(","))
+                                });
                                 category = string.Empty;
                                 tempSpec = string.Empty;
                             }
                         }
-                        sbr.Append("\r\n" + @"</questionnairelookuplist>");
-                        sbr.Replace(@"&", "&amp;");
-                        dbInstance.CreateFile(sbr, @"QuestionnaireTab_Lookup.xml");
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("QuestionnaireTab_Lookup.xml Exported");
-                        Console.ForegroundColor = ConsoleColor.White;
-                        //<P100 Purpose_of_Visit="Ancillary visit" Duration="10" Sort_Order="1" Description="X-ray, ECG, Echo, Ultrasound visit" Default_Value="Established patient"/>
 
+                        string jsonText = JsonConvert.SerializeObject(questionnaireRoot, Newtonsoft.Json.Formatting.Indented);
+                        ConvertXmlToJson("QuestionnaireTab_Lookup.json", jsonText);
                         break;
-
-
                     }
                 #endregion
 
@@ -2072,52 +2035,45 @@ namespace XMLGenerator
                         Console.WriteLine("Reading-Dynamic_Screen table data");
                         DataSet dsReturn = dbInstance.ReadData("select Dynamic_Screen_ID,SCN_ID,Master_Vitals_ID,Control_Name,Control_Type,Display_Text,LookUp_Field,Table_Name,Column_Name,Mandatory,Minimum_Value,Maximum_Value,Column_Span,Is_Editable,LookUp_Method,Utility_Method,Parent_Control_ID,Maximum_Length,Allow_Decimal,Sort_Order,Control_Content_Type,Loinc_Identifier,Acurus_Result_Code,Acurus_Result_Description,Is_Flow_Sheet_Required,Control_Name_Thin_Client,Column_Span_Thin_Client,LookUp_Method_Thin_Client,Snomed_Code,Is_Macra_Field from dynamic_screen ");
                         Console.WriteLine("Processsing-Dynamic_Screen table data");
-                        StringBuilder sbr = new StringBuilder();
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<DynamicScreenList>" + "\r\n");
-
+                        Dynamic_ScreenList dynamic_ScreenList = new Dynamic_ScreenList();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
                         {
-                            sbr.Append(@"<DynamicScreen" + " Dynamic_Screen_ID=\"" + item["Dynamic_Screen_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Screen_ID=\"" + item["SCN_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Master_Vitals_ID=\"" + item["Master_Vitals_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Control_Name=\"" + item["Control_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Control_Type=\"" + item["Control_Type"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Display_Text=\"" + item["Display_Text"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " LookUp_Field=\"" + item["LookUp_Field"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Table_Name=\"" + item["Table_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Column_Name=\"" + item["Column_Name"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Mandatory=\"" + item["Mandatory"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Minimum_Value=\"" + item["Minimum_Value"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Maximum_Value=\"" + item["Maximum_Value"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Column_Span=\"" + item["Column_Span"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Is_Editable=\"" + item["Is_Editable"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " LookUp_Method=\"" + item["LookUp_Method"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Utility_Method=\"" + item["Utility_Method"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Parent_Control_ID=\"" + item["Parent_Control_ID"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Maximum_Length=\"" + item["Maximum_Length"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Allow_Decimal=\"" + item["Allow_Decimal"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Sort_Order=\"" + item["Sort_Order"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Control_Content_Type=\"" + item["Control_Content_Type"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Loinc_Identifier=\"" + item["Loinc_Identifier"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Acurus_Result_Code=\"" + item["Acurus_Result_Code"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Acurus_Result_Description=\"" + item["Acurus_Result_Description"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Is_Flow_Sheet_Required=\"" + item["Is_Flow_Sheet_Required"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Control_Name_Thin_Client=\"" + item["Control_Name_Thin_Client"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Column_Span_Thin_Client=\"" + item["Column_Span_Thin_Client"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " LookUp_Method_Thin_Client=\"" + item["LookUp_Method_Thin_Client"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Snomed_Code=\"" + item["Snomed_Code"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + " Is_Macra_Field=\"" + item["Is_Macra_Field"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + "/>" + "\r\n");
+                            dynamic_ScreenList.DynamicScreen.Add(new Dynamic_Screen()
+                            {
+                                Acurus_Result_Code = item["Acurus_Result_Code"].ToString(),
+                                Acurus_Result_Description = item["Acurus_Result_Description"].ToString(),
+                                Allow_Decimal = item["Allow_Decimal"].ToString(),
+                                Column_Name = item["Column_Name"].ToString(),
+                                Column_Span = item["Column_Span"].ToString(),
+                                Column_Span_Thin_Client = item["Column_Span_Thin_Client"].ToString(),
+                                Control_Content_Type = item["Control_Content_Type"].ToString(),
+                                Control_Name = item["Control_Name"].ToString(),
+                                Control_Name_Thin_Client = item["Control_Name_Thin_Client"].ToString(),
+                                Control_Type = item["Control_Type"].ToString(),
+                                Display_Text = item["Display_Text"].ToString(),
+                                Dynamic_Screen_ID = item["Dynamic_Screen_ID"].ToString(),
+                                Is_Editable = item["Is_Editable"].ToString(),
+                                Is_Flow_Sheet_Required = item["Is_Flow_Sheet_Required"].ToString(),
+                                Is_Macra_Field = item["Is_Macra_Field"].ToString(),
+                                Loinc_Identifier = item["Loinc_Identifier"].ToString(),
+                                LookUp_Field = item["LookUp_Field"].ToString(),
+                                LookUp_Method = item["LookUp_Method"].ToString(),
+                                LookUp_Method_Thin_Client = item["LookUp_Method_Thin_Client"].ToString(),
+                                Mandatory = item["Mandatory"].ToString(),
+                                Master_Vitals_ID = item["Master_Vitals_ID"].ToString(),
+                                Maximum_Length = item["Maximum_Length"].ToString(),
+                                Maximum_Value = item["Maximum_Value"].ToString(),
+                                Minimum_Value = item["Minimum_Value"].ToString(),
+                                Parent_Control_ID = item["Parent_Control_ID"].ToString(),
+                                Screen_ID = item["SCN_ID"].ToString(),
+                                Snomed_Code = item["Snomed_Code"].ToString(),
+                                Sort_Order = item["Sort_Order"].ToString(),
+                                Table_Name = item["Table_Name"].ToString(),
+                                Utility_Method = item["Utility_Method"].ToString(),
+                            });
                         }
-                        sbr.Append("\r\n" + @"</DynamicScreenList>");
-                        //sbr.Replace(@"&", "&amp;");
-                        dbInstance.CreateFile(sbr, @"Dynamic_Screen.xml");
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("Dynamic_Screen.xml Exported");
-                        Console.ForegroundColor = ConsoleColor.White;
-                        //<DynamicScreen Dynamic_Screen_ID="707" Screen_ID="2000" Master_Vitals_ID="124" Control_Name="Urobilinogen statusRemove" Control_Type="StatusLabel" Display_Text="" LookUp_Field="No" Table_Name="" Column_Name="" Mandatory="" Minimum_Value="" Maximum_Value="" Column_Span="128" Is_Editable="" LookUp_Method="" Utility_Method="" 
-                        //Parent_Control_ID="0" Maximum_Length="0" Allow_Decimal="N" Sort_Order="590" Control_Content_Type="" Loinc_Identifier="" Acurus_Result_Code="" Acurus_Result_Description="" Is_Flow_Sheet_Required="N" Control_Name_Thin_Client="UrobilinogenstatusRemove" Column_Span_Thin_Client="128" LookUp_Method_Thin_Client="" />
-
+                        string jsonText = JsonConvert.SerializeObject(dynamic_ScreenList, Newtonsoft.Json.Formatting.Indented);
+                        ConvertXmlToJson("Dynamic_Screen.json", jsonText);
                         break;
                     }
 
@@ -2163,19 +2119,27 @@ namespace XMLGenerator
                         Console.WriteLine("Reading-Facility_Library table data");
                         DataSet dsReturn = dbInstance.ReadData("select facility_name,start_time,end_time,facility_city,slot_length,facility_npi,Taxonomy_Code,Taxonomy_Description,Facility_Fax,Legal_Org from facility_library");
                         Console.WriteLine("Processsing-Facility_Library table data");
-                        StringBuilder sbr = new StringBuilder();
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""utf-8"" ?>" + "\r\n" + "<FacilityList>" + "\r\n");
+                        Facility_LibraryList facility_LibraryList = new Facility_LibraryList();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
                         {
-                            sbr.Append(@"<Facility Name =" + "\"" + item["facility_name"].ToString() + "\"" + " Primary_IP =" + "\"" + "\"" + " Secondary_IP=" + "\"" + "\"" + " Start_Time=" + "\"" + item["start_time"] + "\"" + " End_Time=" + "\"" + item["end_time"] + "\"" + " City=" + "\"" + item["facility_city"] + "\"" + " Slot_Length=" + "\"" + item["slot_length"] + "\"" + " Facility_NPI=" + "\"" + item["facility_npi"] + "\"" + " Taxonomy_Code=" + "\"" + item["Taxonomy_Code"] + "\"" + " Taxonomy_Description=" + "\"" + item["Taxonomy_Description"] + "\"" + " Facility_Fax=" + "\"" + item["Facility_Fax"] + "\"" + " Legal_Org=" + "\"" + item["Legal_Org"] + "\"" + "/>" + "\r\n");
+                            facility_LibraryList.Facility.Add(new Facility_Library()
+                            {
+                                Name = item["facility_name"].ToString(),
+                                City = item["facility_city"].ToString(),
+                                End_Time = item["end_time"].ToString(),
+                                Facility_Fax = item["Facility_Fax"].ToString(),
+                                Facility_NPI = item["facility_npi"].ToString(),
+                                Legal_Org = item["Legal_Org"].ToString(),
+                                Primary_IP = string.Empty,
+                                Secondary_IP = string.Empty,
+                                Slot_Length = item["slot_length"].ToString(),
+                                Start_Time = item["start_time"].ToString(),
+                                Taxonomy_Code = item["Taxonomy_Code"].ToString(),
+                                Taxonomy_Description = item["Taxonomy_Description"].ToString(),
+                            });
                         }
-                        sbr.Append("\r\n" + @"</FacilityList>");
-                        sbr.Replace(@"&", "&amp;");
-                        dbInstance.CreateFile(sbr, @"Facility_Library.xml");
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("Facility_Library.xml Exported");
-                        Console.ForegroundColor = ConsoleColor.White;
-
+                        string jsonText = JsonConvert.SerializeObject(facility_LibraryList, Newtonsoft.Json.Formatting.Indented);
+                        ConvertXmlToJson("Facility_Library.json", jsonText);
                         break;
                     }
                 #endregion
@@ -2186,44 +2150,35 @@ namespace XMLGenerator
                         Console.WriteLine("Reading-Room In lookup table data");
                         DataSet dsReturn = dbInstance.ReadData("select * from room_in_lookup");
                         Console.WriteLine("Processsing-Room In lookup  table data");
-                        StringBuilder sbr = new StringBuilder();
-                        List<DataTable> list;
-                        list = (from myRow in dsReturn.Tables[0].AsEnumerable()
-                                    //where myRow.Field<string>("Category") == "General With Specialty"
-                                group myRow by myRow.Field<string>("facility_name")
+                        List<DataTable> list = (from myRow in dsReturn.Tables[0].AsEnumerable()
+                                                group myRow by myRow.Field<string>("facility_name")
                                     into g
-                                select g.CopyToDataTable<DataRow>()).ToList<DataTable>();
+                                                select g.CopyToDataTable<DataRow>()).ToList<DataTable>();
 
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""utf-8"" ?>" + "\r\n" + "<root>" + "\r\n");
+                        ExamRoomList examRoomRoot = new ExamRoomList();
                         for (int i = 0; i < list.Count; i++)
                         {
-                            //sbr.Append (@"<Facility Name ="+"\""+item ["facility_name"]+"\"" +" Primary_IP ="+"\""+"\""+" Secondary_IP="+"\""+"\""+" Start_Time="+"\""+item ["start_time"]+ "\""+" End_Time="+"\""+item ["end_time"] +"\""+ " City="+"\""+item ["facility_city"]+"\"" + " Slot_Length="+"\""+item ["slot_length"]+"\"" + "/>"+"\r\n");
-                            //						var list3 = list[i].AsEnumerable().Select(row => new
-                            //							{
-                            //								room_Name = row.Field<string>("Exam_room"),
-                            //								//sort_order= row.Field<Int16>("sort_order")
-                            //
-                            //							}).ToList();
                             string facility = list[i].Rows[0].ItemArray[1].ToString();
-                            sbr.Append(@"<facility name=" + "\"" + facility + "\"" + ">\r\n");
+                            List<ExamRoom> lstExamRoom = new List<ExamRoom>();
                             for (int j = 0; j < list[i].Rows.Count; j++)
                             {
-
-                                sbr.Append(@"<exam_room Name=" + "\"" + list[i].Rows[j].ItemArray[2].ToString() + "\"" + " sortorder=" + "\"" + list[i].Rows[j].ItemArray[9].ToString() + "\"" + "/>\r\n");
+                                lstExamRoom.Add(new ExamRoom()
+                                {
+                                    Name = list[i].Rows[j].ItemArray[2].ToString(),
+                                    sortorder = list[i].Rows[j].ItemArray[9].ToString()
+                                });
                             }
-                            sbr.Append(@"</facility>" + "\r\n");
+                            examRoomRoot.facility.Add(new Facility()
+                            {
+                                exam_room = lstExamRoom,
+                                name = facility,
+                            });
                         }
-                        sbr.Append("\r\n" + @"</root>");
-                        sbr.Replace(@"&", "&amp;");
-                        dbInstance.CreateFile(sbr, @"room_in_lookup.xml");
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("Room_in_lookup.xml Exported");
-                        Console.ForegroundColor = ConsoleColor.White;
 
+                        string jsonText = JsonConvert.SerializeObject(examRoomRoot, Newtonsoft.Json.Formatting.Indented);
+                        ConvertXmlToJson("Room_in_lookup.json", jsonText);
                         break;
                     }
-
-
                 #endregion
 
                 #region "Machine Technician"
@@ -2320,20 +2275,17 @@ namespace XMLGenerator
                         Console.WriteLine("Speciality Protocols");
                         DataSet dsReturn = dbInstance.ReadData("select ucase(specialty) as specialty from physician_specialty where specialty <>'' group by specialty order by Specialty;");
                         Console.WriteLine("Speciality data");
-                        StringBuilder sbr = new StringBuilder();
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<specialitylist>" + "\r\n");
+                        SpecialityList specialityRoot = new SpecialityList();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
                         {
-                            sbr.Append(@"<speciality name=""" + item["specialty"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") + "\" />\r\n");
-
-                            // sbr.Append(@"</speciality>" + "\r\n");
+                            specialityRoot.speciality.Add(new Speciality()
+                            {
+                                name = item["specialty"].ToString()
+                            });
                         }
-                        sbr.Append(@"</specialitylist>");
-                        //sbr.Replace(@"&", "&amp;");
-                        dbInstance.CreateFile(sbr, @"Speciality.xml");
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("Speciality.xml Exported");
-                        Console.ForegroundColor = ConsoleColor.White;
+
+                        string jsonText = JsonConvert.SerializeObject(specialityRoot, Newtonsoft.Json.Formatting.Indented);
+                        ConvertXmlToJson("Speciality.json", jsonText);
                         break;
                     }
                 #endregion
@@ -2344,20 +2296,18 @@ namespace XMLGenerator
                         Console.WriteLine("ICD 9 To 10 Mapping");
                         DataSet dsReturn = dbInstance.ReadData("SELECT ICD_9,concat(group_concat( concat('-',ICD_10,'-',Mapping_rule,'-',ICD_10_description) separator '|,'),'|') as icd_choices FROM `icd_9_10_mapping` where mapping_rule =10000 group by icd_9 ;");
                         Console.WriteLine("ICD 9 To 10 Mapping data Progress...");
-                        StringBuilder sbr = new StringBuilder();
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""UTF-8""?>" + "\r\n" + "<icd_9_10_mappinglist>" + "\r\n");
+                        Icd910MappingList icd910MappingRoot = new Icd910MappingList();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
                         {
-                            sbr.Append(@"<icd_9_10_mapping icd_9=""" + item["ICD_9"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\"" + @" icd_choices=""" + item["icd_choices"].ToString().Replace(@"&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("'", "&apos;").Replace("\"", "&quot;") +
-                                "\" />\r\n");
+                            icd910MappingRoot.icd_9_10_mapping.Add(new icd_9_10_mapping()
+                            {
+                                icd_choices = item["icd_choices"].ToString(),
+                                icd_9 = item["ICD_9"].ToString()
+                            });
                         }
-                        sbr.Append(@"</icd_9_10_mappinglist>");
-                        //sbr.Replace(@"&", "&amp;");
-                        dbInstance.CreateFile(sbr, @"icd_9_10_mapping.xml");
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("icd_9_10_mapping.xml Exported");
-                        Console.ForegroundColor = ConsoleColor.White;
+
+                        string jsonText = JsonConvert.SerializeObject(icd910MappingRoot, Newtonsoft.Json.Formatting.Indented);
+                        ConvertXmlToJson("icd_9_10_mapping.json", jsonText);
                         break;
                     }
                 #endregion
@@ -2466,49 +2416,55 @@ namespace XMLGenerator
                 #endregion
 
                 #region "Vaccine_Procedure_Mapping"
-                case 20:
-                    {
-                        Console.WriteLine("Reading-Vaccine_Procedure_Mapping table data");
-                        DataSet dsReturn = dbInstance.ReadData("select group_concat(Vaccine_Procedure_Code) as Vaccine_code,Admin_Procedure_Code,Modifier from vaccine_admin_procedure_mapping group by Admin_Procedure_Code");
-                        Console.WriteLine("Processsing-Vaccine_Procedure_Mapping data");
-                        StringBuilder sbr = new StringBuilder();
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""utf-8"" ?>" + "\r\n" + "<Vaccine_Procedure_MappingList>" + "\r\n");
-                        foreach (DataRow item in dsReturn.Tables[0].Rows)
-                        {
-                            sbr.Append(@"<Vaccine_Procedure_Mapping Vaccine_Procedure_Code=" + "\"" + item["Vaccine_code"] + "\"" + " Admin_Procedure_Code=" + "\"" + item["Admin_Procedure_Code"] + "\"" + " Modifier=" + "\"" + item["Modifier"] + "\"" + " />\r\n");
-                        }
-                        sbr.Append("\r\n" + @"</Vaccine_Procedure_MappingList>");
-                        dbInstance.CreateFile(sbr, @"Vaccine_Procedure_Mapping.xml");
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("Vaccine_Procedure_Mapping.xml Exported");
-                        Console.ForegroundColor = ConsoleColor.White;
-                        break;
-                    }
+                //case 20:
+                //    {
+                //        Console.WriteLine("Reading-Vaccine_Procedure_Mapping table data");
+                //        DataSet dsReturn = dbInstance.ReadData("select group_concat(Vaccine_Procedure_Code) as Vaccine_code,Admin_Procedure_Code,Modifier from vaccine_admin_procedure_mapping group by Admin_Procedure_Code");
+                //        Console.WriteLine("Processsing-Vaccine_Procedure_Mapping data");
+                //        StringBuilder sbr = new StringBuilder();
+                //        sbr.Append(@"<?xml version=""1.0"" encoding=""utf-8"" ?>" + "\r\n" + "<Vaccine_Procedure_MappingList>" + "\r\n");
+                //        foreach (DataRow item in dsReturn.Tables[0].Rows)
+                //        {
+                //            sbr.Append(@"<Vaccine_Procedure_Mapping Vaccine_Procedure_Code=" + "\"" + item["Vaccine_code"] + "\"" + " Admin_Procedure_Code=" + "\"" + item["Admin_Procedure_Code"] + "\"" + " Modifier=" + "\"" + item["Modifier"] + "\"" + " />\r\n");
+                //        }
+                //        sbr.Append("\r\n" + @"</Vaccine_Procedure_MappingList>");
+                //        dbInstance.CreateFile(sbr, @"Vaccine_Procedure_Mapping.xml");
+                //        Console.ForegroundColor = ConsoleColor.Red;
+                //        Console.WriteLine("Vaccine_Procedure_Mapping.xml Exported");
+                //        Console.ForegroundColor = ConsoleColor.White;
+                //        break;
+                //    }
                 #endregion
 
                 #region "pqri"
-                case 21:
-                    {
-                        Console.WriteLine("Reading-pqri table data");
-                        DataSet dsReturn = dbInstance.ReadData("select PQRI_ID,Measure_Name,Description,Numerator,Denominator,Exclusion,Measure_No,Sort_Order from pqri_measure");
-                        Console.WriteLine("Processsing-pqri data");
-                        StringBuilder sbr = new StringBuilder();
-                        sbr.Append(@"<?xml version=""1.0"" encoding=""utf-8"" ?>" + "\r\n" + "<pqriList>" + "\r\n");
-                        foreach (DataRow item in dsReturn.Tables[0].Rows)
-                        {
-                            sbr.Append(@"<pqri PQRI_ID=" + "\"" + item["PQRI_ID"] + "\"" + " Measure_Name=" + "\"" + item["Measure_Name"] + "\"" + " Description=" + "\"" + item["Description"] + "\"" + " Numerator=" + "\"" + item["Numerator"] + "\"" + " Denominator=" + "\"" + item["Denominator"] + "\"" + " Exclusion=" + "\"" + item["Exclusion"] + "\"" + " Measure_No=" + "\"" + item["Measure_No"] + "\"" + " Sort_Order=" + "\"" + item["Sort_Order"] + "\"" + " />\r\n");
-                        }
-                        sbr.Append("\r\n" + @"</pqriList>");
-                        dbInstance.CreateFile(sbr, @"pqri.xml");
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("pqri.xml Exported");
-                        Console.ForegroundColor = ConsoleColor.White;
-                        break;
-                    }
-                #endregion                
+                //case 21:
+                //    {
+                //        Console.WriteLine("Reading-pqri table data");
+                //        DataSet dsReturn = dbInstance.ReadData("select PQRI_ID,Measure_Name,Description,Numerator,Denominator,Exclusion,Measure_No,Sort_Order from pqri_measure");
+                //        Console.WriteLine("Processsing-pqri data");
+                //        PqriList pqriList = new PqriList();
+                //        foreach (DataRow item in dsReturn.Tables[0].Rows)
+                //        {
+                //            pqriList.pqri.Add(new Pqri()
+                //            {
+                //                Denominator = item["Denominator"].ToString(),
+                //                Description = item["Description"].ToString(),
+                //                Exclusion = item["Exclusion"].ToString(),
+                //                Measure_Name = item["Measure_Name"].ToString(),
+                //                Measure_No = item["Measure_No"].ToString(),
+                //                Numerator = item["Numerator"].ToString(),
+                //                PQRI_ID = item["PQRI_ID"].ToString(),
+                //                Sort_Order = item["Sort_Order"].ToString(),
+                //            });
+                //        }
+                //        string jsonText = JsonConvert.SerializeObject(pqriList, Newtonsoft.Json.Formatting.Indented);
+                //        ConvertXmlToJson("pqri.json", jsonText);
+                //        break;
+                //    }
+                #endregion
 
                 #region "User table - XSLT"
-                case 23:
+                case 20:
                     {
                         string stest = "85";
                         ulong testu = Convert.ToUInt64(stest);
@@ -2542,7 +2498,7 @@ namespace XMLGenerator
 
                 #region "All User - XSLT"
 
-                case 24:
+                case 21:
                     {
                         Console.WriteLine("Reading-All User table data");
                         DataSet dsReturn = dbInstance.ReadData("select User_Name,Default_Facility,Physician_Library_ID,person_name,role,Default_MyQ_Days,Legal_Org,Is_All_Facilities,Email_Address from user");
@@ -2573,7 +2529,7 @@ namespace XMLGenerator
                 #endregion
 
                 #region "Facility Library - XSLT"
-                case 25:
+                case 22:
                     {
                         Console.WriteLine("Reading-All Facility Library table data");
                         DataSet dsReturn = dbInstance.ReadData("Select Facility_Name, Facility_Primary_Code_Type, Facility_Primary_ID_Code, Facility_Address1, Facility_Address2, Facility_City, Facility_State, Facility_Zip, Facility_Specality_Code, Facility_Telephone, Facility_Fax, Facility_Email, Facility_Type, Facility_Notes, Facility_NPI, Facility_Qual, Facility_Other_ID, Slot_Length, Start_Time, End_Time, Time_Zone, Is_Room_In_Needed, POS, POS_Description, Created_By,cast(date_format(Created_Date_And_Time,'%Y-%m-%d %h:%i:%s') as char(100)) as Created_Date_And_Time, Modified_By,cast(date_format(Modified_Date_And_Time,'%Y-%m-%d %h:%i:%s') as char(100)) as Modified_Date_And_Time, Version, LabCorp_Account_Number, Quest_Account_Number, HosporClinic, County, Sort_Order, Short_Name, Fac_Type_Abbr, Taxonomy_Code, Taxonomy_Description, Healthcare_Service_Location_Code, Is_Ancillary, Legal_Org from facility_library");
@@ -3032,7 +2988,7 @@ namespace XMLGenerator
                 #endregion
 
                 #region "Insurance Plan - XSLT"
-                case 26:
+                case 23:
                     {
                         Console.WriteLine("Insurance Plan data");
                         DataSet dsReturn = dbInstance.ReadData("select insurance_plan_id,insurance_plan_name,carrier_id,active from insurance_plan ;");
@@ -3087,7 +3043,7 @@ namespace XMLGenerator
 
                 #region "Physician Id - XSLT"
 
-                case 27:
+                case 24:
                     {
                         Console.WriteLine("Reading-All Physician Id table data");
                         //DataSet dsReturn = dbInstance.ReadData("SELECT p.Physician_Library_ID as Physician_ID,concat(if(p.Physician_Prefix !='',concat(p.Physician_Prefix,' '),''),if(p.Physician_First_Name !='',concat(p.Physician_First_Name,' '),''),if(p.Physician_Middle_Name !='',concat(p.Physician_Middle_Name,' '),''),if(p.Physician_Last_Name !='',concat(p.Physician_Last_Name,' '),''),if(p.Physician_Suffix !='',concat(p.Physician_Suffix,' '),'')) as Physician_Name,group_concat(s.Specialty separator ', ') as Specialties  FROM physician_library p left join physician_specialty s on (p.Physician_Library_ID = s.Physician_ID) group by  Physician_ID,Physician_Name  order by Physician_ID");
@@ -3192,7 +3148,7 @@ namespace XMLGenerator
                 #endregion
 
                 #region "Physician Address - XSLT"
-                case 28:
+                case 25:
                     {
                         Console.WriteLine("Reading-Physician Address table data");
                         DataSet dsReturn = dbInstance.ReadData("SELECT pl.Physician_Library_ID,pl.Physician_Address1, pl.Physician_Address2, pl.Physician_City, pl.Physician_State, pl.Physician_Zip,pl.Physician_Telephone, pl.Physician_Fax ,group_concat(distinct ps.Specialty separator ',') as Specialties,pl.Physician_NPI,pl.Physician_EMail as Physician_EMail,pl.Physician_prefix as Physician_prefix,pl.Physician_First_Name as Physician_First_Name,pl.Physician_Last_Name as Physician_Last_Name,pl.Physician_Type as Physician_Type,pl.Physician_Library_ID as Physician_Library_ID,group_concat(distinct m.Facility_Name separator '|') as Facility_Name,pl.Company,pl.Category,pl.Physician_Middle_Name,pl.Physician_Suffix FROM physician_library pl left join physician_specialty ps on (pl.Physician_Library_ID = ps.physician_id)  left join map_facility_physician m on (pl.Physician_Library_ID= m.Physician_ID) group by pl.Physician_Library_ID");
@@ -3342,7 +3298,7 @@ namespace XMLGenerator
 
                 #region "Vitals Height - XSLT"
 
-                case 29:
+                case 26:
                     {
                         Console.WriteLine("Reading-All Vitals Height table data");
                         Console.WriteLine("Processsing-All Vitals Height table data");

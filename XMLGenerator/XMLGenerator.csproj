@@ -55,6 +55,14 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DBConnector.cs" />
+    <Compile Include="Models\Dynamic_Screen.cs" />
+    <Compile Include="Models\PhysicianAddressDetails.cs" />
+    <Compile Include="Models\QuestionnaireTab_Lookup.cs" />
+    <Compile Include="Models\Room_in_lookup.cs" />
+    <Compile Include="Models\Facility_Library.cs" />
+    <Compile Include="Models\icd_9_10_mapping.cs" />
+    <Compile Include="Models\LabLocationList.cs" />
+    <Compile Include="Models\Speciality.cs" />
     <Compile Include="Models\Master_Vitals.cs" />
     <Compile Include="Models\CapellaScribeLookup.cs" />
     <Compile Include="Program.cs" />
