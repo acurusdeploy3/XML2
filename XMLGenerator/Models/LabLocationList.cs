@@ -2,7 +2,7 @@
 
 namespace XMLGenerator.Models
 {
-    public class LabLocation
+    public class LabLocations
     {
         public string id { get; set; }
         public string locationname { get; set; }
@@ -15,8 +15,8 @@ namespace XMLGenerator.Models
     {
         public LabLocationList()
         {
-            LabLocation = new List<LabLocation>();
+            LabLocation = new List<LabLocations>();
         }
-        public List<LabLocation> LabLocation { get; set; }
+        public List<LabLocations> LabLocation { get; set; }
     }
 }

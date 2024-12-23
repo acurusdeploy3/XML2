@@ -1828,7 +1828,7 @@ namespace XMLGenerator
                         Lablist objlab = new Lablist();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
                         {
-                            objlab.Lab.Add(new Lab()
+                            objlab.Lab.Add(new Labs()
                             {
                                 id = item["Lab_ID"]?.ToString(),
                                 name = item["Lab_Name"]?.ToString(),
@@ -1851,7 +1851,7 @@ namespace XMLGenerator
                         LabLocationList labLocationList = new LabLocationList();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
                         {
-                            labLocationList.LabLocation.Add(new LabLocation()
+                            labLocationList.LabLocation.Add(new LabLocations()
                             {
                                 city = item["City"].ToString(),
                                 fax_no = item["Fax_No"].ToString(),

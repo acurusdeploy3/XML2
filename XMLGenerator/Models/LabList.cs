@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace XMLGenerator.Models
 {
-    public class Lab
+    public class Labs
     {
         public string id { get; set; }
         public string name { get; set; }
@@ -17,8 +17,8 @@ namespace XMLGenerator.Models
     {
         public Lablist()
         {
-            Lab = new List<Lab>();
+            Lab = new List<Labs>();
         }
-        public List<Lab> Lab { get; set; }
+        public List<Labs> Lab { get; set; }
     }
 }
