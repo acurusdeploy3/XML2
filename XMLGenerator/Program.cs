@@ -3509,7 +3509,7 @@ namespace XMLGenerator
                     {
                         if (Directory.Exists(Path.Combine(IISServer1, "BK")))
                         {
-                            File.Copy(jsonFilePath, Path.Combine(IISServer1, "BK", fileName));
+                            File.Copy(jsonFilePath, Path.Combine(IISServer1, "BK", fileName), false);
                         }
                         string tempFilePath = IISServer1 + fileName + ".tmp";
                         File.WriteAllText(tempFilePath, jsonText);
@@ -3528,7 +3528,7 @@ namespace XMLGenerator
                     {
                         if (Directory.Exists(Path.Combine(IISServer2, "BK")))
                         {
-                            File.Copy(jsonFilePath, Path.Combine(IISServer2, "BK", fileName));
+                            File.Copy(jsonFilePath, Path.Combine(IISServer2, "BK", fileName), false);
                         }
                         string tempFilePath = IISServer2 + fileName + ".tmp";
                         File.WriteAllText(tempFilePath, jsonText);
