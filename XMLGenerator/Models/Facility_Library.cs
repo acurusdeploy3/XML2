@@ -22,8 +22,8 @@ namespace XMLGenerator.Models
     {
         public Facility_LibraryList()
         {
-            Facility = new List<Facility_Library>();
+            FacilityList = new List<Facility_Library>();
         }
-        public List<Facility_Library> Facility { get; set; }
+        public List<Facility_Library> FacilityList { get; set; }
     }
 }

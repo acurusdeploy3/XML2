@@ -2105,7 +2105,7 @@ namespace XMLGenerator
                         Facility_LibraryList facility_LibraryList = new Facility_LibraryList();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
                         {
-                            facility_LibraryList.Facility.Add(new Facility_Library()
+                            facility_LibraryList.FacilityList.Add(new Facility_Library()
                             {
                                 Name = item["facility_name"].ToString(),
                                 City = item["facility_city"].ToString(),
