@@ -1811,7 +1811,7 @@ namespace XMLGenerator
                                 Is_All_Facilities = item["Is_All_Facilities"]?.ToString()
                             });
                         }
-                        string jsonText = JsonConvert.SerializeObject(objuser, Newtonsoft.Json.Formatting.Indented);
+                        string jsonText = JsonConvert.SerializeObject(objuser, Newtonsoft.Json.Formatting.None);
                         ConvertXmlToJson("User.json", jsonText);
                         break;
                     }
@@ -1836,7 +1836,7 @@ namespace XMLGenerator
                                 sort_order = item["Sort_order"]?.ToString()
                             });
                         }
-                        string jsonText = JsonConvert.SerializeObject(objlab, Newtonsoft.Json.Formatting.Indented);
+                        string jsonText = JsonConvert.SerializeObject(objlab, Newtonsoft.Json.Formatting.None);
                         ConvertXmlToJson("LabList.json", jsonText);
                         break;
                     }
@@ -1860,7 +1860,7 @@ namespace XMLGenerator
                                 locationname = item["Location_name"].ToString(),
                             });
                         }
-                        string jsonText = JsonConvert.SerializeObject(labLocationList, Newtonsoft.Json.Formatting.Indented);
+                        string jsonText = JsonConvert.SerializeObject(labLocationList, Newtonsoft.Json.Formatting.None);
                         ConvertXmlToJson("LabLocationList.json", jsonText);
                         break;
                     }
@@ -1886,7 +1886,7 @@ namespace XMLGenerator
                             });
                         }
 
-                        string jsonText = JsonConvert.SerializeObject(masterVitalRoot, Newtonsoft.Json.Formatting.Indented);
+                        string jsonText = JsonConvert.SerializeObject(masterVitalRoot, Newtonsoft.Json.Formatting.None);
                         ConvertXmlToJson("Master_Vitals.json", jsonText);
                         break;
                     }
@@ -1914,7 +1914,7 @@ namespace XMLGenerator
                                 Legal_Org = item["Legal_Org"]?.ToString()
                             });
                         }
-                        string jsonText = JsonConvert.SerializeObject(objPOVList, Newtonsoft.Json.Formatting.Indented);
+                        string jsonText = JsonConvert.SerializeObject(objPOVList, Newtonsoft.Json.Formatting.None);
                         ConvertXmlToJson("Physician_POV.json", jsonText);
 
                         break;
@@ -1955,7 +1955,7 @@ namespace XMLGenerator
                                 Specialties = item["Specialties"].ToString(),
                             });
                         }
-                        string jsonText = JsonConvert.SerializeObject(physicianAddressList, Newtonsoft.Json.Formatting.Indented);
+                        string jsonText = JsonConvert.SerializeObject(physicianAddressList, Newtonsoft.Json.Formatting.None);
                         ConvertXmlToJson("PhysicianAddressDetails.json", jsonText);
                         break;
                     }
@@ -2004,7 +2004,7 @@ namespace XMLGenerator
                             }
                         }
 
-                        string jsonText = JsonConvert.SerializeObject(questionnaireRoot, Newtonsoft.Json.Formatting.Indented);
+                        string jsonText = JsonConvert.SerializeObject(questionnaireRoot, Newtonsoft.Json.Formatting.None);
                         ConvertXmlToJson("QuestionnaireTab_Lookup.json", jsonText);
                         break;
                     }
@@ -2054,7 +2054,7 @@ namespace XMLGenerator
                                 Utility_Method = item["Utility_Method"].ToString(),
                             });
                         }
-                        string jsonText = JsonConvert.SerializeObject(dynamic_ScreenList, Newtonsoft.Json.Formatting.Indented);
+                        string jsonText = JsonConvert.SerializeObject(dynamic_ScreenList, Newtonsoft.Json.Formatting.None);
                         ConvertXmlToJson("Dynamic_Screen.json", jsonText);
                         break;
                     }
@@ -2088,7 +2088,7 @@ namespace XMLGenerator
                                 subDoc = lstsubDoc,
                             });
                         }
-                        string jsonText = JsonConvert.SerializeObject(objdoctype, Newtonsoft.Json.Formatting.Indented);
+                        string jsonText = JsonConvert.SerializeObject(objdoctype, Newtonsoft.Json.Formatting.None);
                         ConvertXmlToJson("Doctype.json", jsonText);
 
                         break;
@@ -2121,7 +2121,7 @@ namespace XMLGenerator
                                 Taxonomy_Description = item["Taxonomy_Description"].ToString(),
                             });
                         }
-                        string jsonText = JsonConvert.SerializeObject(facility_LibraryList, Newtonsoft.Json.Formatting.Indented);
+                        string jsonText = JsonConvert.SerializeObject(facility_LibraryList, Newtonsoft.Json.Formatting.None);
                         ConvertXmlToJson("Facility_Library.json", jsonText);
                         break;
                     }
@@ -2158,7 +2158,7 @@ namespace XMLGenerator
                             });
                         }
 
-                        string jsonText = JsonConvert.SerializeObject(examRoomRoot, Newtonsoft.Json.Formatting.Indented);
+                        string jsonText = JsonConvert.SerializeObject(examRoomRoot, Newtonsoft.Json.Formatting.None);
                         ConvertXmlToJson("Room_in_lookup.json", jsonText);
                         break;
                     }
@@ -2182,7 +2182,7 @@ namespace XMLGenerator
                                 Is_General_Queue_Appoinment = item["Is_General_Queue_Appoinment"]?.ToString()
                             });
                         }
-                        string jsonText = JsonConvert.SerializeObject(objmachinetec, Newtonsoft.Json.Formatting.Indented);
+                        string jsonText = JsonConvert.SerializeObject(objmachinetec, Newtonsoft.Json.Formatting.None);
                         ConvertXmlToJson("machine_technician.json", jsonText);
                         break;
                     }
@@ -2204,7 +2204,7 @@ namespace XMLGenerator
                                 active = item["active"]?.ToString()
                             });
                         }
-                        string jsonText = JsonConvert.SerializeObject(objinsurancePlanList, Newtonsoft.Json.Formatting.Indented);
+                        string jsonText = JsonConvert.SerializeObject(objinsurancePlanList, Newtonsoft.Json.Formatting.None);
                         ConvertXmlToJson("Insurance_Plan.json", jsonText);                        
                         break;
                     }
@@ -2237,7 +2237,7 @@ namespace XMLGenerator
                             });
 
                         }
-                        string jsonText = JsonConvert.SerializeObject(objPhyAsstSpecificProtocol, Newtonsoft.Json.Formatting.Indented);
+                        string jsonText = JsonConvert.SerializeObject(objPhyAsstSpecificProtocol, Newtonsoft.Json.Formatting.None);
                         ConvertXmlToJson("PhysicianReviewProtocols.json", jsonText);
                         break;
                     }
@@ -2258,7 +2258,7 @@ namespace XMLGenerator
                             });
                         }
 
-                        string jsonText = JsonConvert.SerializeObject(specialityRoot, Newtonsoft.Json.Formatting.Indented);
+                        string jsonText = JsonConvert.SerializeObject(specialityRoot, Newtonsoft.Json.Formatting.None);
                         ConvertXmlToJson("Speciality.json", jsonText);
                         break;
                     }
@@ -2280,7 +2280,7 @@ namespace XMLGenerator
                             });
                         }
 
-                        string jsonText = JsonConvert.SerializeObject(icd910MappingRoot, Newtonsoft.Json.Formatting.Indented);
+                        string jsonText = JsonConvert.SerializeObject(icd910MappingRoot, Newtonsoft.Json.Formatting.None);
                         ConvertXmlToJson("icd_9_10_mapping.json", jsonText);
                         break;
                     }
@@ -2364,7 +2364,7 @@ namespace XMLGenerator
                         objphyMapping.UnmappedPhysician = lstunmappedPhysician;
                         objphyMapping.PhysicianAssistant = lstphysicianAssistant;
 
-                        string jsonText = JsonConvert.SerializeObject(objphyMapping, Newtonsoft.Json.Formatting.Indented);
+                        string jsonText = JsonConvert.SerializeObject(objphyMapping, Newtonsoft.Json.Formatting.None);
                         ConvertXmlToJson("PhysicianFacilityMapping.json", jsonText);
                         break;
                     }
@@ -2390,7 +2390,7 @@ namespace XMLGenerator
                             });
                         }
 
-                        string jsonText = JsonConvert.SerializeObject(capellaScribeLookupList, Newtonsoft.Json.Formatting.Indented);
+                        string jsonText = JsonConvert.SerializeObject(capellaScribeLookupList, Newtonsoft.Json.Formatting.None);
                         ConvertXmlToJson("CapellaScribeLookupList.json", jsonText);
                         break;
                     }
@@ -2422,7 +2422,7 @@ namespace XMLGenerator
                                 Is_Macra_Field = item["Is_Macra_Field"]?.ToString(),
                             });
                         }
-                        string jsonText = JsonConvert.SerializeObject(objAssessmentVitalsLookupList, Newtonsoft.Json.Formatting.Indented);
+                        string jsonText = JsonConvert.SerializeObject(objAssessmentVitalsLookupList, Newtonsoft.Json.Formatting.None);
                         ConvertXmlToJson("AssessmentVitalsLookup.json", jsonText);
 
                         break;
