@@ -1898,7 +1898,8 @@ namespace XMLGenerator
                 case 5:
                     {
                         Console.WriteLine("Reading-Physician POV table data");
-                        DataSet dsReturn = dbInstance.ReadData("SELECT  Physician_ID, Purpose_of_Visit, Duration, Sort_Order, Default_Value, Description,Legal_Org FROM physician_pov");
+                        //DataSet dsReturn = dbInstance.ReadData("SELECT  Physician_ID, Purpose_of_Visit, Duration, Sort_Order, Default_Value, Description,Legal_Org FROM physician_pov");
+                        DataSet dsReturn = dbInstance.ReadData("SELECT  p.Physician_ID, p.Purpose_of_Visit, p.Duration, p.Sort_Order, p.Default_Value, p.Description,p.Legal_Org FROM physician_pov p , user u where p.Physician_ID = u.Physician_Library_ID and u.Status ='A';");
                         Console.WriteLine("Processsing-Physician POV table data");
                         Physician_POVList objPOVList = new Physician_POVList();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
