@@ -3504,44 +3504,68 @@ namespace XMLGenerator
         {
             try
             {
-                string IISServer1 = ConfigurationManager.AppSettings["IISServer1"];               
-                string IISServer2 = ConfigurationManager.AppSettings["IISServer2"];
-                if (!string.IsNullOrEmpty(IISServer1))
-                {
-                    string jsonFilePath = IISServer1 + fileName;
-                    if (!File.Exists(jsonFilePath))
-                    {
-                        File.WriteAllText(jsonFilePath, jsonText);
-                    }
-                    else
-                    {
-                        if (Directory.Exists(Path.Combine(IISServer1, "BK")))
-                        {
-                            File.Copy(jsonFilePath, Path.Combine(IISServer1, "BK", fileName), true);
-                        }
-                        string tempFilePath = IISServer1 + fileName + ".tmp";
-                        File.WriteAllText(tempFilePath, jsonText);
+                //CAP-3711
+                //string IISServer1 = ConfigurationManager.AppSettings["IISServer1"];               
+                //string IISServer2 = ConfigurationManager.AppSettings["IISServer2"];
+                //if (!string.IsNullOrEmpty(IISServer1))
+                //{
+                //    string jsonFilePath = IISServer1 + fileName;
+                //    if (!File.Exists(jsonFilePath))
+                //    {
+                //        File.WriteAllText(jsonFilePath, jsonText);
+                //    }
+                //    else
+                //    {
+                //        if (Directory.Exists(Path.Combine(IISServer1, "BK")))
+                //        {
+                //            File.Copy(jsonFilePath, Path.Combine(IISServer1, "BK", fileName), true);
+                //        }
+                //        string tempFilePath = IISServer1 + fileName + ".tmp";
+                //        File.WriteAllText(tempFilePath, jsonText);
 
-                        File.Replace(tempFilePath, jsonFilePath, null);
-                    }
-                }
-                if (!string.IsNullOrEmpty(IISServer2))
-                {
-                    string jsonFilePath = IISServer2 + fileName;
-                    if (!File.Exists(jsonFilePath))
-                    {
-                        File.WriteAllText(jsonFilePath, jsonText);
-                    }
-                    else
-                    {
-                        if (Directory.Exists(Path.Combine(IISServer2, "BK")))
-                        {
-                            File.Copy(jsonFilePath, Path.Combine(IISServer2, "BK", fileName), true);
-                        }
-                        string tempFilePath = IISServer2 + fileName + ".tmp";
-                        File.WriteAllText(tempFilePath, jsonText);
+                //        File.Replace(tempFilePath, jsonFilePath, null);
+                //    }
+                //}
+                //if (!string.IsNullOrEmpty(IISServer2))
+                //{
+                //    string jsonFilePath = IISServer2 + fileName;
+                //    if (!File.Exists(jsonFilePath))
+                //    {
+                //        File.WriteAllText(jsonFilePath, jsonText);
+                //    }
+                //    else
+                //    {
+                //        if (Directory.Exists(Path.Combine(IISServer2, "BK")))
+                //        {
+                //            File.Copy(jsonFilePath, Path.Combine(IISServer2, "BK", fileName), true);
+                //        }
+                //        string tempFilePath = IISServer2 + fileName + ".tmp";
+                //        File.WriteAllText(tempFilePath, jsonText);
 
-                        File.Replace(tempFilePath, jsonFilePath, null);
+                //        File.Replace(tempFilePath, jsonFilePath, null);
+                //    }
+                //}
+                var iisServers = ConfigurationManager.AppSettings.AllKeys.Where(k => k.StartsWith("IISServer")).Select(k => ConfigurationManager.AppSettings[k]).ToList();
+                foreach (var item in iisServers)
+                {
+                    if (!string.IsNullOrEmpty(item))
+                    {
+                        string jsonFilePath = item + fileName;
+                        if (!File.Exists(jsonFilePath))
+                        {
+                            File.WriteAllText(jsonFilePath, jsonText);
+                        }
+                        else
+                        {
+                            if (Directory.Exists(Path.Combine(item, "BK")))
+                            {
+                                File.Copy(jsonFilePath, Path.Combine(item, "BK", fileName), true);
+                            }
+                            string tempFilePath = item + fileName + ".tmp";
+                            File.WriteAllText(tempFilePath, jsonText);
+
+                            File.Replace(tempFilePath, jsonFilePath, null);
+                        }
                     }
                 }
 
