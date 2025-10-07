@@ -2175,7 +2175,7 @@ namespace XMLGenerator
                         Console.WriteLine("machine technician table data");
                         //CAP-3423
                         //DataSet dsReturn = dbInstance.ReadData("SELECT Machine_Technician_Library_ID, Machine_Name, Physician_Library_ID, Status, Is_General_Queue_Appoinment FROM `machine_technician_library`;");
-                        DataSet dsReturn = dbInstance.ReadData("SELECT Machine_Technician_Library_ID, Machine_Name, Physician_Library_ID, Status, Is_General_Queue_Appoinment FROM `machine_technician_library` WHERE Status = 'A';");
+                        DataSet dsReturn = dbInstance.ReadData("SELECT Machine_Technician_Library_ID, Machine_Name, Physician_Library_ID, Status, Is_General_Queue_Appoinment, Facility_Name FROM `machine_technician_library` WHERE Status = 'A';");
                         Console.WriteLine("Processsing-machine technician table data");                        
                         machine_technicianList objmachinetec = new machine_technicianList();
                         foreach (DataRow item in dsReturn.Tables[0].Rows)
@@ -2186,7 +2186,8 @@ namespace XMLGenerator
                                 machine_name = item["Machine_Name"]?.ToString(),
                                 Physician_Library_ID = item["Physician_Library_ID"]?.ToString(),
                                 status = item["status"]?.ToString(),
-                                Is_General_Queue_Appoinment = item["Is_General_Queue_Appoinment"]?.ToString()
+                                Is_General_Queue_Appoinment = item["Is_General_Queue_Appoinment"]?.ToString(),
+                                Facility_Name = item["Facility_Name"]?.ToString()
                             });
                         }
                         string jsonText = JsonConvert.SerializeObject(objmachinetec, Newtonsoft.Json.Formatting.None);
