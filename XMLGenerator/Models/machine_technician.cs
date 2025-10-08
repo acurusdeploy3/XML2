@@ -13,7 +13,6 @@ namespace XMLGenerator.Models
         public string Physician_Library_ID { get; set; }
         public string status { get; set; }
         public string Is_General_Queue_Appoinment { get; set; }
-        public string Facility_Name { get; set; }
     }
     public class machine_technicianList
     {
