@@ -26,7 +26,7 @@ namespace XMLGenerator
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine("Config XML File List");
             //Console.WriteLine("\n1 -- User table\r\n\n2 -- Lab List\r\n\n3 -- Lab Location\r\n\n4 -- Master Vitals\r\n\n5 -- Physician POV\r\n\n6 -- Physician Address Details\r\n\n7 -- Questionarie Lookup\r\n\n8 -- Dynamic Screen\r\n\n9 -- Doctype\r\n\n10 -- Facility_name\r\n\n11 -- Room In lookup\r\n\n12 -- machine_technician\r\n\n13 -- Insurance Plan\r\n\n14 -- Physician Review Protocols\r\n\n15 -- Speciality\r\n\n16 -- ICD 9 To 10 Mapping -- Speciality\r\n\n17 -- Physician Facility mapping\r\n\n18 -- CapellaScribeLookupList\r\n\n19 -- AssessmentVitalsLookup\r\n\n20 -- Vaccine_Procedure_Mapping\r\n\n21 -- pqri\r\n\n22 -- User table -XSLT\r\n\n23 -- All User -XSLT\r\n\n24 -- Facility Library -XSLT\r\n\n25 -- Insurance Plan -XSLT\r\n\n26 -- Master Vitals -XSLT\r\n\n27 -- Physician Id -XSLT\r\n\n28 -- Physician Library -XSLT\r\n\n29 -- Physician Address Details -XSLT\r\n\n30 -- Procedure Code Library -XSLT\r\n\n31 -- Dynamic Screen -XSLT");
-            Console.WriteLine("\n1 -- User table\r\n\n2 -- Lab List\r\n\n3 -- Lab Location\r\n\n4 -- Master Vitals\r\n\n5 -- Physician POV\r\n\n6 -- Physician Address Details\r\n\n7 -- Questionarie Lookup\r\n\n8 -- Dynamic Screen\r\n\n9 -- Doctype\r\n\n10 -- Facility_name\r\n\n11 -- Room In lookup\r\n\n12 -- machine_technician\r\n\n13 -- Insurance Plan\r\n\n14 -- Physician Review Protocols\r\n\n15 -- Speciality\r\n\n16 -- ICD 9 To 10 Mapping -- Speciality\r\n\n17 -- Physician Facility mapping\r\n\n18 -- CapellaScribeLookupList\r\n\n19 -- AssessmentVitalsLookup\r\n\n20 -- User table -XSLT\r\n\n21 -- All User -XSLT\r\n\n22 -- Facility Library -XSLT\r\n\n23 -- Insurance Plan -XSLT\r\n\n24 -- Physician Id -XSLT\r\n\n25 -- Physician Address Details -XSLT\r\n\n26 -- Vitals Height -XSLT");
+            Console.WriteLine("\n1 -- User table\r\n\n2 -- Lab List\r\n\n3 -- Lab Location\r\n\n4 -- Master Vitals\r\n\n5 -- Physician POV\r\n\n6 -- Physician Address Details\r\n\n7 -- Questionarie Lookup\r\n\n8 -- Dynamic Screen\r\n\n9 -- Doctype\r\n\n10 -- Facility_name\r\n\n11 -- Room In lookup\r\n\n12 -- machine_technician\r\n\n13 -- Insurance Plan\r\n\n14 -- Physician Review Protocols\r\n\n15 -- Speciality\r\n\n16 -- ICD 9 To 10 Mapping -- Speciality\r\n\n17 -- Physician Facility mapping\r\n\n18 -- CapellaScribeLookupList\r\n\n19 -- AssessmentVitalsLookup\r\n\n20 -- User table -XSLT\r\n\n21 -- All User -XSLT\r\n\n22 -- Facility Library -XSLT\r\n\n23 -- Insurance Plan -XSLT\r\n\n24 -- Physician Id -XSLT\r\n\n25 -- Physician Address Details -XSLT\r\n\n26 -- Vitals Height -XSLT\r\n\n27 -- Facility Library Arc");
             int choice = -1;
             while (choice != 0)
             {
@@ -3492,6 +3492,38 @@ namespace XMLGenerator
                         break;
                     }
                 #endregion
+
+                #region Facility Library Arc
+                case 27:
+                    {
+                        Console.WriteLine("Reading-Facility_Library_Arc table data");
+                        DataSet dsReturn = dbInstance.ReadData("select facility_name,start_time,end_time,facility_city,slot_length,facility_npi,Taxonomy_Code,Taxonomy_Description,Facility_Fax,Legal_Org from Facility_Library_Arc");
+                        Console.WriteLine("Processsing-Facility_Library_Arc table data");
+                        Facility_Library_ArcList facility_Library_ArcList = new Facility_Library_ArcList();
+                        foreach (DataRow item in dsReturn.Tables[0].Rows)
+                        {
+                            facility_Library_ArcList.FacilityArcList.Add(new Facility_Library_Arc()
+                            {
+                                Name = item["facility_name"].ToString(),
+                                City = item["facility_city"].ToString(),
+                                End_Time = item["end_time"].ToString(),
+                                Facility_Fax = item["Facility_Fax"].ToString(),
+                                Facility_NPI = item["facility_npi"].ToString(),
+                                Legal_Org = item["Legal_Org"].ToString(),
+                                Primary_IP = string.Empty,
+                                Secondary_IP = string.Empty,
+                                Slot_Length = item["slot_length"].ToString(),
+                                Start_Time = item["start_time"].ToString(),
+                                Taxonomy_Code = item["Taxonomy_Code"].ToString(),
+                                Taxonomy_Description = item["Taxonomy_Description"].ToString(),
+                            });
+                        }
+                        string jsonText = JsonConvert.SerializeObject(facility_Library_ArcList, Newtonsoft.Json.Formatting.None);
+                        ConvertXmlToJson("Facility_Library_Arc.json", jsonText);
+                        break;
+                    }
+                #endregion
+
                 default:
 
                     Console.WriteLine("You are Completed Now");

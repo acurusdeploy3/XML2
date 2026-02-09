@@ -64,6 +64,7 @@
     <Compile Include="Models\PhysicianAddressDetails.cs" />
     <Compile Include="Models\PhysicianFacilityMapping.cs" />
     <Compile Include="Models\PhysicianReviewProtocols.cs" />
+    <Compile Include="Models\Facility_Library_Arc.cs" />
     <Compile Include="Models\Physician_POV.cs" />
     <Compile Include="Models\QuestionnaireTab_Lookup.cs" />
     <Compile Include="Models\Room_in_lookup.cs" />
